@@ -1,13 +1,68 @@
 {
-  "Foundation": {
-    "name": "Fahd Khalaf Raissa",
-    "role": "FULL-STACK PRODUCT ENGINEER",
-    "milestoneNote": "Milestone 1 — Core Infrastructure Verification",
-    "activeLocaleLabel": "Active Locale",
-    "themeLabel": "Theme",
+  "Nav": {
+    "brandName": "FAHD KHALAF RAISSA",
+    "availableShort": "AVAILABLE",
+    "availableFull": "Available for Projects & Internships",
+    "links": {
+      "works": "Selected Works",
+      "about": "About",
+      "certifications": "Certifications",
+      "contact": "Contact"
+    },
+    "cta": "Let's Build",
+    "toggleTheme": "Toggle color theme",
+    "switchLanguage": "Switch language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
     "darkMode": "Dark",
-    "lightMode": "Light",
-    "switchTheme": "Switch theme",
-    "switchLanguage": "Switch language"
+    "lightMode": "Light"
+  },
+  "Cursor": {
+    "case": "Explore Case →",
+    "view": "Preview →"
+  },
+  "Footer": {
+    "location": "Batam, Indonesia · UTC+7",
+    "role": "Full-Stack Product Engineer",
+    "rights": "All rights reserved."
+  },
+  "Showcase": {
+    "badge": "MILESTONE 02 // DESIGN SYSTEM",
+    "title": "Design System Showcase",
+    "subtitle": "Interactive verification canvas for dual-theme tokens, architectural grid, typography hierarchy, Lenis smooth scroll, floating pill navbar, and custom magnetic pointer.",
+    "activeLocaleLabel": "Active Locale",
+    "typography": {
+      "heading": "Typography Hierarchy",
+      "displayLabel": "Display / Plus Jakarta Sans (600–800)",
+      "displaySample": "Engineering tactile web products from database to interface.",
+      "bodyLabel": "Body / Inter (400–600 · line-height 1.7)",
+      "bodySample": "Designed for fast recruiter scanning and calm long-form reading across both obsidian dark and porcelain light surfaces with accessible WCAG AA contrast.",
+      "monoLabel": "Technical Metadata / JetBrains Mono (400–500)",
+      "monoSample": "01 // [ TypeScript ] [ Next.js ] [ PostgreSQL ] · 60fps"
+    },
+    "palette": {
+      "heading": "Color Tokens (60–30–10)",
+      "canvas": "Canvas (60%)",
+      "surface": "Surface Elevated",
+      "blueAccent": "Gemini Blue Aurora (30%)",
+      "goldCore": "Luminous Gold (10%)",
+      "goldText": "Gold Text Accent",
+      "ctaSample": "Luminous Gold CTA",
+      "shimmerNote": "Hover cards below to inspect gold border shimmer."
+    },
+    "cursorSandbox": {
+      "heading": "Custom Magnetic Cursor Sandbox",
+      "description": "Hover the two interactive surfaces below on a desktop pointer device to test contextual cursor morphing. Touch devices and reduced-motion preferences keep the cursor unmounted.",
+      "caseIndex": "01 // CASE HOVER",
+      "caseTitle": "Explore Case Trigger",
+      "caseBody": "Uses data-cursor=\"case\" to morph into the Gemini Blue → Luminous Gold gradient pill.",
+      "viewIndex": "02 // VIEW HOVER",
+      "viewTitle": "Preview Trigger",
+      "viewBody": "Uses data-cursor=\"view\" to morph into a frosted glass preview pill for certificate lightboxes."
+    },
+    "anchors": {
+      "heading": "Navigation & Smooth Scroll Check",
+      "body": "Use the floating pill navbar links above to smoothly jump between showcase anchors and verify header offset clearance."
+    }
   }
 }

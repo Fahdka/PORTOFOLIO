@@ -8,16 +8,49 @@
   --bg-surface: #0d111c;
   --bg-glass: rgba(13, 17, 28, 0.72);
   --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --text-primary: #f8fafc;
   --text-muted: #94a3b8;
   --blue-start: #2563eb;
   --blue-mid: #3b82f6;
   --blue-end: #60a5fa;
+  --aurora-primary: radial-gradient(
+    ellipse 68% 52% at 50% 6%,
+    rgba(37, 99, 235, 0.42) 0%,
+    rgba(59, 130, 246, 0.22) 38%,
+    rgba(96, 165, 250, 0.06) 66%,
+    transparent 100%
+  );
+  --aurora-secondary: radial-gradient(
+    circle at 78% 72%,
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(37, 99, 235, 0.04) 45%,
+    transparent 72%
+  );
   --gold-core: #d4af37;
   --gold-bright: #f5d061;
   --gold-text: #f5d061;
   --glow-gold:
     0 0 24px rgba(245, 208, 97, 0.28), 0 0 4px rgba(212, 175, 55, 0.45);
+  --shadow-pill:
+    0 10px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --cta-gold-bg: linear-gradient(
+    135deg,
+    #f5d061 0%,
+    #e5be46 52%,
+    #d4af37 100%
+  );
+  --cta-gold-ink: #0b0f19;
+  --shimmer-border: rgba(245, 208, 97, 0.55);
+  --shimmer-sheen: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 208, 97, 0.24) 46%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(212, 175, 55, 0.22) 54%,
+    transparent 80%
+  );
+  --arch-grid-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 0V48M0 24H48' stroke='rgba(255,255,255,0.055)' stroke-width='1'/%3E%3Cpath d='M24 20V28M20 24H28' stroke='rgba(255,255,255,0.22)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .light {
@@ -25,15 +58,48 @@
   --bg-surface: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.78);
   --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
   --text-primary: #0b0f19;
   --text-muted: #475569;
   --blue-start: rgba(59, 130, 246, 0.22);
   --blue-mid: rgba(59, 130, 246, 0.14);
   --blue-end: rgba(96, 165, 250, 0.08);
+  --aurora-primary: radial-gradient(
+    ellipse 68% 52% at 50% 6%,
+    rgba(59, 130, 246, 0.24) 0%,
+    rgba(96, 165, 250, 0.12) 42%,
+    rgba(96, 165, 250, 0.03) 70%,
+    transparent 100%
+  );
+  --aurora-secondary: radial-gradient(
+    circle at 78% 72%,
+    rgba(96, 165, 250, 0.12) 0%,
+    rgba(59, 130, 246, 0.03) 48%,
+    transparent 74%
+  );
   --gold-core: #c89b2b;
   --gold-bright: #d4af37;
   --gold-text: #785609;
   --glow-gold: 0 4px 20px rgba(212, 175, 55, 0.25);
+  --shadow-pill:
+    0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --cta-gold-bg: linear-gradient(
+    135deg,
+    #f6d56b 0%,
+    #e3b73c 55%,
+    #c89b2b 100%
+  );
+  --cta-gold-ink: #0b0f19;
+  --shimmer-border: rgba(200, 155, 43, 0.65);
+  --shimmer-sheen: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(212, 175, 55, 0.28) 46%,
+    rgba(255, 250, 230, 0.45) 50%,
+    rgba(200, 155, 43, 0.22) 54%,
+    transparent 80%
+  );
+  --arch-grid-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 0V48M0 24H48' stroke='rgba(15,23,42,0.055)' stroke-width='1'/%3E%3Cpath d='M24 20V28M20 24H28' stroke='rgba(15,23,42,0.20)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -41,6 +107,7 @@
   --color-surface: var(--bg-surface);
   --color-glass: var(--bg-glass);
   --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--text-primary);
   --color-muted: var(--text-muted);
   --color-blue-start: var(--blue-start);
@@ -50,13 +117,113 @@
   --color-gold-bright: var(--gold-bright);
   --color-gold-text: var(--gold-text);
 
-  --font-display: var(--font-display), sans-serif;
-  --font-sans: var(--font-sans), sans-serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.bg-architectural-grid {
+  background-image: var(--arch-grid-svg);
+  background-size: 48px 48px;
+}
+
+.gold-glow {
+  box-shadow: var(--glow-gold);
+}
+
+.cta-luminous-gold {
+  background: var(--cta-gold-bg);
+  color: var(--cta-gold-ink);
+}
+
+.gold-border-shimmer {
+  position: relative;
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+
+.gold-border-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--shimmer-sheen);
+  background-size: 260% 100%;
+  background-position: -180% 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.gold-border-shimmer:hover,
+.gold-border-shimmer:focus-visible {
+  border-color: var(--shimmer-border);
+  box-shadow: var(--glow-gold);
+}
+
+.gold-border-shimmer:hover::after,
+.gold-border-shimmer:focus-visible::after {
+  opacity: 1;
+  animation: gold-shimmer 2.2s linear infinite;
+}
+
+.cursor-pill-case {
+  background: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #3b82f6 44%,
+    #d4af37 82%,
+    #f5d061 100%
+  );
+  box-shadow:
+    0 8px 28px rgba(37, 99, 235, 0.38),
+    0 0 18px rgba(245, 208, 97, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gold-border-shimmer:hover::after,
+  .gold-border-shimmer:focus-visible::after {
+    animation: none;
+  }
 }

@@ -43,7 +43,7 @@ Portofolio ini dirancang bukan sekadar brosur statis, melainkan **bukti langsung
 
 ### Fase 1 — MVP (Production Launch di `fahdka.my.id`)
 1. **Design System & Dual-Theme Engine:**
-   - Default **Dark Mode** (`Obsidian + Gemini Blue Aurora + Luminous Gold Glow`) dengan *toggle* mulus ke **Light Mode** (`Porcelain White`) via `next-themes` (bebas *hydration flash*).
+   - Default **Dark Mode** (`Obsidian + Gemini Blue Aurora + Luminous Gold Glow`) dengan *toggle* mulus ke **Light Mode** (`Porcelain White`) via `@wrksz/themes` (bebas *hydration flash*).
 2. **Floating Pill Navbar:**
    - Monogram `FK`, nama & indikator status (`Available for Projects & Internships`), tautan navigasi, **ID/EN Switcher** tanpa *layout shift*, **Theme Toggle**, dan tombol CTA `Let's Build →`.
    - Pada mobile (<768px): tombol menu ringkas dengan *animated drawer*.
