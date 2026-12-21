@@ -26,43 +26,65 @@
     "role": "Full-Stack Product Engineer",
     "rights": "All rights reserved."
   },
-  "Showcase": {
-    "badge": "MILESTONE 02 // DESIGN SYSTEM",
-    "title": "Design System Showcase",
-    "subtitle": "Interactive verification canvas for dual-theme tokens, architectural grid, typography hierarchy, Lenis smooth scroll, floating pill navbar, and custom magnetic pointer.",
-    "activeLocaleLabel": "Active Locale",
-    "typography": {
-      "heading": "Typography Hierarchy",
-      "displayLabel": "Display / Plus Jakarta Sans (600–800)",
-      "displaySample": "Engineering tactile web products from database to interface.",
-      "bodyLabel": "Body / Inter (400–600 · line-height 1.7)",
-      "bodySample": "Designed for fast recruiter scanning and calm long-form reading across both obsidian dark and porcelain light surfaces with accessible WCAG AA contrast.",
-      "monoLabel": "Technical Metadata / JetBrains Mono (400–500)",
-      "monoSample": "01 // [ TypeScript ] [ Next.js ] [ PostgreSQL ] · 60fps"
-    },
-    "palette": {
-      "heading": "Color Tokens (60–30–10)",
-      "canvas": "Canvas (60%)",
-      "surface": "Surface Elevated",
-      "blueAccent": "Gemini Blue Aurora (30%)",
-      "goldCore": "Luminous Gold (10%)",
-      "goldText": "Gold Text Accent",
-      "ctaSample": "Luminous Gold CTA",
-      "shimmerNote": "Hover cards below to inspect gold border shimmer."
-    },
-    "cursorSandbox": {
-      "heading": "Custom Magnetic Cursor Sandbox",
-      "description": "Hover the two interactive surfaces below on a desktop pointer device to test contextual cursor morphing. Touch devices and reduced-motion preferences keep the cursor unmounted.",
-      "caseIndex": "01 // CASE HOVER",
-      "caseTitle": "Explore Case Trigger",
-      "caseBody": "Uses data-cursor=\"case\" to morph into the Gemini Blue → Luminous Gold gradient pill.",
-      "viewIndex": "02 // VIEW HOVER",
-      "viewTitle": "Preview Trigger",
-      "viewBody": "Uses data-cursor=\"view\" to morph into a frosted glass preview pill for certificate lightboxes."
-    },
-    "anchors": {
-      "heading": "Navigation & Smooth Scroll Check",
-      "body": "Use the floating pill navbar links above to smoothly jump between showcase anchors and verify header offset clearance."
+  "Hero": {
+    "headline": "FAHD KHALAF RAISSA",
+    "roleBadge": "FULL-STACK PRODUCT ENGINEER",
+    "subheadline": "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
+    "ctaPrimary": "Explore Selected Works",
+    "ctaSecondary": "Let's Build",
+    "cvLabel": "CV Updating Soon",
+    "cvNote": "The latest Full-Stack Product Engineer CV PDF is being finalized and will be downloadable directly here.",
+    "dragHint": "Interactive stack · drag or hover",
+    "featuredLabel": "Featured Case Studies"
+  },
+  "Projects": {
+    "eyebrow": "SELECTED CASE STUDIES",
+    "heading": "Engineered for real operations & craft.",
+    "subtitle": "Production systems and architecture case studies documented with verified engineering decisions, constraints, and outcomes.",
+    "viewAll": "View All Projects",
+    "archiveTitle": "Projects Archive",
+    "archiveSubtitle": "Complete index of verified production systems and architectural builds.",
+    "backHome": "Back to Home",
+    "readCaseStudy": "Read Case Study",
+    "moreStack": "+{count}",
+    "status": {
+      "live": "Live",
+      "maintenance": "VPS Maintenance · Demo on Request",
+      "demo_on_request": "Demo on Request",
+      "internal": "Internal System"
     }
+  },
+  "CaseStudy": {
+    "backToWorks": "Back to Selected Works",
+    "caseStudyTag": "ENGINEERING CASE STUDY",
+    "roleLabel": "Role",
+    "teamLabel": "Team Context",
+    "yearLabel": "Year",
+    "visitLive": "Visit Live Site",
+    "requestDemo": "Request Guided Demo",
+    "maintenanceNotice": "Deployment temporarily paused while the VPS provider resolves a network incident. Request a live walkthrough via the contact section.",
+    "privateRepoBadge": "Private Repo · Access on Request",
+    "viewSource": "View GitHub Profile",
+    "metricsHeading": "Verified Metrics & Specs",
+    "sections": {
+      "problem": "01 // Context & Problem",
+      "solution": "02 // System Architecture & Solution",
+      "decisions": "03 // Key Engineering Decisions",
+      "outcomes": "04 // Outcomes & Tech Stack",
+      "techStack": "Tech Stack"
+    },
+    "nextCaseStudy": "Next Case Study",
+    "diagramNote": "Architecture Blueprint · Production screenshots synced via Sanity in Phase 2"
+  },
+  "HomePlaceholders": {
+    "aboutEyebrow": "ABOUT & STACK",
+    "aboutHeading": "Coming in Milestone 4",
+    "aboutBody": "Honest engineering stack breakdown, biography, and chronological education, leadership, and work timeline will be added in Milestone 4.",
+    "certificationsEyebrow": "CERTIFICATIONS",
+    "certificationsHeading": "Coming in Milestone 4",
+    "certificationsBody": "Verified credentials (TOEIC 695, UKK RPL, Cisco, PKL) with interactive preview lightbox will be added in Milestone 4.",
+    "contactEyebrow": "CONTACT",
+    "contactHeading": "Coming in Milestone 4",
+    "contactBody": "Server-validated contact form (Zod, Resend, Cloudflare Turnstile), copy email, social links, and anti-scraping WhatsApp redirect will be added in Milestone 4."
   }
 }

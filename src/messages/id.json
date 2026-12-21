@@ -26,43 +26,65 @@
     "role": "Full-Stack Product Engineer",
     "rights": "Hak cipta dilindungi."
   },
-  "Showcase": {
-    "badge": "MILESTONE 02 // SISTEM DESAIN",
-    "title": "Design System Showcase",
-    "subtitle": "Kanvas verifikasi interaktif untuk token dual-theme, grid arsitektural, hierarki tipografi, smooth scroll Lenis, navbar pill melayang, dan kursor magnetik kustom.",
-    "activeLocaleLabel": "Bahasa Aktif",
-    "typography": {
-      "heading": "Hierarki Tipografi",
-      "displayLabel": "Display / Plus Jakarta Sans (600–800)",
-      "displaySample": "Merancang produk web yang taktil dari database hingga antarmuka.",
-      "bodyLabel": "Body / Inter (400–600 · line-height 1.7)",
-      "bodySample": "Dirancang agar mudah dipindai rekruter dan nyaman dibaca lama baik pada mode gelap obsidian maupun mode terang porcelain dengan kontras WCAG AA.",
-      "monoLabel": "Metadata Teknis / JetBrains Mono (400–500)",
-      "monoSample": "01 // [ TypeScript ] [ Next.js ] [ PostgreSQL ] · 60fps"
-    },
-    "palette": {
-      "heading": "Token Warna (60–30–10)",
-      "canvas": "Kanvas (60%)",
-      "surface": "Permukaan Kartu",
-      "blueAccent": "Aurora Biru Gemini (30%)",
-      "goldCore": "Emas Bercahaya (10%)",
-      "goldText": "Aksen Teks Emas",
-      "ctaSample": "CTA Emas Bercahaya",
-      "shimmerNote": "Arahkan kursor ke kartu di bawah untuk menguji kilau border emas."
-    },
-    "cursorSandbox": {
-      "heading": "Sandbox Kursor Magnetik Kustom",
-      "description": "Arahkan kursor ke dua kotak interaktif di bawah pada perangkat desktop untuk menguji perubahan label kursor. Perangkat sentuh dan mode reduced-motion tidak me-mount kursor.",
-      "caseIndex": "01 // CASE HOVER",
-      "caseTitle": "Pemicu Lihat Studi Kasus",
-      "caseBody": "Menggunakan data-cursor=\"case\" untuk berubah menjadi pill gradien Biru Gemini → Emas Bercahaya.",
-      "viewIndex": "02 // VIEW HOVER",
-      "viewTitle": "Pemicu Pratinjau",
-      "viewBody": "Menggunakan data-cursor=\"view\" untuk berubah menjadi pill pratinjau frosted glass untuk lightbox sertifikat."
-    },
-    "anchors": {
-      "heading": "Uji Navigasi & Smooth Scroll",
-      "body": "Gunakan tautan navbar pill melayang di atas untuk berpindah halus antar bagian showcase sekaligus memverifikasi jarak aman header."
+  "Hero": {
+    "headline": "FAHD KHALAF RAISSA",
+    "roleBadge": "FULL-STACK PRODUCT ENGINEER",
+    "subheadline": "Merancang dan membangun produk web end-to-end—dari arsitektur backend dan pemodelan database yang tangguh hingga antarmuka interaktif berperforma tinggi.",
+    "ctaPrimary": "Lihat Karya Pilihan",
+    "ctaSecondary": "Mari Bangun",
+    "cvLabel": "CV Segera Diperbarui",
+    "cvNote": "CV PDF terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi dan akan tersedia untuk diunduh langsung di sini.",
+    "dragHint": "Stack interaktif · geser atau arahkan",
+    "featuredLabel": "Studi Kasus Unggulan"
+  },
+  "Projects": {
+    "eyebrow": "STUDI KASUS PILIHAN",
+    "heading": "Dirancang untuk operasional nyata & presisi.",
+    "subtitle": "Sistem produksi dan studi kasus arsitektur yang didokumentasikan lengkap dengan keputusan rekayasa, batasan teknis, serta metrik terverifikasi.",
+    "viewAll": "Lihat Semua Proyek",
+    "archiveTitle": "Arsip Proyek",
+    "archiveSubtitle": "Indeks lengkap sistem produksi dan karya arsitektur terverifikasi.",
+    "backHome": "Kembali ke Beranda",
+    "readCaseStudy": "Baca Studi Kasus",
+    "moreStack": "+{count}",
+    "status": {
+      "live": "Live",
+      "maintenance": "Pemeliharaan VPS · Demo via Permintaan",
+      "demo_on_request": "Demo via Permintaan",
+      "internal": "Sistem Internal"
     }
+  },
+  "CaseStudy": {
+    "backToWorks": "Kembali ke Karya Pilihan",
+    "caseStudyTag": "STUDI KASUS REKAYASA",
+    "roleLabel": "Peran",
+    "teamLabel": "Konteks Tim",
+    "yearLabel": "Tahun",
+    "visitLive": "Kunjungi Situs Live",
+    "requestDemo": "Minta Demo Terpandu",
+    "maintenanceNotice": "Deployment sementara ditunda selama penyedia VPS menyelesaikan gangguan jaringan. Anda dapat meminta sesi demo melalui bagian kontak.",
+    "privateRepoBadge": "Repo Privat · Akses via Permintaan",
+    "viewSource": "Lihat Profil GitHub",
+    "metricsHeading": "Metrik & Spesifikasi Terverifikasi",
+    "sections": {
+      "problem": "01 // Konteks & Masalah",
+      "solution": "02 // Arsitektur Sistem & Solusi",
+      "decisions": "03 // Keputusan Rekayasa Utama",
+      "outcomes": "04 // Hasil & Tech Stack",
+      "techStack": "Tech Stack"
+    },
+    "nextCaseStudy": "Studi Kasus Berikutnya",
+    "diagramNote": "Cetak Biru Arsitektur · Screenshot produksi disinkronkan via Sanity di Fase 2"
+  },
+  "HomePlaceholders": {
+    "aboutEyebrow": "TENTANG & STACK",
+    "aboutHeading": "Hadir di Milestone 4",
+    "aboutBody": "Pemisahan tech stack yang jujur, narasi profil, serta timeline pendidikan, organisasi, dan pengalaman kerja akan dibangun pada Milestone 4.",
+    "certificationsEyebrow": "SERTIFIKASI",
+    "certificationsHeading": "Hadir di Milestone 4",
+    "certificationsBody": "Sertifikasi terverifikasi (TOEIC 695, UKK RPL, Cisco, PKL) dengan modal lightbox pratinjau akan dibangun pada Milestone 4.",
+    "contactEyebrow": "KONTAK",
+    "contactHeading": "Hadir di Milestone 4",
+    "contactBody": "Formulir kontak aman (Zod, Resend, Cloudflare Turnstile), tombol salin email, tautan sosial, dan redirect WhatsApp anti-scraping akan dibangun pada Milestone 4."
   }
 }
