@@ -1,0 +1,13 @@
+{
+  "Foundation": {
+    "name": "Fahd Khalaf Raissa",
+    "role": "FULL-STACK PRODUCT ENGINEER",
+    "milestoneNote": "Milestone 1 — Core Infrastructure Verification",
+    "activeLocaleLabel": "Active Locale",
+    "themeLabel": "Theme",
+    "darkMode": "Dark",
+    "lightMode": "Light",
+    "switchTheme": "Switch theme",
+    "switchLanguage": "Switch language"
+  }
+}

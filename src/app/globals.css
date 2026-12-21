@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.dark {
+  --bg-canvas: #07090f;
+  --bg-surface: #0d111c;
+  --bg-glass: rgba(13, 17, 28, 0.72);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --blue-start: #2563eb;
+  --blue-mid: #3b82f6;
+  --blue-end: #60a5fa;
+  --gold-core: #d4af37;
+  --gold-bright: #f5d061;
+  --gold-text: #f5d061;
+  --glow-gold:
+    0 0 24px rgba(245, 208, 97, 0.28), 0 0 4px rgba(212, 175, 55, 0.45);
+}
+
+.light {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --text-primary: #0b0f19;
+  --text-muted: #475569;
+  --blue-start: rgba(59, 130, 246, 0.22);
+  --blue-mid: rgba(59, 130, 246, 0.14);
+  --blue-end: rgba(96, 165, 250, 0.08);
+  --gold-core: #c89b2b;
+  --gold-bright: #d4af37;
+  --gold-text: #785609;
+  --glow-gold: 0 4px 20px rgba(212, 175, 55, 0.25);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-glass: var(--bg-glass);
+  --color-border-subtle: var(--border-subtle);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-blue-start: var(--blue-start);
+  --color-blue-mid: var(--blue-mid);
+  --color-blue-end: var(--blue-end);
+  --color-gold-core: var(--gold-core);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-text: var(--gold-text);
+
+  --font-display: var(--font-display), sans-serif;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+}
