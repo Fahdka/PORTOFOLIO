@@ -6,7 +6,7 @@
 
 ## 1. Color Architecture (Aturan 60–30–10)
 
-Gunakan CSS Custom Properties pada `src/app/globals.css` yang terhubung dengan Tailwind CSS v4 (`@theme inline`) dan `next-themes` (`attribute="class"`).
+Gunakan CSS Custom Properties pada `src/app/globals.css` yang terhubung dengan Tailwind CSS v4 (`@theme inline`) dan `@wrksz/themes` (`attribute="class"`).
 
 ### Dark Mode (Default — `.dark` / `:root`)
 | Peran | Token CSS | Hex / Value | Penggunaan |
