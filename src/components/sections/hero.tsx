@@ -1,13 +1,13 @@
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import {
   CvStatusPill,
   HeroStage,
   type HeroFeaturedCard,
 } from "@/components/sections/hero-stage";
-import { getFeaturedProjects } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getFeaturedProjects, getSiteSettings } from "@/lib/content";
 import { localize } from "@/types/portfolio";
 
 type HeroProps = {
@@ -28,10 +28,18 @@ function Sparkle({ className }: { className?: string }) {
 }
 
 export async function Hero({ locale }: HeroProps) {
-  const t = await getTranslations("Hero");
-  const tStatus = await getTranslations("Projects.status");
+  const [t, tStatus, siteSettings, featured] = await Promise.all([
+    getTranslations("Hero"),
+    getTranslations("Projects.status"),
+    getSiteSettings(),
+    getFeaturedProjects(),
+  ]);
 
-  const featured = getFeaturedProjects();
+  const activeCvUrl =
+    locale === "id"
+      ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
+      : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
+
   const stageCards: HeroFeaturedCard[] = featured.map((project, index) => ({
     slug: project.slug,
     indexNumber: project.indexNumber,
@@ -53,7 +61,7 @@ export async function Hero({ locale }: HeroProps) {
           <Sparkle className="text-gold-bright/90 absolute -top-2 left-0 h-4 w-4 sm:h-5 sm:w-5" />
           <Sparkle className="text-gold-bright/70 absolute -right-0.5 bottom-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
           <h1 className="font-display text-foreground text-4xl font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-            {t("headline")}
+            {siteSettings.heroHeadline || t("headline")}
           </h1>
         </div>
 
@@ -61,14 +69,16 @@ export async function Hero({ locale }: HeroProps) {
         <div className="mt-5">
           <span className="cta-luminous-gold gold-glow inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase sm:px-5 sm:py-2 sm:text-xs">
             <Sparkle className="h-3 w-3 opacity-80" />
-            <span>{t("roleBadge")}</span>
+            <span>
+              {localize(siteSettings.heroBadge, locale) || t("roleBadge")}
+            </span>
             <Sparkle className="h-3 w-3 opacity-80" />
           </span>
         </div>
 
         {/* Subheadline */}
         <p className="text-muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">
-          {t("subheadline")}
+          {localize(siteSettings.heroSubheadline, locale) || t("subheadline")}
         </p>
 
         {/* Action Row */}
@@ -97,7 +107,31 @@ export async function Hero({ locale }: HeroProps) {
             />
           </Link>
 
-          <CvStatusPill label={t("cvLabel")} note={t("cvNote")} />
+          {siteSettings.showCvButton &&
+            (activeCvUrl ? (
+              <a
+                href={activeCvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                data-cursor="pointer"
+                className="border-gold-core/45 bg-surface/80 text-foreground hover:border-gold-bright hover:text-gold-text focus-visible:ring-gold-bright inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-xs font-medium backdrop-blur-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <Download
+                  className="text-gold-text h-3.5 w-3.5"
+                  aria-hidden="true"
+                />
+                <span>{t("downloadCv")}</span>
+              </a>
+            ) : (
+              <CvStatusPill
+                label={t("cvLabel")}
+                note={
+                  localize(siteSettings.cvPlaceholderNote, locale) ||
+                  t("cvNote")
+                }
+              />
+            ))}
         </div>
       </div>
 

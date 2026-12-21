@@ -1,7 +1,8 @@
+import Image from "next/image";
 import { MapPin, Sparkles, Terminal } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { SITE_SETTINGS, SKILL_GROUPS } from "@/data/profile";
 import type { AppLocale } from "@/i18n/routing";
+import { getSiteSettings, getSkillGroups } from "@/lib/content";
 import { localize } from "@/types/portfolio";
 
 type AboutProps = {
@@ -9,10 +10,14 @@ type AboutProps = {
 };
 
 export async function About({ locale }: AboutProps) {
-  const t = await getTranslations("About");
+  const [t, siteSettings, skillGroups] = await Promise.all([
+    getTranslations("About"),
+    getSiteSettings(),
+    getSkillGroups(),
+  ]);
 
-  const coreGroups = SKILL_GROUPS.filter((g) => g.tier === "core");
-  const exploringGroups = SKILL_GROUPS.filter((g) => g.tier === "exploring");
+  const coreGroups = skillGroups.filter((g) => g.tier === "core");
+  const exploringGroups = skillGroups.filter((g) => g.tier === "exploring");
 
   return (
     <section
@@ -29,34 +34,47 @@ export async function About({ locale }: AboutProps) {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left: Monogram Identity Card & Bio */}
+        {/* Left: Profile Photo or Monogram Identity Card & Bio */}
         <div className="border-border-subtle bg-surface/85 flex flex-col gap-6 rounded-2xl border p-6 backdrop-blur-sm sm:p-8 lg:col-span-5">
-          {/* Architectural Monogram Visual Fallback */}
           <div className="border-border-strong bg-canvas/85 bg-architectural-grid relative flex items-center gap-5 rounded-2xl border p-5">
-            <div className="border-gold-core/50 bg-surface gold-glow font-display text-foreground flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border text-3xl font-extrabold tracking-tight">
-              {SITE_SETTINGS.monogram}
-            </div>
+            {siteSettings.profileImage ? (
+              <div className="border-gold-core/50 bg-surface gold-glow relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border">
+                <Image
+                  src={siteSettings.profileImage}
+                  alt={siteSettings.ownerName}
+                  fill
+                  sizes="80px"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <div className="border-gold-core/50 bg-surface gold-glow font-display text-foreground flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border text-3xl font-extrabold tracking-tight">
+                {siteSettings.monogram}
+              </div>
+            )}
             <div className="min-w-0 space-y-1.5">
               <p className="font-display text-foreground text-lg font-bold tracking-tight">
-                {SITE_SETTINGS.ownerName}
+                {siteSettings.ownerName}
               </p>
               <p className="text-gold-text font-mono text-[11px] font-medium">
-                {localize(SITE_SETTINGS.heroBadge, locale)}
+                {localize(siteSettings.heroBadge, locale)}
               </p>
               <p className="text-muted flex items-center gap-1.5 font-mono text-[11px]">
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{localize(SITE_SETTINGS.location, locale)}</span>
+                <span>{localize(siteSettings.location, locale)}</span>
               </p>
             </div>
           </div>
 
-          <p className="text-muted -mt-3 font-mono text-[10px]">
-            {t("profileFallbackLabel")}
-          </p>
+          {!siteSettings.profileImage && (
+            <p className="text-muted -mt-3 font-mono text-[10px]">
+              {t("profileFallbackLabel")}
+            </p>
+          )}
 
           {/* Bio Narrative */}
           <div className="space-y-4">
-            {localize(SITE_SETTINGS.aboutBio, locale).map((paragraph) => (
+            {localize(siteSettings.aboutBio, locale).map((paragraph) => (
               <p
                 key={paragraph}
                 className="text-foreground/90 text-sm leading-[1.75] sm:text-base"
@@ -68,7 +86,7 @@ export async function About({ locale }: AboutProps) {
 
           {/* Factual Status Highlights */}
           <ul className="border-border-subtle space-y-2 border-t pt-5">
-            {localize(SITE_SETTINGS.statusHighlights, locale).map((item) => (
+            {localize(siteSettings.statusHighlights, locale).map((item) => (
               <li
                 key={item}
                 className="text-muted flex items-center gap-2 font-mono text-xs"

@@ -7,6 +7,7 @@
   "Nav": {
     "brandName": "FAHD KHALAF RAISSA",
     "availableShort": "TERSEDIA",
+    "unavailableShort": "SIBUK",
     "availableFull": "Tersedia untuk Proyek & Magang",
     "links": {
       "works": "Karya Pilihan",
@@ -38,6 +39,7 @@
     "ctaPrimary": "Lihat Karya Pilihan",
     "ctaSecondary": "Mari Bangun",
     "cvLabel": "CV Segera Diperbarui",
+    "downloadCv": "Unduh CV (PDF)",
     "cvNote": "CV PDF terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi dan akan tersedia untuk diunduh langsung di sini.",
     "dragHint": "Stack interaktif · geser atau arahkan",
     "featuredLabel": "Studi Kasus Unggulan"
@@ -79,6 +81,7 @@
       "techStack": "Tech Stack"
     },
     "nextCaseStudy": "Studi Kasus Berikutnya",
+    "galleryHeading": "Galeri Produksi",
     "diagramNote": "Cetak Biru Arsitektur · Screenshot produksi disinkronkan via Sanity di Fase 2"
   },
   "About": {
@@ -146,6 +149,9 @@
     "secondaryLinks": "Sekunder",
     "cvTitle": "Resume / CV (PDF)",
     "cvStatus": "CV Product Engineer segera diperbarui.",
+    "cvDownload": "Unduh CV (PDF)",
+    "cvDownloadEn": "PDF English",
+    "cvDownloadId": "PDF Indonesia",
     "form": {
       "heading": "Kirim Pesan",
       "nameLabel": "Nama",

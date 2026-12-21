@@ -4,20 +4,28 @@ import { useState } from "react";
 import { Check, Copy, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+type CopyEmailButtonProps = {
+  emailLocal?: string;
+  emailDomain?: string;
+};
+
 // Assembled only in the browser click handler to avoid exposing raw mailto: in static HTML
-function assemblePublicEmail(): string {
-  const localPart = ["fahdka", "06"].join(".");
-  const domainPart = ["gmail", "com"].join(".");
+function assemblePublicEmail(local?: string, domain?: string): string {
+  const localPart = local || ["fahdka", "06"].join(".");
+  const domainPart = domain || ["gmail", "com"].join(".");
   return `${localPart}${String.fromCharCode(64)}${domainPart}`;
 }
 
-export function CopyEmailButton() {
+export function CopyEmailButton({
+  emailLocal,
+  emailDomain,
+}: CopyEmailButtonProps = {}) {
   const t = useTranslations("Contact");
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   const handleCopy = async () => {
     try {
-      const address = assemblePublicEmail();
+      const address = assemblePublicEmail(emailLocal, emailDomain);
       await navigator.clipboard.writeText(address);
       setStatus("copied");
       window.setTimeout(() => setStatus("idle"), 2600);

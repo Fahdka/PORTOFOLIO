@@ -43,6 +43,12 @@ export interface ProjectArchitecturePreview {
   footerMeta: Localized<string>;
 }
 
+export interface ProjectGalleryImage {
+  url: string;
+  alt?: Localized<string>;
+  caption?: Localized<string>;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   indexNumber: string;
@@ -60,6 +66,9 @@ export interface ProjectCaseStudy {
   liveUrl?: string;
   repoUrl?: string;
   isPrivateRepo: boolean;
+  coverImage?: string | null;
+  coverImageAlt?: Localized<string>;
+  gallery?: ProjectGalleryImage[];
   techStack: string[];
   metrics: ProjectMetric[];
   problem: Localized<string[]>;
@@ -141,13 +150,20 @@ export interface SiteSettingsData {
   location: Localized<string>;
   availabilityStatus: Localized<string>;
   isAvailable: boolean;
+  heroHeadline: string;
   heroBadge: Localized<string>;
+  heroSubheadline: Localized<string>;
   aboutBio: Localized<string[]>;
   statusHighlights: Localized<string[]>;
   profileImage: string | null;
+  publicEmail?: string;
+  showPublicEmail: boolean;
   showWhatsappButton: boolean;
   whatsappDefaultMessage: Localized<string>;
   socialLinks: SocialLink[];
+  cvFileIdUrl: string | null;
+  cvFileEnUrl: string | null;
   showCvButton: boolean;
   cvPlaceholderNote: Localized<string>;
+  skillGroups?: readonly SkillGroup[];
 }

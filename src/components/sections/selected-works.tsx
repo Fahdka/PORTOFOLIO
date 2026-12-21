@@ -1,16 +1,19 @@
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ProjectCard } from "@/components/projects/project-card";
-import { PROJECTS } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getProjects } from "@/lib/content";
 
 type SelectedWorksProps = {
   locale: AppLocale;
 };
 
 export async function SelectedWorks({ locale }: SelectedWorksProps) {
-  const t = await getTranslations("Projects");
+  const [t, projects] = await Promise.all([
+    getTranslations("Projects"),
+    getProjects(),
+  ]);
 
   return (
     <section
@@ -44,7 +47,7 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {PROJECTS.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.id} project={project} locale={locale} />
         ))}
       </div>

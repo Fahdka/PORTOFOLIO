@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS } from "@/data/projects";
 import { routing } from "@/i18n/routing";
+import { getProjects } from "@/lib/content";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fahdka.my.id";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getProjects();
   const staticPaths = ["", "/projects", "/certifications"];
-  const projectPaths = PROJECTS.map((project) => `/projects/${project.slug}`);
+  const projectPaths = projects.map((project) => `/projects/${project.slug}`);
   const allPaths = [...staticPaths, ...projectPaths];
 
   return routing.locales.flatMap((locale) =>

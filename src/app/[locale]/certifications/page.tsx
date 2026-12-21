@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CertificationsGrid } from "@/components/certifications/certifications-grid";
-import { CERTIFICATIONS } from "@/data/certifications";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getCertifications } from "@/lib/content";
 
 type CertificationsPageProps = {
   params: Promise<{ locale: string }>;
@@ -35,7 +35,10 @@ export default async function CertificationsArchivePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const typedLocale = locale as AppLocale;
-  const t = await getTranslations("Certifications");
+  const [t, certifications] = await Promise.all([
+    getTranslations("Certifications"),
+    getCertifications(),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
@@ -60,7 +63,11 @@ export default async function CertificationsArchivePage({
         </p>
       </header>
 
-      <CertificationsGrid items={CERTIFICATIONS} locale={typedLocale} showFilters />
+      <CertificationsGrid
+        items={certifications}
+        locale={typedLocale}
+        showFilters
+      />
 
       <p className="border-border-subtle bg-surface/65 text-muted mt-8 rounded-2xl border border-dashed p-5 font-mono text-xs leading-relaxed">
         {t("upcomingNote")}

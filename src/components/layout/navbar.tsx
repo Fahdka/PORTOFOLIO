@@ -17,7 +17,19 @@ const NAV_ITEMS = [
   { key: "contact", href: "/#contact" },
 ] as const;
 
-export function Navbar() {
+type NavbarProps = {
+  ownerName?: string;
+  monogram?: string;
+  isAvailable?: boolean;
+  availabilityStatus?: string;
+};
+
+export function Navbar({
+  ownerName,
+  monogram = "FK",
+  isAvailable = true,
+  availabilityStatus,
+}: NavbarProps) {
   const t = useTranslations("Nav");
   const locale = useLocale() as AppLocale;
   const router = useRouter();
@@ -28,6 +40,12 @@ export function Navbar() {
 
   const isDark = hydrated ? resolvedTheme !== "light" : true;
   const nextLocale: AppLocale = locale === "en" ? "id" : "en";
+  const displayName = ownerName ? ownerName.toUpperCase() : t("brandName");
+  const shortStatus = isAvailable ? t("availableShort") : t("unavailableShort");
+  const fullStatus = availabilityStatus || t("availableFull");
+  const statusDotClass = isAvailable
+    ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"
+    : "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]";
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -70,23 +88,29 @@ export function Navbar() {
             className="focus-visible:ring-gold-bright flex shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:ring-2 focus-visible:outline-none"
           >
             <span className="border-border-strong bg-surface font-display text-foreground relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-xs font-extrabold tracking-tight">
-              FK
+              {monogram}
               <span
                 aria-hidden="true"
-                className="border-surface absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 bg-emerald-400 lg:hidden"
+                className={cn(
+                  "border-surface absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 lg:hidden",
+                  isAvailable ? "bg-emerald-400" : "bg-amber-400"
+                )}
               />
             </span>
 
             <span className="hidden min-w-0 flex-col leading-none lg:flex">
               <span className="font-display text-foreground text-xs font-bold tracking-[0.06em] whitespace-nowrap">
-                {t("brandName")}
+                {displayName}
               </span>
               <span className="text-muted mt-1 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"
+                  className={cn(
+                    "inline-block h-1.5 w-1.5 rounded-full",
+                    statusDotClass
+                  )}
                 />
-                {t("availableShort")}
+                {shortStatus}
               </span>
             </span>
           </Link>
@@ -225,14 +249,17 @@ export function Navbar() {
             >
               <div className="border-border-subtle mb-2 flex items-center justify-between border-b pb-3">
                 <span className="font-display text-foreground text-xs font-bold tracking-[0.06em]">
-                  {t("brandName")}
+                  {displayName}
                 </span>
                 <span className="text-muted flex items-center gap-1.5 font-mono text-[10px]">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"
+                    className={cn(
+                      "inline-block h-1.5 w-1.5 rounded-full",
+                      isAvailable ? "bg-emerald-400" : "bg-amber-400"
+                    )}
                   />
-                  {t("availableShort")}
+                  {shortStatus}
                 </span>
               </div>
 
@@ -253,9 +280,7 @@ export function Navbar() {
                 </Link>
               ))}
 
-              <p className="text-muted px-3 pt-2 text-xs">
-                {t("availableFull")}
-              </p>
+              <p className="text-muted px-3 pt-2 text-xs">{fullStatus}</p>
 
               <Link
                 href="/#contact"

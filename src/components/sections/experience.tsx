@@ -1,14 +1,17 @@
 import { getTranslations } from "next-intl/server";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
-import { EXPERIENCES } from "@/data/experiences";
 import type { AppLocale } from "@/i18n/routing";
+import { getExperiences } from "@/lib/content";
 
 type ExperienceProps = {
   locale: AppLocale;
 };
 
 export async function Experience({ locale }: ExperienceProps) {
-  const t = await getTranslations("Experience");
+  const [t, experiences] = await Promise.all([
+    getTranslations("Experience"),
+    getExperiences(),
+  ]);
 
   return (
     <section
@@ -27,7 +30,7 @@ export async function Experience({ locale }: ExperienceProps) {
         </p>
       </div>
 
-      <ExperienceTimeline items={EXPERIENCES} locale={locale} />
+      <ExperienceTimeline items={experiences} locale={locale} />
     </section>
   );
 }

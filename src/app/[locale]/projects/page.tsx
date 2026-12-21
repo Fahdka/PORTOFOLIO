@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectCard } from "@/components/projects/project-card";
-import { PROJECTS } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getProjects } from "@/lib/content";
 
 type ProjectsPageProps = {
   params: Promise<{ locale: string }>;
@@ -35,7 +35,10 @@ export default async function ProjectsArchivePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const typedLocale = locale as AppLocale;
-  const t = await getTranslations("Projects");
+  const [t, projects] = await Promise.all([
+    getTranslations("Projects"),
+    getProjects(),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
@@ -61,7 +64,7 @@ export default async function ProjectsArchivePage({
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {PROJECTS.map((project) => (
+        {projects.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}

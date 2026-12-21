@@ -7,6 +7,7 @@
   "Nav": {
     "brandName": "FAHD KHALAF RAISSA",
     "availableShort": "AVAILABLE",
+    "unavailableShort": "BUSY",
     "availableFull": "Available for Projects & Internships",
     "links": {
       "works": "Selected Works",
@@ -38,6 +39,7 @@
     "ctaPrimary": "Explore Selected Works",
     "ctaSecondary": "Let's Build",
     "cvLabel": "CV Updating Soon",
+    "downloadCv": "Download CV (PDF)",
     "cvNote": "The latest Full-Stack Product Engineer CV PDF is being finalized and will be downloadable directly here.",
     "dragHint": "Interactive stack · drag or hover",
     "featuredLabel": "Featured Case Studies"
@@ -79,6 +81,7 @@
       "techStack": "Tech Stack"
     },
     "nextCaseStudy": "Next Case Study",
+    "galleryHeading": "Production Gallery",
     "diagramNote": "Architecture Blueprint · Production screenshots synced via Sanity in Phase 2"
   },
   "About": {
@@ -146,6 +149,9 @@
     "secondaryLinks": "Secondary",
     "cvTitle": "Resume / CV (PDF)",
     "cvStatus": "Product Engineer CV is currently being updated.",
+    "cvDownload": "Download CV (PDF)",
+    "cvDownloadEn": "English PDF",
+    "cvDownloadId": "Indonesian PDF",
     "form": {
       "heading": "Send a Message",
       "nameLabel": "Name",

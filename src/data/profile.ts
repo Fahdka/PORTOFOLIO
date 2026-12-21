@@ -12,9 +12,14 @@ export const SITE_SETTINGS: SiteSettingsData = {
     id: "Tersedia untuk Proyek & Magang",
   },
   isAvailable: true,
+  heroHeadline: "FAHD KHALAF RAISSA",
   heroBadge: {
     en: "FULL-STACK PRODUCT ENGINEER",
     id: "FULL-STACK PRODUCT ENGINEER",
+  },
+  heroSubheadline: {
+    en: "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
+    id: "Merancang dan membangun produk web end-to-end—dari arsitektur backend dan pemodelan database yang tangguh hingga antarmuka interaktif berperforma tinggi.",
   },
   aboutBio: {
     en: [
@@ -39,6 +44,7 @@ export const SITE_SETTINGS: SiteSettingsData = {
     ],
   },
   profileImage: null,
+  showPublicEmail: true,
   showWhatsappButton: true,
   whatsappDefaultMessage: {
     en: "Hi Fahd, I saw your portfolio at fahdka.my.id and would like to discuss...",
@@ -67,6 +73,8 @@ export const SITE_SETTINGS: SiteSettingsData = {
       priority: "secondary",
     },
   ],
+  cvFileIdUrl: null,
+  cvFileEnUrl: null,
   showCvButton: true,
   cvPlaceholderNote: {
     en: "CV Product Engineer is currently being updated. PDF download will be enabled directly from Sanity Studio.",

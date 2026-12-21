@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DeploymentBadge } from "@/components/projects/deployment-badge";
@@ -25,6 +26,22 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
         className="focus-visible:ring-gold-bright flex h-full flex-col justify-between gap-6 rounded-2xl p-6 focus-visible:ring-2 focus-visible:outline-none sm:p-7"
       >
         <div className="space-y-5">
+          {project.coverImage && (
+            <div className="border-border-subtle bg-canvas relative aspect-[16/9] w-full overflow-hidden rounded-xl border">
+              <Image
+                src={project.coverImage}
+                alt={
+                  project.coverImageAlt
+                    ? localize(project.coverImageAlt, locale)
+                    : localize(project.title, locale)
+                }
+                fill
+                sizes="(max-width: 1024px) 100vw, 520px"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          )}
+
           {/* Header Row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 font-mono text-xs">

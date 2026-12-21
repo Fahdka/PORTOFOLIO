@@ -1,17 +1,19 @@
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CertificationsGrid } from "@/components/certifications/certifications-grid";
-import { getFeaturedCertifications } from "@/data/certifications";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { getFeaturedCertifications } from "@/lib/content";
 
 type CertificationsProps = {
   locale: AppLocale;
 };
 
 export async function Certifications({ locale }: CertificationsProps) {
-  const t = await getTranslations("Certifications");
-  const featured = getFeaturedCertifications();
+  const [t, featured] = await Promise.all([
+    getTranslations("Certifications"),
+    getFeaturedCertifications(),
+  ]);
 
   return (
     <section

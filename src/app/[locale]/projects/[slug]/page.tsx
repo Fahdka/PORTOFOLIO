@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   AlertTriangle,
@@ -12,18 +13,19 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArchitecturePreview } from "@/components/projects/architecture-preview";
 import { DeploymentBadge } from "@/components/projects/deployment-badge";
-import { getNextProject, getProjectBySlug, PROJECTS } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { getNextProject, getProjectBySlug, getProjects } from "@/lib/content";
 import { localize } from "@/types/portfolio";
 
 type ProjectDetailPageProps = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return routing.locales.flatMap((locale) =>
-    PROJECTS.map((project) => ({
+    projects.map((project) => ({
       locale,
       slug: project.slug,
     }))
@@ -34,7 +36,7 @@ export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
 
   if (!project) {
     return {
@@ -63,7 +65,7 @@ export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -71,8 +73,10 @@ export default async function ProjectDetailPage({
 
   setRequestLocale(locale);
   const typedLocale = locale as AppLocale;
-  const t = await getTranslations("CaseStudy");
-  const nextProject = getNextProject(project.slug);
+  const [t, nextProject] = await Promise.all([
+    getTranslations("CaseStudy"),
+    getNextProject(project.slug),
+  ]);
 
   const isLiveWithUrl =
     project.deploymentStatus === "live" && Boolean(project.liveUrl);
@@ -230,7 +234,24 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      {/* Visual Architecture Preview Frame */}
+      {/* Optional Cover Image & Visual Architecture Preview Frame */}
+      {project.coverImage && (
+        <div className="border-border-subtle bg-canvas relative mt-12 aspect-[16/9] w-full overflow-hidden rounded-2xl border">
+          <Image
+            src={project.coverImage}
+            alt={
+              project.coverImageAlt
+                ? localize(project.coverImageAlt, typedLocale)
+                : localize(project.title, typedLocale)
+            }
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 960px"
+            className="object-cover"
+          />
+        </div>
+      )}
+
       <div className="mt-12">
         <ArchitecturePreview
           preview={project.previewDiagram}
@@ -238,6 +259,42 @@ export default async function ProjectDetailPage({
           note={t("diagramNote")}
         />
       </div>
+
+      {/* Optional Production Screenshots Gallery */}
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="mt-14 space-y-5">
+          <h2 className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase">
+            {t("galleryHeading")}
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {project.gallery.map((item) => (
+              <figure
+                key={item.url}
+                className="border-border-subtle bg-surface/80 overflow-hidden rounded-2xl border"
+              >
+                <div className="bg-canvas relative aspect-[16/10] w-full">
+                  <Image
+                    src={item.url}
+                    alt={
+                      item.alt
+                        ? localize(item.alt, typedLocale)
+                        : localize(project.title, typedLocale)
+                    }
+                    fill
+                    sizes="(max-width: 768px) 100vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+                {item.caption && (
+                  <figcaption className="text-muted px-4 py-3 font-mono text-[11px]">
+                    {localize(item.caption, typedLocale)}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Narrative Case Study Sections */}
       <div className="mt-16 space-y-16">

@@ -10,9 +10,10 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { SITE_SETTINGS } from "@/data/profile";
+import { getSiteSettings } from "@/lib/content";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { localize } from "@/types/portfolio";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -100,13 +101,14 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
+  const siteSettings = await getSiteSettings();
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
-        name: SITE_SETTINGS.ownerName,
+        name: siteSettings.ownerName,
         url: SITE_URL,
         jobTitle: "Full-Stack Product Engineer",
         address: {
@@ -114,7 +116,7 @@ export default async function LocaleLayout({
           addressLocality: "Batam",
           addressCountry: "ID",
         },
-        sameAs: SITE_SETTINGS.socialLinks.map((link) => link.url),
+        sameAs: siteSettings.socialLinks.map((link) => link.url),
       },
       {
         "@type": "WebSite",
@@ -150,10 +152,22 @@ export default async function LocaleLayout({
             <SmoothScroll>
               <AmbientBackground />
               <CustomCursor />
-              <Navbar />
+              <Navbar
+                ownerName={siteSettings.ownerName}
+                monogram={siteSettings.monogram}
+                isAvailable={siteSettings.isAvailable}
+                availabilityStatus={localize(
+                  siteSettings.availabilityStatus,
+                  locale
+                )}
+              />
               <div className="flex min-h-screen flex-col">
                 <main className="flex-1">{children}</main>
-                <Footer />
+                <Footer
+                  ownerName={siteSettings.ownerName}
+                  monogram={siteSettings.monogram}
+                  location={localize(siteSettings.location, locale)}
+                />
               </div>
             </SmoothScroll>
           </ThemeProvider>
