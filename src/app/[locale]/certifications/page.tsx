@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CertificationsGrid } from "@/components/certifications/certifications-grid";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
+
+type CertificationsPageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: CertificationsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Certifications" });
+
+  return {
+    title: `${t("archiveTitle")} — Fahd Khalaf Raissa`,
+    description: t("archiveSubtitle"),
+    alternates: {
+      canonical: `/${locale}/certifications`,
+      languages: {
+        en: "/en/certifications",
+        id: "/id/certifications",
+      },
+    },
+  };
+}
+
+export default async function CertificationsArchivePage({
+  params,
+}: CertificationsPageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const typedLocale = locale as AppLocale;
+  const t = await getTranslations("Certifications");
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
+      <Link
+        href="/"
+        data-cursor="pointer"
+        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{t("backHome")}</span>
+      </Link>
+
+      <header className="mt-6 mb-10 space-y-3">
+        <span className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase">
+          {t("eyebrow")}
+        </span>
+        <h1 className="font-display text-foreground text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+          {t("archiveTitle")}
+        </h1>
+        <p className="text-muted max-w-[65ch] text-base leading-relaxed">
+          {t("archiveSubtitle")}
+        </p>
+      </header>
+
+      <CertificationsGrid items={CERTIFICATIONS} locale={typedLocale} showFilters />
+
+      <p className="border-border-subtle bg-surface/65 text-muted mt-8 rounded-2xl border border-dashed p-5 font-mono text-xs leading-relaxed">
+        {t("upcomingNote")}
+      </p>
+    </div>
+  );
+}

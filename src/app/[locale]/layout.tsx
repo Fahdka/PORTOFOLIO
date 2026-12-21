@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { SITE_SETTINGS } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import "../globals.css";
@@ -35,11 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Fahd Khalaf Raissa — Full-Stack Product Engineer",
-  description:
-    "Personal portfolio and studio of Fahd Khalaf Raissa, Full-Stack Product Engineer.",
-};
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fahdka.my.id";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -49,6 +46,48 @@ type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+  const t = await getTranslations({
+    locale: resolvedLocale,
+    namespace: "Metadata",
+  });
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("title"),
+      template: "%s | Fahd Khalaf Raissa",
+    },
+    description: t("description"),
+    alternates: {
+      canonical: `/${resolvedLocale}`,
+      languages: {
+        en: "/en",
+        id: "/id",
+      },
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      url: `${SITE_URL}/${resolvedLocale}`,
+      siteName: "fahdka.my.id",
+      locale: t("ogLocale"),
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
@@ -62,6 +101,30 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        name: SITE_SETTINGS.ownerName,
+        url: SITE_URL,
+        jobTitle: "Full-Stack Product Engineer",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Batam",
+          addressCountry: "ID",
+        },
+        sameAs: SITE_SETTINGS.socialLinks.map((link) => link.url),
+      },
+      {
+        "@type": "WebSite",
+        name: "fahdka.my.id",
+        url: SITE_URL,
+        inLanguage: ["en", "id"],
+      },
+    ],
+  };
+
   return (
     <html
       lang={locale}
@@ -73,6 +136,10 @@ export default async function LocaleLayout({
       )}
     >
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <NextIntlClientProvider>
           <ThemeProvider
             attribute="class"

@@ -1,4 +1,9 @@
 {
+  "Metadata": {
+    "title": "Fahd Khalaf Raissa — Full-Stack Product Engineer",
+    "description": "Portofolio dan personal studio dwibahasa Fahd Khalaf Raissa, Full-Stack Product Engineer di Batam, Indonesia.",
+    "ogLocale": "id_ID"
+  },
   "Nav": {
     "brandName": "FAHD KHALAF RAISSA",
     "availableShort": "TERSEDIA",
@@ -76,15 +81,95 @@
     "nextCaseStudy": "Studi Kasus Berikutnya",
     "diagramNote": "Cetak Biru Arsitektur · Screenshot produksi disinkronkan via Sanity di Fase 2"
   },
-  "HomePlaceholders": {
-    "aboutEyebrow": "TENTANG & STACK",
-    "aboutHeading": "Hadir di Milestone 4",
-    "aboutBody": "Pemisahan tech stack yang jujur, narasi profil, serta timeline pendidikan, organisasi, dan pengalaman kerja akan dibangun pada Milestone 4.",
-    "certificationsEyebrow": "SERTIFIKASI",
-    "certificationsHeading": "Hadir di Milestone 4",
-    "certificationsBody": "Sertifikasi terverifikasi (TOEIC 695, UKK RPL, Cisco, PKL) dengan modal lightbox pratinjau akan dibangun pada Milestone 4.",
-    "contactEyebrow": "KONTAK",
-    "contactHeading": "Hadir di Milestone 4",
-    "contactBody": "Formulir kontak aman (Zod, Resend, Cloudflare Turnstile), tombol salin email, tautan sosial, dan redirect WhatsApp anti-scraping akan dibangun pada Milestone 4."
+  "About": {
+    "eyebrow": "TENTANG & STACK",
+    "heading": "Berangkat dari rekayasa produk & disiplin operasional.",
+    "profileFallbackLabel": "Fallback monogram · Foto dikelola via Studio di Fase 2",
+    "locationLabel": "Lokasi",
+    "coreHeading": "Core Stack",
+    "coreBadge": "Siap Produksi",
+    "exploringHeading": "Familiar / Exploring",
+    "exploringBadge": "Sedang Didalami"
+  },
+  "Experience": {
+    "eyebrow": "LINIMASA",
+    "heading": "Pengalaman kerja, organisasi kampus, & pendidikan.",
+    "subtitle": "Disiplin operasional dan kuliah malam S1 TI yang membentuk cara saya merilis software andal.",
+    "currentBadge": "Aktif",
+    "filters": {
+      "all": "Semua",
+      "work": "Kerja",
+      "organization": "Organisasi",
+      "education": "Pendidikan"
+    }
+  },
+  "Certifications": {
+    "eyebrow": "SERTIFIKASI & PEMBELAJARAN",
+    "heading": "Kredensial terverifikasi & pembelajaran berkelanjutan.",
+    "subtitle": "Pilihan skor ujian, uji kompetensi keahlian, dan sertifikasi teknis.",
+    "viewAll": "Lihat Arsip Lengkap",
+    "archiveTitle": "Arsip Sertifikasi",
+    "archiveSubtitle": "Filter kredensial berdasarkan bidang dan klik kartu untuk meninjau detail sertifikat.",
+    "backHome": "Kembali ke Beranda",
+    "upcomingNote": "Jalur belajar tambahan (Dicoding/IDCamp AI Engineer & AWS Academy) akan dikelola dinamis melalui Sanity Studio di Fase 2 setelah file sertifikat siap.",
+    "openPreview": "Tinjau Sertifikat",
+    "emptyCategory": "Belum ada sertifikat pada kategori ini. Kredensial tambahan akan ditambahkan melalui Studio.",
+    "filters": {
+      "all": "Semua",
+      "web_engineering": "Web Engineering",
+      "ai_ml": "AI & ML",
+      "cloud_devops": "Cloud & DevOps",
+      "language_general": "Bahasa & Umum"
+    },
+    "lightbox": {
+      "close": "Tutup pratinjau",
+      "issuer": "Penerbit",
+      "issued": "Tanggal Terbit",
+      "credentialId": "ID Kredensial",
+      "verifyCredential": "Verifikasi Kredensial",
+      "placeholderNote": "Frame pratinjau editorial · Scan sertifikat resolusi tinggi akan disinkronkan dari Sanity Studio di Fase 2.",
+      "verifiedBadge": "Catatan Terverifikasi"
+    }
+  },
+  "Contact": {
+    "eyebrow": "MARI BANGUN",
+    "heading": "Terbuka untuk proyek product engineering & peluang magang.",
+    "subtitle": "Hubungi saya langsung melalui email, WhatsApp, atau formulir tervalidasi di samping. Lokasi Batam (UTC+7).",
+    "directHeading": "Jalur Kontak Langsung",
+    "copyEmail": "Salin Alamat Email",
+    "emailCopied": "Email berhasil disalin",
+    "emailCopyError": "Clipboard tidak tersedia — silakan gunakan formulir.",
+    "whatsappCta": "Hubungi via WhatsApp",
+    "whatsappSub": "Redirect server terlindungi · pesan pembuka otomatis",
+    "socialsHeading": "Profil",
+    "primaryLinks": "Utama",
+    "secondaryLinks": "Sekunder",
+    "cvTitle": "Resume / CV (PDF)",
+    "cvStatus": "CV Product Engineer segera diperbarui.",
+    "form": {
+      "heading": "Kirim Pesan",
+      "nameLabel": "Nama",
+      "namePlaceholder": "Nama Anda",
+      "emailLabel": "Email",
+      "emailPlaceholder": "anda@perusahaan.com",
+      "subjectLabel": "Subjek",
+      "subjectPlaceholder": "Diskusi proyek atau peluang magang",
+      "messageLabel": "Pesan",
+      "messagePlaceholder": "Ceritakan konteks, cakupan, linimasa, atau detail posisi...",
+      "submit": "Kirim Pesan",
+      "submitting": "Mengirim...",
+      "successSent": "Pesan diterima. Terima kasih telah menghubungi—saya akan segera membalas.",
+      "validationError": "Mohon periksa kembali kolom yang ditandai lalu coba lagi.",
+      "turnstileFailed": "Verifikasi keamanan gagal. Silakan selesaikan tantangan dan coba lagi.",
+      "devNotConfigured": "Layanan email kontak belum dikonfigurasi di environment lokal ini. Isi RESEND_API_KEY dan CONTACT_RECEIVER_EMAIL pada .env.local untuk mengaktifkan pengiriman.",
+      "serviceUnavailable": "Layanan email sementara tidak tersedia. Silakan gunakan tombol Salin Email atau WhatsApp.",
+      "sendFailed": "Pesan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi.",
+      "errors": {
+        "nameMin": "Masukkan minimal 2 karakter.",
+        "emailInvalid": "Masukkan alamat email yang valid.",
+        "subjectMin": "Masukkan subjek minimal 3 karakter.",
+        "messageMin": "Masukkan pesan minimal 10 karakter."
+      }
+    }
   }
 }

@@ -73,3 +73,81 @@ export interface ProjectCaseStudy {
 export function localize<T>(value: Localized<T>, locale: AppLocale): T {
   return value[locale];
 }
+
+export type ExperienceCategory = "education" | "organization" | "work";
+
+export interface ExperienceItem {
+  id: string;
+  category: ExperienceCategory;
+  title: Localized<string>;
+  organization: string;
+  location: string;
+  period: Localized<string>;
+  isCurrent: boolean;
+  highlights: Localized<string[]>;
+  order: number;
+}
+
+export type CertificationCategory =
+  | "web_engineering"
+  | "ai_ml"
+  | "cloud_devops"
+  | "language_general";
+
+export interface CertificationItem {
+  id: string;
+  title: Localized<string>;
+  issuer: string;
+  category: CertificationCategory;
+  issueDate: Localized<string>;
+  expiryDate?: Localized<string>;
+  certificateImage: string | null;
+  credentialUrl?: string;
+  credentialId?: string;
+  summary: Localized<string>;
+  featured: boolean;
+  order: number;
+}
+
+export type SkillTier = "core" | "exploring";
+
+export type SkillDomain =
+  | "frontend"
+  | "backend"
+  | "database"
+  | "infra"
+  | "modern_web"
+  | "ai_cloud";
+
+export interface SkillGroup {
+  id: string;
+  tier: SkillTier;
+  domain: SkillDomain;
+  label: Localized<string>;
+  items: string[];
+}
+
+export interface SocialLink {
+  platform: "github" | "linkedin" | "instagram" | "x" | "other";
+  label: string;
+  handle: string;
+  url: string;
+  priority: "primary" | "secondary";
+}
+
+export interface SiteSettingsData {
+  ownerName: string;
+  monogram: string;
+  location: Localized<string>;
+  availabilityStatus: Localized<string>;
+  isAvailable: boolean;
+  heroBadge: Localized<string>;
+  aboutBio: Localized<string[]>;
+  statusHighlights: Localized<string[]>;
+  profileImage: string | null;
+  showWhatsappButton: boolean;
+  whatsappDefaultMessage: Localized<string>;
+  socialLinks: SocialLink[];
+  showCvButton: boolean;
+  cvPlaceholderNote: Localized<string>;
+}

@@ -1,0 +1,179 @@
+"use client";
+
+import { useEffect } from "react";
+import Image from "next/image";
+import { Award, ExternalLink, ShieldCheck, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useTranslations } from "next-intl";
+import type { AppLocale } from "@/i18n/routing";
+import { motionSprings } from "@/lib/motion";
+import { localize, type CertificationItem } from "@/types/portfolio";
+
+type CertificateLightboxProps = {
+  certification: CertificationItem | null;
+  locale: AppLocale;
+  onClose: () => void;
+};
+
+export function CertificateLightbox({
+  certification,
+  locale,
+  onClose,
+}: CertificateLightboxProps) {
+  const t = useTranslations("Certifications.lightbox");
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!certification) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [certification, onClose]);
+
+  return (
+    <AnimatePresence>
+      {certification && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="certificate-lightbox-title"
+          initial={reducedMotion ? undefined : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reducedMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
+        >
+          <motion.div
+            initial={reducedMotion ? undefined : { opacity: 0, scale: 0.95, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
+            transition={motionSprings.smooth}
+            onClick={(event) => event.stopPropagation()}
+            className="border-border-strong bg-surface relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-3xl border shadow-2xl"
+          >
+            {/* Modal Header */}
+            <div className="border-border-subtle flex items-start justify-between gap-4 border-b p-5 sm:p-6">
+              <div className="space-y-1.5">
+                <span className="border-gold-core/40 bg-gold-core/10 text-gold-text inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium">
+                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                  {t("verifiedBadge")}
+                </span>
+                <h2
+                  id="certificate-lightbox-title"
+                  className="font-display text-foreground text-xl font-bold tracking-tight sm:text-2xl"
+                >
+                  {localize(certification.title, locale)}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t("close")}
+                className="border-border-subtle bg-canvas text-foreground hover:border-gold-core/50 focus-visible:ring-gold-bright flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Preview Frame */}
+            <div className="p-5 sm:p-6">
+              {certification.certificateImage ? (
+                <div className="border-border-subtle bg-canvas relative aspect-[4/3] w-full overflow-hidden rounded-2xl border">
+                  <Image
+                    src={certification.certificateImage}
+                    alt={localize(certification.title, locale)}
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 768px) 100vw, 640px"
+                  />
+                </div>
+              ) : (
+                <div className="border-gold-core/40 bg-canvas bg-architectural-grid flex min-h-[220px] flex-col items-center justify-center gap-4 rounded-2xl border p-8 text-center">
+                  <div className="border-gold-core/50 bg-surface gold-glow flex h-14 w-14 items-center justify-center rounded-2xl border">
+                    <Award
+                      className="text-gold-text h-7 w-7"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <p className="font-display text-foreground text-lg font-bold">
+                      {localize(certification.title, locale)}
+                    </p>
+                    <p className="text-gold-text font-mono text-xs">
+                      {certification.issuer}
+                    </p>
+                  </div>
+                  <p className="text-muted max-w-md font-mono text-[11px] leading-relaxed">
+                    {t("placeholderNote")}
+                  </p>
+                </div>
+              )}
+
+              <p className="text-foreground/90 mt-5 text-sm leading-relaxed">
+                {localize(certification.summary, locale)}
+              </p>
+
+              {/* Metadata Grid */}
+              <dl className="border-border-subtle bg-canvas/70 mt-5 grid gap-4 rounded-2xl border p-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-muted font-mono text-[10px] tracking-wider uppercase">
+                    {t("issuer")}
+                  </dt>
+                  <dd className="text-foreground mt-1 text-sm font-medium">
+                    {certification.issuer}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted font-mono text-[10px] tracking-wider uppercase">
+                    {t("issued")}
+                  </dt>
+                  <dd className="text-foreground mt-1 font-mono text-sm font-medium">
+                    {localize(certification.issueDate, locale)}
+                  </dd>
+                </div>
+                {certification.credentialId && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-muted font-mono text-[10px] tracking-wider uppercase">
+                      {t("credentialId")}
+                    </dt>
+                    <dd className="text-gold-text mt-1 font-mono text-xs">
+                      {certification.credentialId}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              {certification.credentialUrl && (
+                <div className="mt-5 flex justify-end">
+                  <a
+                    href={certification.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-bold focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <span>{t("verifyCredential")}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

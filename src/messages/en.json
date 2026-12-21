@@ -1,4 +1,9 @@
 {
+  "Metadata": {
+    "title": "Fahd Khalaf Raissa — Full-Stack Product Engineer",
+    "description": "Bilingual portfolio and engineering studio of Fahd Khalaf Raissa, a Full-Stack Product Engineer based in Batam, Indonesia.",
+    "ogLocale": "en_US"
+  },
   "Nav": {
     "brandName": "FAHD KHALAF RAISSA",
     "availableShort": "AVAILABLE",
@@ -76,15 +81,95 @@
     "nextCaseStudy": "Next Case Study",
     "diagramNote": "Architecture Blueprint · Production screenshots synced via Sanity in Phase 2"
   },
-  "HomePlaceholders": {
-    "aboutEyebrow": "ABOUT & STACK",
-    "aboutHeading": "Coming in Milestone 4",
-    "aboutBody": "Honest engineering stack breakdown, biography, and chronological education, leadership, and work timeline will be added in Milestone 4.",
-    "certificationsEyebrow": "CERTIFICATIONS",
-    "certificationsHeading": "Coming in Milestone 4",
-    "certificationsBody": "Verified credentials (TOEIC 695, UKK RPL, Cisco, PKL) with interactive preview lightbox will be added in Milestone 4.",
-    "contactEyebrow": "CONTACT",
-    "contactHeading": "Coming in Milestone 4",
-    "contactBody": "Server-validated contact form (Zod, Resend, Cloudflare Turnstile), copy email, social links, and anti-scraping WhatsApp redirect will be added in Milestone 4."
+  "About": {
+    "eyebrow": "ABOUT & STACK",
+    "heading": "Grounded in product engineering & operational rigor.",
+    "profileFallbackLabel": "Monogram fallback · Photo managed via Studio in Phase 2",
+    "locationLabel": "Base",
+    "coreHeading": "Core Stack",
+    "coreBadge": "Production Ready",
+    "exploringHeading": "Familiar / Exploring",
+    "exploringBadge": "Active Growth"
+  },
+  "Experience": {
+    "eyebrow": "TIMELINE",
+    "heading": "Work, campus leadership, & education.",
+    "subtitle": "Operational discipline and evening IT studies reinforcing how I deliver reliable software.",
+    "currentBadge": "Current",
+    "filters": {
+      "all": "All",
+      "work": "Work",
+      "organization": "Organizations",
+      "education": "Education"
+    }
+  },
+  "Certifications": {
+    "eyebrow": "CERTIFICATIONS & COURSEWORK",
+    "heading": "Verified credentials & continuous learning.",
+    "subtitle": "Selected examination scores, competency assessments, and technical certifications.",
+    "viewAll": "View Full Archive",
+    "archiveTitle": "Certifications Archive",
+    "archiveSubtitle": "Filter verified credentials by discipline and open any card to inspect details.",
+    "backHome": "Back to Home",
+    "upcomingNote": "Additional learning tracks (Dicoding/IDCamp AI Engineer & AWS Academy) will be published dynamically via Sanity Studio in Phase 2 once certificates are finalized.",
+    "openPreview": "Inspect Certificate",
+    "emptyCategory": "No certificates uploaded under this category yet. Additional credentials will be added via Studio.",
+    "filters": {
+      "all": "All",
+      "web_engineering": "Web Engineering",
+      "ai_ml": "AI & ML",
+      "cloud_devops": "Cloud & DevOps",
+      "language_general": "Language & General"
+    },
+    "lightbox": {
+      "close": "Close preview",
+      "issuer": "Issuer",
+      "issued": "Issued",
+      "credentialId": "Credential ID",
+      "verifyCredential": "Verify Credential",
+      "placeholderNote": "Editorial preview frame · High-resolution certificate scan will sync from Sanity Studio in Phase 2.",
+      "verifiedBadge": "Verified Record"
+    }
+  },
+  "Contact": {
+    "eyebrow": "LET'S BUILD",
+    "heading": "Open for product engineering projects & internships.",
+    "subtitle": "Reach out directly via email, WhatsApp, or the validated message form below. I reply promptly from Batam (UTC+7).",
+    "directHeading": "Direct Channels",
+    "copyEmail": "Copy Email Address",
+    "emailCopied": "Email copied to clipboard",
+    "emailCopyError": "Clipboard unavailable — use the form instead.",
+    "whatsappCta": "Message on WhatsApp",
+    "whatsappSub": "Protected server redirect · prefilled greeting",
+    "socialsHeading": "Profiles",
+    "primaryLinks": "Primary",
+    "secondaryLinks": "Secondary",
+    "cvTitle": "Resume / CV (PDF)",
+    "cvStatus": "Product Engineer CV is currently being updated.",
+    "form": {
+      "heading": "Send a Message",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@company.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Project inquiry or internship opportunity",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Share context, scope, timeline, or role details...",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successSent": "Message received. Thank you for reaching out—I will get back to you soon.",
+      "validationError": "Please review the highlighted fields and try again.",
+      "turnstileFailed": "Human verification failed. Please complete the challenge and retry.",
+      "devNotConfigured": "Contact email service is not configured in this local environment yet. Set RESEND_API_KEY and CONTACT_RECEIVER_EMAIL in .env.local to enable delivery.",
+      "serviceUnavailable": "The email service is temporarily unavailable. Please try Copy Email or WhatsApp.",
+      "sendFailed": "Could not deliver your message right now. Please try again shortly.",
+      "errors": {
+        "nameMin": "Please enter at least 2 characters.",
+        "emailInvalid": "Please enter a valid email address.",
+        "subjectMin": "Please enter a subject of at least 3 characters.",
+        "messageMin": "Please enter a message of at least 10 characters."
+      }
+    }
   }
 }
