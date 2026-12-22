@@ -70,7 +70,13 @@ export function Navbar() {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 px-3 sm:top-4 sm:px-6">
+    <>
+      {/* Top-edge gradient scrim below floating navbar to mask scrolled content cleanly */}
+      <div
+        aria-hidden="true"
+        className="from-canvas via-canvas/75 pointer-events-none fixed inset-x-0 top-0 z-30 h-20 bg-gradient-to-b to-transparent"
+      />
+      <header className="pointer-events-none fixed inset-x-0 top-3.5 z-40 px-3 sm:top-4 sm:px-6">
       <div className="pointer-events-auto mx-auto max-w-6xl">
         <nav
           aria-label="Primary navigation"
@@ -239,5 +245,6 @@ export function Navbar() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

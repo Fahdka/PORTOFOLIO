@@ -64,14 +64,15 @@
     "dragHint": "Area interaktif · geser pill bebas",
     "dragHintDesktop": "Area interaktif · geser pill bebas",
     "dragHintMobile": "Geser pill bebas di area ini",
+    "resetLayout": "Reset layout",
     "featuredLabel": "Studi Kasus Unggulan"
   },
   "Projects": {
     "eyebrow": "Studi Kasus Pilihan",
     "heading": "Dirancang untuk operasional nyata & presisi.",
     "subtitle": "Sistem produksi dan studi kasus arsitektur yang didokumentasikan lengkap dengan keputusan rekayasa, batasan teknis, serta metrik terverifikasi.",
-    "viewAll": "Lihat Semua Proyek",
-    "blogQuickLink": "Blog Rekayasa",
+    "viewAll": "Semua Proyek",
+    "blogQuickLink": "Blog",
     "labQuickLink": "Lab",
     "archiveTitle": "Arsip Proyek",
     "archiveSubtitle": "Indeks lengkap sistem produksi dan karya arsitektur terverifikasi.",

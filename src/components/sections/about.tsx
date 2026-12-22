@@ -1,7 +1,7 @@
 import { Compass, Terminal } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ProfileFlipCard } from "@/components/about/profile-flip-card";
-import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
+import { EditorialHeading, SectionReveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings, getSkillGroups } from "@/lib/content";
@@ -27,6 +27,19 @@ const DOMAIN_PILL_STYLE: Record<SkillDomain, string> = {
     "border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-300",
 };
 
+const SKILL_CHIP_COMPACT_LABELS: Record<string, string> = {
+  "GraphQL (Apollo Server v5)": "GraphQL (Apollo v5)",
+  "AI & Machine Learning Fundamentals (Dicoding/IDCamp)":
+    "AI / ML (Dicoding/IDCamp)",
+  "Cloud Computing Fundamentals (AWS Academy)": "Cloud (AWS Academy)",
+  "Cisco Networking Basics": "Cisco Networking",
+};
+
+function formatSkillChipLabel(rawLabel: string): string {
+  const trimmed = rawLabel.trim();
+  return SKILL_CHIP_COMPACT_LABELS[trimmed] ?? trimmed;
+}
+
 export async function About({ locale }: AboutProps) {
   const [t, siteSettings, skillGroups] = await Promise.all([
     getTranslations("About"),
@@ -43,16 +56,16 @@ export async function About({ locale }: AboutProps) {
   return (
     <section
       id="about"
-      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-12 sm:scroll-mt-10 sm:px-6 sm:py-16 lg:scroll-mt-7 lg:py-20"
     >
       <SectionReveal>
-        <div className="mb-8 space-y-2.5 sm:mb-10">
-          <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+        <div className="mb-8 sm:mb-10">
+          <span className="text-gold-text block font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+          <EditorialHeading className="font-display text-ink mt-2.5 max-w-2xl text-3xl leading-[1.12] font-bold tracking-[-0.03em] sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem] lg:leading-[1.12]">
             {t("heading")}
-          </MaskedHeading>
+          </EditorialHeading>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -97,11 +110,11 @@ export async function About({ locale }: AboutProps) {
                         <span
                           key={item}
                           className={cn(
-                            "rounded-lg border px-2.5 py-1 font-sans text-xs font-medium",
+                            "inline-flex max-w-full items-center rounded-lg border px-2.5 py-1 font-sans text-xs leading-snug font-medium",
                             DOMAIN_PILL_STYLE[group.domain]
                           )}
                         >
-                          {item}
+                          {formatSkillChipLabel(item)}
                         </span>
                       ))}
                     </div>
@@ -137,11 +150,11 @@ export async function About({ locale }: AboutProps) {
                         <span
                           key={item}
                           className={cn(
-                            "rounded-lg border px-2.5 py-1 font-sans text-xs",
+                            "inline-flex max-w-full items-center rounded-lg border px-2.5 py-1 font-sans text-xs leading-snug font-medium",
                             DOMAIN_PILL_STYLE[group.domain]
                           )}
                         >
-                          {item}
+                          {formatSkillChipLabel(item)}
                         </span>
                       ))}
                     </div>

@@ -43,6 +43,7 @@ export async function Hero({ locale }: HeroProps) {
     <HeroStage
       dragHintDesktop={t("dragHintDesktop")}
       dragHintMobile={t("dragHintMobile")}
+      resetLayoutLabel={t("resetLayout")}
     >
       <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
         {/* Human Identity Pill (links cleanly to #about, no green status dot) */}

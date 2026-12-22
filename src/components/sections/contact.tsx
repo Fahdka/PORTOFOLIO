@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact/contact-form";
 import { DirectChannelsBar } from "@/components/contact/direct-channels-bar";
 import { RequestCvButton } from "@/components/cv/request-cv-button";
-import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
+import { EditorialHeading, SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
 
@@ -52,16 +52,16 @@ export async function Contact({ locale }: ContactProps) {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-12 sm:scroll-mt-10 sm:px-6 sm:py-16 lg:scroll-mt-7 lg:py-20"
     >
       <SectionReveal>
-        <div className="mb-8 space-y-2.5 sm:mb-10">
-          <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+        <div className="mb-8 sm:mb-10">
+          <span className="text-gold-text block font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+          <EditorialHeading className="font-display text-ink mt-2.5 mb-3 max-w-2xl text-3xl leading-[1.12] font-bold tracking-[-0.03em] sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem] lg:leading-[1.12]">
             {t("heading")}
-          </MaskedHeading>
+          </EditorialHeading>
           <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
             {t("subtitle")}
           </p>

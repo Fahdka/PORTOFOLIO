@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CertificationsGrid } from "@/components/certifications/certifications-grid";
 import { SmartLink } from "@/components/layout/smart-link";
-import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
+import { EditorialHeading, SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getFeaturedCertifications } from "@/lib/content";
 
@@ -19,17 +19,17 @@ export async function Certifications({ locale }: CertificationsProps) {
   return (
     <section
       id="certifications"
-      className="mx-auto max-w-6xl scroll-mt-12 overflow-x-clip px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 overflow-x-clip px-4 py-12 sm:scroll-mt-10 sm:px-6 sm:py-16 lg:scroll-mt-7 lg:py-20"
     >
       <SectionReveal>
         <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
-          <div className="space-y-2.5">
-            <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+          <div className="min-w-0 flex-1">
+            <span className="text-gold-text block font-sans text-xs font-semibold tracking-wide">
               {t("eyebrow")}
             </span>
-            <MaskedHeading className="font-display text-foreground text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            <EditorialHeading className="font-display text-ink mt-2.5 mb-3 text-3xl leading-[1.12] font-bold tracking-[-0.03em] sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem] lg:leading-[1.12]">
               {t("heading")}
-            </MaskedHeading>
+            </EditorialHeading>
             <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
               {t("subtitle")}
             </p>

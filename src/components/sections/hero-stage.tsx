@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
   useScroll,
   useTransform,
+  type PanInfo,
 } from "motion/react";
 import { motionSprings } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -67,54 +70,73 @@ const PILL_DRAG_SHADOW: Record<StackPillTone, string> = {
   gold: "0 14px 32px -6px rgba(212, 166, 74, 0.48)",
 };
 
+const DRAG_TRANSITION = {
+  bounceStiffness: 260,
+  bounceDamping: 22,
+  power: 0.25,
+} as const;
+
 type DraggableStackPillProps = {
   label: string;
   tone: StackPillTone;
   constraintsRef: React.RefObject<HTMLElement | null>;
-  resetEpoch: number;
+  zIndex: number;
   reducedMotion: boolean;
+  onBringToFront: (label: string) => void;
+  onMoved: () => void;
 };
 
 function DraggableStackPill({
   label,
   tone,
   constraintsRef,
-  resetEpoch,
+  zIndex,
   reducedMotion,
+  onBringToFront,
+  onMoved,
 }: DraggableStackPillProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  useEffect(() => {
-    if (resetEpoch === 0) return;
-    x.set(0);
-    y.set(0);
-  }, [resetEpoch, x, y]);
+  const handleDragEnd = (
+    _event: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => {
+    const movedDistance = Math.hypot(info.offset.x, info.offset.y);
+    const currentOffset = Math.hypot(x.get(), y.get());
+    if (movedDistance > 4 || currentOffset > 4) {
+      onMoved();
+    }
+  };
 
   return (
     <motion.span
       drag={!reducedMotion}
       dragConstraints={constraintsRef}
       dragSnapToOrigin={false}
-      dragElastic={0.14}
+      dragElastic={0.12}
       dragMomentum={true}
-      style={{ x, y }}
+      dragTransition={DRAG_TRANSITION}
+      style={{ x, y, zIndex }}
       initial={false}
-      whileHover={reducedMotion ? undefined : { scale: 1.07, y: -2 }}
+      // Keep whileHover/whileTap free of x/y so desktop hover never snaps a dragged pill back to origin
+      whileHover={reducedMotion ? undefined : { scale: 1.06 }}
       whileTap={reducedMotion ? undefined : { scale: 0.96 }}
       whileDrag={
         reducedMotion
           ? undefined
           : {
-              scale: 1.07,
-              zIndex: 30,
+              scale: 1.08,
               boxShadow: PILL_DRAG_SHADOW[tone],
             }
       }
       transition={motionSprings.snappy}
+      onPointerDown={() => onBringToFront(label)}
+      onDragStart={() => onBringToFront(label)}
+      onDragEnd={handleDragEnd}
       data-cursor="pointer"
       className={cn(
-        "relative z-10 inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium shadow-xs backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-200 select-none",
+        "relative inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium shadow-xs backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-200 select-none",
         !reducedMotion && "cursor-grab touch-none active:cursor-grabbing",
         PILL_TONE_CLASSES[tone]
       )}
@@ -128,25 +150,55 @@ type HeroStageProps = {
   children: ReactNode;
   dragHintDesktop: string;
   dragHintMobile: string;
+  resetLayoutLabel: string;
 };
 
 export function HeroStage({
   children,
   dragHintDesktop,
   dragHintMobile,
+  resetLayoutLabel,
 }: HeroStageProps) {
-  const playgroundRef = useRef<HTMLElement>(null);
+  const playgroundBoundsRef = useRef<HTMLElement>(null);
+  const topOrderRef = useRef(10);
+  const hasMovedRef = useRef(false);
   const reducedMotion = Boolean(useReducedMotion());
-  const [resetEpoch, setResetEpoch] = useState(0);
+
+  const [resetCounter, setResetCounter] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
+  const [zOrderMap, setZOrderMap] = useState<Record<string, number>>({});
 
   const { scrollYProgress } = useScroll({
-    target: playgroundRef,
+    target: playgroundBoundsRef,
     offset: ["start start", "end start"],
   });
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
+  const handleBringToFront = useCallback((label: string) => {
+    topOrderRef.current += 1;
+    const nextOrder = topOrderRef.current;
+    setZOrderMap((prev) =>
+      prev[label] === nextOrder ? prev : { ...prev, [label]: nextOrder }
+    );
+  }, []);
+
+  const handlePillMoved = useCallback(() => {
+    if (!hasMovedRef.current) {
+      hasMovedRef.current = true;
+      setHasMoved(true);
+    }
+  }, []);
+
+  const handleResetLayout = useCallback(() => {
+    hasMovedRef.current = false;
+    topOrderRef.current = 10;
+    setHasMoved(false);
+    setZOrderMap({});
+    setResetCounter((prev) => prev + 1);
+  }, []);
+
   useEffect(() => {
-    const target = playgroundRef.current;
+    const target = playgroundBoundsRef.current;
     if (!target || typeof IntersectionObserver === "undefined") return;
 
     let wasVisible = true;
@@ -156,7 +208,9 @@ export function HeroStage({
         if (!entry) return;
         if (!entry.isIntersecting && wasVisible) {
           wasVisible = false;
-          setResetEpoch((prev) => prev + 1);
+          if (hasMovedRef.current) {
+            handleResetLayout();
+          }
         } else if (entry.isIntersecting) {
           wasVisible = true;
         }
@@ -166,12 +220,12 @@ export function HeroStage({
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, []);
+  }, [handleResetLayout]);
 
   return (
     <section
-      ref={playgroundRef}
-      className="relative mx-auto max-w-6xl overflow-x-clip px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14"
+      ref={playgroundBoundsRef}
+      className="relative isolate mx-auto max-w-6xl overflow-x-clip px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12"
     >
       {/* Subtle scroll-parallax ambient wash behind hero (never delays h1 LCP) */}
       <motion.div
@@ -189,27 +243,53 @@ export function HeroStage({
       </motion.div>
 
       {/* Main Hero Copy & Single CTA */}
-      {children}
+      <div className="relative z-0">{children}</div>
 
-      {/* Free-Drag Stack Pills Playground */}
-      <div className="mt-9 space-y-3 sm:mt-11">
+      {/* True Free-Drag Stack Pills Playground (generous open stage inside Hero bounds) */}
+      <div className="mt-8 flex min-h-[150px] flex-col items-center justify-center gap-4 py-3 sm:mt-10 sm:min-h-[180px] sm:py-5">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 px-1 py-1 sm:gap-2.5">
           {STACK_PILLS.map((pill) => (
             <DraggableStackPill
-              key={pill.label}
+              key={`${pill.label}-${resetCounter}`}
               label={pill.label}
               tone={pill.tone}
-              constraintsRef={playgroundRef}
-              resetEpoch={resetEpoch}
+              constraintsRef={playgroundBoundsRef}
+              zIndex={zOrderMap[pill.label] ?? 10}
               reducedMotion={reducedMotion}
+              onBringToFront={handleBringToFront}
+              onMoved={handlePillMoved}
             />
           ))}
         </div>
 
-        <p className="text-muted text-center font-sans text-[11px]">
-          <span className="hidden can-hover:inline">{dragHintDesktop}</span>
-          <span className="inline can-hover:hidden">{dragHintMobile}</span>
-        </p>
+        <div className="flex min-h-[26px] flex-wrap items-center justify-center gap-2.5">
+          <p className="text-muted text-center font-sans text-[11px]">
+            <span className="hidden can-hover:inline">{dragHintDesktop}</span>
+            <span className="inline can-hover:hidden">{dragHintMobile}</span>
+          </p>
+
+          <AnimatePresence>
+            {hasMoved && !reducedMotion && (
+              <motion.button
+                type="button"
+                onClick={handleResetLayout}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                data-cursor="pointer"
+                className="border-border-strong bg-surface/85 text-foreground hover:border-gold-core/55 hover:text-gold-text focus-visible:ring-gold-bright tactile-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-sans text-[11px] font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <RotateCcw
+                  className="h-3 w-3 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>{resetLayoutLabel}</span>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

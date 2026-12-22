@@ -64,14 +64,15 @@
     "dragHint": "Interactive playground · drag pills freely",
     "dragHintDesktop": "Interactive playground · drag pills freely",
     "dragHintMobile": "Drag pills freely in this area",
+    "resetLayout": "Reset layout",
     "featuredLabel": "Featured Case Studies"
   },
   "Projects": {
     "eyebrow": "Selected Case Studies",
     "heading": "Engineered for real operations & craft.",
     "subtitle": "Production systems and architecture case studies documented with verified engineering decisions, constraints, and outcomes.",
-    "viewAll": "View All Projects",
-    "blogQuickLink": "Engineering Blog",
+    "viewAll": "All Projects",
+    "blogQuickLink": "Blog",
     "labQuickLink": "Lab",
     "archiveTitle": "Projects Archive",
     "archiveSubtitle": "Complete index of verified production systems and architectural builds.",

@@ -108,7 +108,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       en: "Backend & API",
       id: "Backend & API",
     },
-    items: ["Node.js", "Express.js", "GraphQL (Apollo Server v5)", "Zod"],
+    items: ["Node.js", "Express.js", "GraphQL (Apollo v5)", "Zod"],
   },
   {
     id: "core-database",
@@ -164,10 +164,10 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     },
     items: [
       "Python",
-      "AI & Machine Learning Fundamentals (Dicoding/IDCamp)",
-      "Cloud Computing Fundamentals (AWS Academy)",
+      "AI / ML (Dicoding/IDCamp)",
+      "Cloud (AWS Academy)",
       "PHP",
-      "Cisco Networking Basics",
+      "Cisco Networking",
       "IoT",
       "Automated Testing",
     ],

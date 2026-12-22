@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, FlaskConical } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SmartLink } from "@/components/layout/smart-link";
 import {
-  MaskedHeading,
+  EditorialHeading,
   SectionReveal,
   StaggerItem,
 } from "@/components/motion/reveal";
@@ -23,27 +23,27 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
   return (
     <section
       id="works"
-      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-12 sm:scroll-mt-10 sm:px-6 sm:py-16 lg:scroll-mt-7 lg:py-20"
     >
       <SectionReveal>
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
-          <div className="space-y-2.5">
-            <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 md:flex-row md:items-end md:gap-6">
+          <div className="min-w-0 flex-1">
+            <span className="text-gold-text block font-sans text-xs font-semibold tracking-wide">
               {t("eyebrow")}
             </span>
-            <MaskedHeading className="font-display text-foreground text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            <EditorialHeading className="font-display text-ink mt-2.5 mb-3 text-3xl leading-[1.12] font-bold tracking-[-0.03em] sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem] lg:leading-[1.12]">
               {t("heading")}
-            </MaskedHeading>
+            </EditorialHeading>
             <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
               {t("subtitle")}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
             <SmartLink
               href="/projects"
               data-cursor="pointer"
-              className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text tactile-press group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text tactile-press group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold whitespace-nowrap backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <span>{t("viewAll")}</span>
               <ArrowRight
@@ -56,7 +56,7 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
             <SmartLink
               href="/blog"
               data-cursor="pointer"
-              className="border-border-subtle bg-canvas/80 text-muted hover:border-gold-core/40 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-subtle bg-canvas/80 text-muted hover:border-gold-core/40 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium whitespace-nowrap backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <BookOpen
                 className="h-3.5 w-3.5"
@@ -69,7 +69,7 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
             <SmartLink
               href="/lab"
               data-cursor="pointer"
-              className="border-border-subtle bg-canvas/80 text-muted hover:border-gold-core/40 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-subtle bg-canvas/80 text-muted hover:border-gold-core/40 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium whitespace-nowrap backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <FlaskConical
                 className="h-3.5 w-3.5"
