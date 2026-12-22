@@ -1,0 +1,464 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useHydrated, useTheme } from "@wrksz/themes/client";
+import { Command } from "cmdk";
+import {
+  Award,
+  BookOpen,
+  Briefcase,
+  Check,
+  Copy,
+  Database,
+  FlaskConical,
+  Home,
+  Languages,
+  Mail,
+  MessageCircle,
+  Moon,
+  Search,
+  Sun,
+  X,
+} from "lucide-react";
+import { useRouter as useNextRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
+import type { CommandPostItem, CommandProjectItem } from "@/types/portfolio";
+
+type CommandPaletteDialogProps = {
+  onClose: () => void;
+  projects: readonly CommandProjectItem[];
+  posts: readonly CommandPostItem[];
+  showWhatsapp: boolean;
+  emailLocal?: string;
+  emailDomain?: string;
+};
+
+// Assembled only inside click handler to avoid raw mailto: exposure in static HTML
+function assemblePublicEmail(local?: string, domain?: string): string {
+  const localPart = local || ["fahdka", "06"].join(".");
+  const domainPart = domain || ["gmail", "com"].join(".");
+  return `${localPart}${String.fromCharCode(64)}${domainPart}`;
+}
+
+const ITEM_CLASS =
+  "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/90 transition-colors select-none aria-selected:bg-blue-500/12 aria-selected:text-foreground dark:aria-selected:bg-blue-500/18 data-[selected=true]:ring-1 data-[selected=true]:ring-[var(--gold-core)]/45";
+
+export function CommandPaletteDialog({
+  onClose,
+  projects,
+  posts,
+  showWhatsapp,
+  emailLocal,
+  emailDomain,
+}: CommandPaletteDialogProps) {
+  const t = useTranslations("CommandPalette");
+  const locale = useLocale() as AppLocale;
+  const router = useRouter();
+  const nextRouter = useNextRouter();
+  const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
+  const hydrated = useHydrated();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const isDark = hydrated ? resolvedTheme !== "light" : true;
+  const nextLocale: AppLocale = locale === "en" ? "id" : "en";
+
+  useEffect(() => {
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const rafId = window.requestAnimationFrame(() => {
+      inputRef.current?.focus();
+    });
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [onClose]);
+
+  const navigate = (href: string) => {
+    onClose();
+    router.push(href);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        assemblePublicEmail(emailLocal, emailDomain)
+      );
+      setCopiedEmail(true);
+      window.setTimeout(() => {
+        onClose();
+      }, 650);
+    } catch {
+      onClose();
+    }
+  };
+
+  const handleToggleLanguage = () => {
+    onClose();
+    router.replace(pathname, { locale: nextLocale });
+  };
+
+  const handleToggleTheme = () => {
+    setTheme(isDark ? "light" : "dark");
+    onClose();
+  };
+
+  const handleOpenWhatsapp = () => {
+    onClose();
+    window.open(
+      `/api/contact/whatsapp?locale=${locale}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  const handleOpenStudio = () => {
+    onClose();
+    // Root-level App Router navigation keeps /studio outside next-intl [locale]
+    nextRouter.push("/studio");
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("ariaLabel")}
+      className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] sm:pt-[15vh]"
+    >
+      {/* Backdrop */}
+      <button
+        type="button"
+        aria-label={t("close")}
+        onClick={onClose}
+        className="fixed inset-0 cursor-default bg-black/55 backdrop-blur-sm"
+      />
+
+      {/* Palette Surface */}
+      <div
+        className="border-border-strong bg-surface/95 relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border backdrop-blur-xl"
+        style={{ boxShadow: "var(--shadow-pill)" }}
+      >
+        <Command label={t("ariaLabel")} loop>
+          {/* Search Input Header */}
+          <div className="border-border-subtle flex items-center gap-3 border-b px-4">
+            <Search
+              className="text-gold-text h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <Command.Input
+              ref={inputRef}
+              placeholder={t("placeholder")}
+              className="text-foreground placeholder:text-muted h-14 w-full bg-transparent text-sm outline-none"
+            />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t("close")}
+              className="border-border-subtle bg-canvas/70 text-muted hover:text-foreground focus-visible:ring-gold-bright flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Results List */}
+          <Command.List className="max-h-[58vh] overflow-y-auto overscroll-contain p-2">
+            <Command.Empty className="text-muted py-10 text-center font-mono text-xs">
+              {t("empty")}
+            </Command.Empty>
+
+            {/* Navigation */}
+            <Command.Group
+              heading={t("groups.navigation")}
+              className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+            >
+              <Command.Item
+                value={`${t("pages.home")} home beranda index`}
+                onSelect={() => navigate("/")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Home className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.home")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">/</span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.projects")} projects proyek works karya`}
+                onSelect={() => navigate("/projects")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Briefcase className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.projects")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /projects
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.blog")} blog articles artikel catatan teknis`}
+                onSelect={() => navigate("/blog")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <BookOpen className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.blog")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">/blog</span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.lab")} lab playground physics experiment eksperimen`}
+                onSelect={() => navigate("/lab")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <FlaskConical
+                    className="text-muted h-4 w-4"
+                    aria-hidden="true"
+                  />
+                  <span>{t("pages.lab")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">/lab</span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.certifications")} certifications sertifikasi credentials`}
+                onSelect={() => navigate("/certifications")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Award className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.certifications")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /certifications
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.contact")} contact kontak email form`}
+                onSelect={() => navigate("/#contact")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Mail className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.contact")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /#contact
+                </span>
+              </Command.Item>
+            </Command.Group>
+
+            {/* Projects */}
+            {projects.length > 0 && (
+              <>
+                <Command.Separator className="bg-border-subtle my-2 h-px" />
+                <Command.Group
+                  heading={t("groups.projects")}
+                  className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+                >
+                  {projects.map((project) => (
+                    <Command.Item
+                      key={project.slug}
+                      value={`project ${project.title} ${project.tagline} ${project.slug}`}
+                      onSelect={() => navigate(`/projects/${project.slug}`)}
+                      className={ITEM_CLASS}
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="text-gold-text shrink-0 font-mono text-[11px] font-semibold">
+                          {project.indexNumber}
+                        </span>
+                        <span className="truncate">{project.title}</span>
+                      </span>
+                      <span className="text-muted hidden shrink-0 font-mono text-[10px] sm:inline">
+                        {t("badges.caseStudy")}
+                      </span>
+                    </Command.Item>
+                  ))}
+                </Command.Group>
+              </>
+            )}
+
+            {/* Blog Posts */}
+            {posts.length > 0 && (
+              <>
+                <Command.Separator className="bg-border-subtle my-2 h-px" />
+                <Command.Group
+                  heading={t("groups.blog")}
+                  className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+                >
+                  {posts.map((post) => (
+                    <Command.Item
+                      key={post.slug}
+                      value={`blog post article ${post.title} ${post.categoryTitle} ${post.slug}`}
+                      onSelect={() => navigate(`/blog/${post.slug}`)}
+                      className={ITEM_CLASS}
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <BookOpen
+                          className="text-gold-text h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{post.title}</span>
+                      </span>
+                      <span className="text-muted hidden shrink-0 font-mono text-[10px] sm:inline">
+                        {post.readingTime}m
+                      </span>
+                    </Command.Item>
+                  ))}
+                </Command.Group>
+              </>
+            )}
+
+            {/* Quick Actions */}
+            <Command.Separator className="bg-border-subtle my-2 h-px" />
+            <Command.Group
+              heading={t("groups.actions")}
+              className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+            >
+              <Command.Item
+                value={`${t("actions.switchLanguage")} language bahasa id en`}
+                onSelect={handleToggleLanguage}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Languages
+                    className="text-muted h-4 w-4"
+                    aria-hidden="true"
+                  />
+                  <span>{t("actions.switchLanguage")}</span>
+                </span>
+                <span className="border-border-subtle bg-canvas/80 text-gold-text rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                  {locale} → {nextLocale}
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("actions.toggleTheme")} theme tema dark light gelap terang`}
+                onSelect={handleToggleTheme}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  {isDark ? (
+                    <Sun
+                      className="text-gold-bright h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Moon
+                      className="text-gold-text h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{t("actions.toggleTheme")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  {isDark ? "Dark → Light" : "Light → Dark"}
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("actions.copyEmail")} copy salin email mail`}
+                onSelect={() => {
+                  void handleCopyEmail();
+                }}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  {copiedEmail ? (
+                    <Check
+                      className="h-4 w-4 text-emerald-500"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Copy className="text-muted h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>
+                    {copiedEmail
+                      ? t("actions.emailCopied")
+                      : t("actions.copyEmail")}
+                  </span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  {t("badges.clipboard")}
+                </span>
+              </Command.Item>
+
+              {showWhatsapp && (
+                <Command.Item
+                  value={`${t("actions.whatsapp")} whatsapp chat wa message`}
+                  onSelect={handleOpenWhatsapp}
+                  className={ITEM_CLASS}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <MessageCircle
+                      className="h-4 w-4 text-emerald-500"
+                      aria-hidden="true"
+                    />
+                    <span>{t("actions.whatsapp")}</span>
+                  </span>
+                  <span className="text-muted font-mono text-[10px]">
+                    /api/contact/whatsapp
+                  </span>
+                </Command.Item>
+              )}
+
+              <Command.Item
+                value={`${t("actions.studio")} sanity studio cms admin`}
+                onSelect={handleOpenStudio}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Database className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("actions.studio")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /studio
+                </span>
+              </Command.Item>
+            </Command.Group>
+          </Command.List>
+
+          {/* Footer Hints */}
+          <div className="border-border-subtle bg-canvas/70 text-muted flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-mono text-[10px]">
+            <div className="flex items-center gap-3">
+              <span>↑↓ {t("hints.navigate")}</span>
+              <span>↵ {t("hints.select")}</span>
+              <span>ESC {t("hints.close")}</span>
+            </div>
+            <span className="text-gold-text hidden sm:inline">
+              fahdka.my.id
+            </span>
+          </div>
+        </Command>
+      </div>
+    </div>
+  );
+}

@@ -10,11 +10,15 @@
     "unavailableShort": "BUSY",
     "availableFull": "Available for Projects & Internships",
     "links": {
-      "works": "Selected Works",
+      "works": "Works",
       "about": "About",
+      "blog": "Blog",
+      "lab": "Lab",
       "certifications": "Certifications",
       "contact": "Contact"
     },
+    "commandPalette": "Quick search & commands",
+    "searchShortcut": "⌘K",
     "cta": "Let's Build",
     "toggleTheme": "Toggle color theme",
     "switchLanguage": "Switch language",
@@ -30,7 +34,14 @@
   "Footer": {
     "location": "Batam, Indonesia · UTC+7",
     "role": "Full-Stack Product Engineer",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "links": {
+      "projects": "Projects",
+      "blog": "Blog",
+      "lab": "Lab",
+      "certifications": "Certifications",
+      "contact": "Contact"
+    }
   },
   "Hero": {
     "headline": "FAHD KHALAF RAISSA",
@@ -176,6 +187,134 @@
         "subjectMin": "Please enter a subject of at least 3 characters.",
         "messageMin": "Please enter a message of at least 10 characters."
       }
+    }
+  },
+  "Blog": {
+    "eyebrow": "TECHNICAL NOTES & LOGS",
+    "heading": "Engineering Blog",
+    "subtitle": "Architectural breakdowns, production trade-offs, and practical notes from building fahdka.my.id and real-world web systems.",
+    "backHome": "Back to Home",
+    "backToBlog": "Back to Blog",
+    "filterAriaLabel": "Filter articles by category",
+    "allCategories": "All",
+    "articleCount": "{count, plural, one {# article} other {# articles}}",
+    "featuredBadge": "Featured",
+    "minRead": "{minutes} min read",
+    "readArticle": "Read Article",
+    "tocTitle": "On this page",
+    "copyCode": "Copy",
+    "copiedCode": "Copied!",
+    "copyError": "Failed",
+    "emptyCategory": "No published articles in this category yet. Check back soon or add a draft from Sanity Studio.",
+    "relatedHeading": "More Technical Notes"
+  },
+  "Lab": {
+    "eyebrow": "INTERACTIVE LAB // MOTION CRAFT",
+    "heading": "Craftsmanship Lab",
+    "subtitle": "A lazy-loaded sandbox showcasing spring physics, 60fps canvas spotlights, design tokens, and reduced-motion accessibility patterns.",
+    "backHome": "Back to Home",
+    "tabs": {
+      "all": "All Experiments",
+      "physics": "01 Physics",
+      "shader": "02 Spotlight Grid",
+      "tokens": "03 Tokens & A11y"
+    },
+    "reducedMotionToggle": "Reduced Motion",
+    "osReducedMotionActive": "OS prefers-reduced-motion active",
+    "physics": {
+      "eyebrow": "SPRING & MAGNETIC PHYSICS",
+      "title": "Spring Physics Sandbox",
+      "description": "Tune stiffness, damping, and mass in real time to test how magnetic buttons, impulse orbs, and draggable pills respond.",
+      "reset": "Reset",
+      "presetsLabel": "Presets",
+      "presets": {
+        "snappy": "Snappy",
+        "smooth": "Smooth",
+        "bouncy": "Bouncy",
+        "heavy": "Heavy"
+      },
+      "stiffness": "Stiffness",
+      "damping": "Damping",
+      "mass": "Mass",
+      "copy": "Copy JSON",
+      "copied": "Copied!",
+      "impulseLabel": "Spring impulse track",
+      "triggerImpulse": "Trigger Impulse",
+      "magneticButton": "Magnetic Action",
+      "magneticHint": "Move pointer near button to feel spring pull",
+      "reducedActiveHint": "Reduced motion enabled — instant transitions",
+      "dragHint": "Drag any pill and release to snap back"
+    },
+    "shader": {
+      "eyebrow": "60FPS CANVAS & RIPPLE",
+      "title": "Interactive Grid & Spotlight Canvas",
+      "description": "Theme-aware HTML5 Canvas rendering an architectural crosshair grid with cursor spotlighting and click ripple waves. Pauses off-screen via IntersectionObserver.",
+      "spectrum": {
+        "dual": "Dual Aurora",
+        "blue": "Gemini Blue",
+        "gold": "Gold Glow"
+      },
+      "density": {
+        "compact": "Compact",
+        "balanced": "Balanced",
+        "airy": "Airy"
+      },
+      "canvasAriaLabel": "Interactive architectural grid canvas with blue and gold spotlight",
+      "clickHint": "Move cursor · click anywhere for ripple",
+      "staticMode": "Reduced motion · static render mode",
+      "pulsesLabel": "{count} pulse waves triggered",
+      "emitPulse": "Emit Pulse"
+    },
+    "tokens": {
+      "eyebrow": "TOKENS & ACCESSIBILITY",
+      "title": "Token & Micro-Interaction Inspector",
+      "description": "Inspect live 60–30–10 color tokens and tactile components with an instant Reduced Motion accessibility switch.",
+      "a11yReduced": "Reduced",
+      "a11yFull": "Full Motion",
+      "tiltCardLabel": "3D Perspective Card",
+      "tiltCardTitle": "Hover to inspect surface tilt",
+      "tiltCardSub": "Automatically locks to 0° under prefers-reduced-motion.",
+      "magneticCta": "Gold Glow CTA",
+      "magneticLabel": "Magnetic button",
+      "tactileToggleLabel": "Spring switch",
+      "paletteLabel": "Live 60–30–10 CSS Tokens"
+    }
+  },
+  "CommandPalette": {
+    "ariaLabel": "Command palette",
+    "placeholder": "Search pages, case studies, blog posts, or quick actions...",
+    "close": "Close command palette",
+    "empty": "No matching commands or pages found.",
+    "groups": {
+      "navigation": "Navigation",
+      "projects": "Case Studies",
+      "blog": "Technical Blog",
+      "actions": "Quick Actions"
+    },
+    "pages": {
+      "home": "Home",
+      "projects": "Projects Archive",
+      "blog": "Technical Blog",
+      "lab": "Craftsmanship Lab",
+      "certifications": "Certifications",
+      "contact": "Contact"
+    },
+    "actions": {
+      "switchLanguage": "Switch Language",
+      "toggleTheme": "Toggle Theme",
+      "copyEmail": "Copy Email Address",
+      "emailCopied": "Email copied to clipboard!",
+      "whatsapp": "Open WhatsApp Chat",
+      "studio": "Open Sanity Studio"
+    },
+    "badges": {
+      "caseStudy": "Case Study",
+      "clipboard": "Clipboard"
+    },
+    "hints": {
+      "navigate": "Navigate",
+      "select": "Select",
+      "close": "Close"
     }
   }
 }

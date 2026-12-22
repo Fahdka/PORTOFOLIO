@@ -10,11 +10,15 @@
     "unavailableShort": "SIBUK",
     "availableFull": "Tersedia untuk Proyek & Magang",
     "links": {
-      "works": "Karya Pilihan",
+      "works": "Karya",
       "about": "Tentang",
+      "blog": "Blog",
+      "lab": "Lab",
       "certifications": "Sertifikasi",
       "contact": "Kontak"
     },
+    "commandPalette": "Pencarian cepat & perintah",
+    "searchShortcut": "⌘K",
     "cta": "Mari Bangun",
     "toggleTheme": "Ganti tema warna",
     "switchLanguage": "Ganti bahasa",
@@ -30,7 +34,14 @@
   "Footer": {
     "location": "Batam, Indonesia · UTC+7",
     "role": "Full-Stack Product Engineer",
-    "rights": "Hak cipta dilindungi."
+    "rights": "Hak cipta dilindungi.",
+    "links": {
+      "projects": "Proyek",
+      "blog": "Blog",
+      "lab": "Lab",
+      "certifications": "Sertifikasi",
+      "contact": "Kontak"
+    }
   },
   "Hero": {
     "headline": "FAHD KHALAF RAISSA",
@@ -176,6 +187,134 @@
         "subjectMin": "Masukkan subjek minimal 3 karakter.",
         "messageMin": "Masukkan pesan minimal 10 karakter."
       }
+    }
+  },
+  "Blog": {
+    "eyebrow": "CATATAN TEKNIS & ARSITEKTUR",
+    "heading": "Blog Rekayasa",
+    "subtitle": "Bedah arsitektur, keputusan produksi, dan catatan praktis dari proses membangun fahdka.my.id serta sistem web nyata.",
+    "backHome": "Kembali ke Beranda",
+    "backToBlog": "Kembali ke Blog",
+    "filterAriaLabel": "Filter artikel berdasarkan kategori",
+    "allCategories": "Semua",
+    "articleCount": "{count} artikel",
+    "featuredBadge": "Unggulan",
+    "minRead": "{minutes} mnt baca",
+    "readArticle": "Baca Artikel",
+    "tocTitle": "Daftar Isi",
+    "copyCode": "Salin",
+    "copiedCode": "Tersalin!",
+    "copyError": "Gagal",
+    "emptyCategory": "Belum ada artikel terbit di kategori ini. Segera hadir atau tambahkan artikel baru lewat Sanity Studio.",
+    "relatedHeading": "Catatan Teknis Lainnya"
+  },
+  "Lab": {
+    "eyebrow": "LAB INTERAKTIF // MOTION CRAFT",
+    "heading": "Craftsmanship Lab",
+    "subtitle": "Ruang eksperimen lazy-loaded untuk menguji fisika spring, kanvas spotlight 60fps, token desain, serta komitmen aksesibilitas reduced-motion.",
+    "backHome": "Kembali ke Beranda",
+    "tabs": {
+      "all": "Semua Eksperimen",
+      "physics": "01 Fisika",
+      "shader": "02 Grid Spotlight",
+      "tokens": "03 Token & A11y"
+    },
+    "reducedMotionToggle": "Reduced Motion",
+    "osReducedMotionActive": "OS prefers-reduced-motion aktif",
+    "physics": {
+      "eyebrow": "FISIKA SPRING & MAGNETIK",
+      "title": "Spring Physics Sandbox",
+      "description": "Atur stiffness, damping, dan mass secara real-time untuk merasakan respons tombol magnetik, impulse orb, dan draggable pills.",
+      "reset": "Reset",
+      "presetsLabel": "Preset",
+      "presets": {
+        "snappy": "Snappy",
+        "smooth": "Smooth",
+        "bouncy": "Bouncy",
+        "heavy": "Berat"
+      },
+      "stiffness": "Stiffness",
+      "damping": "Damping",
+      "mass": "Mass",
+      "copy": "Salin JSON",
+      "copied": "Tersalin!",
+      "impulseLabel": "Lintasan impulse spring",
+      "triggerImpulse": "Uji Impulse",
+      "magneticButton": "Tombol Magnetik",
+      "magneticHint": "Dekatkan kursor untuk merasakan tarikan spring",
+      "reducedActiveHint": "Reduced motion aktif — transisi instan",
+      "dragHint": "Geser pill lalu lepas untuk memantul kembali"
+    },
+    "shader": {
+      "eyebrow": "KANVAS 60FPS & RIPPLE",
+      "title": "Interactive Grid & Spotlight Canvas",
+      "description": "Kanvas HTML5 adaptif tema yang merender grid arsitektural dengan spotlight kursor dan gelombang ripple saat diklik. Otomatis berhenti di luar layar via IntersectionObserver.",
+      "spectrum": {
+        "dual": "Dual Aurora",
+        "blue": "Gemini Blue",
+        "gold": "Gold Glow"
+      },
+      "density": {
+        "compact": "Rapat",
+        "balanced": "Seimbang",
+        "airy": "Lega"
+      },
+      "canvasAriaLabel": "Kanvas grid arsitektural interaktif dengan spotlight biru dan emas",
+      "clickHint": "Gerakkan kursor · klik area mana saja untuk ripple",
+      "staticMode": "Reduced motion · mode render statis",
+      "pulsesLabel": "{count} gelombang pulse dipicu",
+      "emitPulse": "Picu Pulse"
+    },
+    "tokens": {
+      "eyebrow": "TOKEN & AKSESIBILITAS",
+      "title": "Token & Micro-Interaction Inspector",
+      "description": "Tinjau token warna 60–30–10 aktif dan komponen mikro-interaksi lengkap dengan sakelar aksesibilitas Reduced Motion.",
+      "a11yReduced": "Reduced",
+      "a11yFull": "Motion Penuh",
+      "tiltCardLabel": "Kartu Perspektif 3D",
+      "tiltCardTitle": "Arahkan kursor untuk menguji kemiringan",
+      "tiltCardSub": "Otomatis terkunci di 0° saat mode prefers-reduced-motion aktif.",
+      "magneticCta": "CTA Gold Glow",
+      "magneticLabel": "Tombol magnetik",
+      "tactileToggleLabel": "Sakelar spring",
+      "paletteLabel": "Token CSS 60–30–10 Aktif"
+    }
+  },
+  "CommandPalette": {
+    "ariaLabel": "Palet perintah cepat",
+    "placeholder": "Cari halaman, studi kasus, artikel blog, atau aksi cepat...",
+    "close": "Tutup palet perintah",
+    "empty": "Tidak ada perintah atau halaman yang cocok.",
+    "groups": {
+      "navigation": "Navigasi",
+      "projects": "Studi Kasus",
+      "blog": "Blog Teknis",
+      "actions": "Aksi Cepat"
+    },
+    "pages": {
+      "home": "Beranda",
+      "projects": "Arsip Proyek",
+      "blog": "Blog Teknis",
+      "lab": "Craftsmanship Lab",
+      "certifications": "Sertifikasi",
+      "contact": "Kontak"
+    },
+    "actions": {
+      "switchLanguage": "Ganti Bahasa",
+      "toggleTheme": "Ganti Tema Warna",
+      "copyEmail": "Salin Alamat Email",
+      "emailCopied": "Email berhasil disalin!",
+      "whatsapp": "Buka Chat WhatsApp",
+      "studio": "Buka Sanity Studio"
+    },
+    "badges": {
+      "caseStudy": "Studi Kasus",
+      "clipboard": "Clipboard"
+    },
+    "hints": {
+      "navigate": "Navigasi",
+      "select": "Pilih",
+      "close": "Tutup"
     }
   }
 }

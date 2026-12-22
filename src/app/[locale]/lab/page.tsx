@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { LabWorkspaceLoader } from "@/components/lab/lab-workspace-loader";
+import { Link } from "@/i18n/navigation";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fahdka.my.id";
+
+type LabPageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: LabPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Lab" });
+
+  return {
+    title: `${t("heading")} — Fahd Khalaf Raissa`,
+    description: t("subtitle"),
+    alternates: {
+      canonical: `/${locale}/lab`,
+      languages: {
+        en: "/en/lab",
+        id: "/id/lab",
+      },
+    },
+    openGraph: {
+      title: `${t("heading")} — Fahd Khalaf Raissa`,
+      description: t("subtitle"),
+      url: `${SITE_URL}/${locale}/lab`,
+      type: "website",
+    },
+  };
+}
+
+export default async function LabPage({ params }: LabPageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Lab");
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
+      <Link
+        href="/"
+        data-cursor="pointer"
+        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{t("backHome")}</span>
+      </Link>
+
+      <header className="mt-6 mb-10 space-y-3">
+        <span className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase">
+          {t("eyebrow")}
+        </span>
+        <h1 className="font-display text-foreground text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+          {t("heading")}
+        </h1>
+        <p className="text-muted max-w-[65ch] text-base leading-relaxed">
+          {t("subtitle")}
+        </p>
+      </header>
+
+      <LabWorkspaceLoader />
+    </div>
+  );
+}

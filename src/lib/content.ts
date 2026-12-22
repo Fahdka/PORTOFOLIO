@@ -2,25 +2,37 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { SanityImageSource } from "@sanity/image-url";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { EXPERIENCES } from "@/data/experiences";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/posts";
 import { SITE_SETTINGS, SKILL_GROUPS } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { sanityClient } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
 import {
+  BLOG_CATEGORIES_QUERY,
   CERTIFICATIONS_QUERY,
   EXPERIENCES_QUERY,
+  POST_BY_SLUG_QUERY,
+  POSTS_QUERY,
   PROJECT_BY_SLUG_QUERY,
   PROJECTS_QUERY,
   SITE_SETTINGS_QUERY,
 } from "@/sanity/lib/queries";
 import type {
   ArchitectureDecision,
+  BlogCategory,
+  BlogCategoryAccent,
+  BlogPortableTextNode,
+  BlogPost,
+  BlogPostStatus,
   CertificationCategory,
   CertificationItem,
   DeploymentStatus,
   ExperienceCategory,
   ExperienceItem,
   Localized,
+  PortableTextMarkDef,
+  PortableTextSpan,
+  PortableTextTextBlock,
   ProjectArchitectureLayer,
   ProjectArchitecturePreview,
   ProjectCaseStudy,
@@ -189,6 +201,77 @@ type RawCertification = {
   featured?: boolean | null;
   order?: number | null;
 };
+
+type RawBlogCategory = {
+  _id?: string;
+  slug?: string | null;
+  title?: RawLocalizedString;
+  description?: RawLocalizedString;
+  accentColor?: string | null;
+} | null;
+
+type RawRichMarkDef = {
+  _key?: string;
+  _type?: string;
+  href?: string | null;
+  openInNewTab?: boolean | null;
+};
+
+type RawRichSpan = {
+  _type?: string;
+  _key?: string;
+  text?: string | null;
+  marks?: string[] | null;
+};
+
+type RawRichBlockNode = {
+  _type?: string;
+  _key?: string;
+  style?: string | null;
+  listItem?: string | null;
+  level?: number | null;
+  markDefs?: RawRichMarkDef[] | null;
+  children?: RawRichSpan[] | null;
+  language?: string | null;
+  filename?: string | null;
+  code?: string | null;
+  asset?: { _ref?: string; _type?: string } | null;
+  alt?: string | null;
+  caption?: string | null;
+  imageUrl?: string | null;
+  imageDimensions?: { width?: number | null; height?: number | null } | null;
+};
+
+type RawBlogPost = {
+  _id?: string;
+  slug?: string | null;
+  title?: RawLocalizedString;
+  status?: string | null;
+  featured?: boolean | null;
+  publishedAt?: string | null;
+  tags?: (string | null)[] | null;
+  coverImage?: RawImageWithAlt;
+  excerpt?: RawLocalizedString;
+  body?: {
+    en?: RawRichBlockNode[] | null;
+    id?: RawRichBlockNode[] | null;
+  } | null;
+  category?: RawBlogCategory;
+} | null;
+
+const VALID_CATEGORY_ACCENTS = new Set<BlogCategoryAccent>([
+  "blue",
+  "gold",
+  "neutral",
+]);
+
+const VALID_TEXT_STYLES = new Set<NonNullable<PortableTextTextBlock["style"]>>([
+  "normal",
+  "h2",
+  "h3",
+  "h4",
+  "blockquote",
+]);
 
 const VALID_DEPLOYMENT_STATUSES = new Set<DeploymentStatus>([
   "live",
@@ -1065,4 +1148,351 @@ export async function getFeaturedCertifications(): Promise<
     .slice(0, 4);
 
   return featured.length > 0 ? featured : allCertifications.slice(0, 4);
+}
+
+function mapBlogCategory(
+  raw: RawBlogCategory | undefined,
+  fallback?: BlogCategory
+): BlogCategory | null {
+  const slug = nonEmptyString(raw?.slug);
+  if (!slug) {
+    return fallback ?? null;
+  }
+
+  const localMatch =
+    BLOG_CATEGORIES.find((cat) => cat.slug === slug) ?? fallback;
+
+  const accentRaw = raw?.accentColor ?? localMatch?.accentColor ?? "blue";
+  const accentColor: BlogCategoryAccent = VALID_CATEGORY_ACCENTS.has(
+    accentRaw as BlogCategoryAccent
+  )
+    ? (accentRaw as BlogCategoryAccent)
+    : "blue";
+
+  return {
+    id: nonEmptyString(raw?._id) ?? localMatch?.id ?? `category-${slug}`,
+    slug,
+    title: resolveLocalized(
+      raw?.title,
+      localMatch?.title ?? { en: slug, id: slug }
+    ),
+    description: resolveLocalized(
+      raw?.description,
+      localMatch?.description ?? { en: "", id: "" }
+    ),
+    accentColor,
+  };
+}
+
+function normalizeRichBlocks(
+  rawBlocks: RawRichBlockNode[] | null | undefined,
+  keyPrefix: string
+): BlogPortableTextNode[] {
+  if (!Array.isArray(rawBlocks)) return [];
+
+  const normalized: BlogPortableTextNode[] = [];
+
+  for (let index = 0; index < rawBlocks.length; index += 1) {
+    const node = rawBlocks[index];
+    if (!node || typeof node._type !== "string") continue;
+
+    const key = nonEmptyString(node._key) ?? `${keyPrefix}-${index + 1}`;
+
+    if (node._type === "block") {
+      const styleRaw = node.style ?? "normal";
+      const style: PortableTextTextBlock["style"] = VALID_TEXT_STYLES.has(
+        styleRaw as NonNullable<PortableTextTextBlock["style"]>
+      )
+        ? (styleRaw as NonNullable<PortableTextTextBlock["style"]>)
+        : "normal";
+
+      const listItem =
+        node.listItem === "bullet" || node.listItem === "number"
+          ? node.listItem
+          : undefined;
+
+      const children: PortableTextSpan[] = Array.isArray(node.children)
+        ? node.children.map((span, spanIdx) => ({
+            _type: "span",
+            _key: nonEmptyString(span?._key) ?? `${key}-s${spanIdx + 1}`,
+            text: typeof span?.text === "string" ? span.text : "",
+            marks: Array.isArray(span?.marks)
+              ? span.marks.filter((m): m is string => typeof m === "string")
+              : [],
+          }))
+        : [];
+
+      const markDefs: PortableTextMarkDef[] = Array.isArray(node.markDefs)
+        ? node.markDefs
+            .filter(
+              (def): def is RawRichMarkDef & { _key: string; href: string } =>
+                def?._type === "link" &&
+                Boolean(nonEmptyString(def?._key)) &&
+                Boolean(nonEmptyString(def?.href))
+            )
+            .map((def) => ({
+              _key: def._key.trim(),
+              _type: "link",
+              href: def.href.trim(),
+              openInNewTab:
+                typeof def.openInNewTab === "boolean"
+                  ? def.openInNewTab
+                  : undefined,
+            }))
+        : [];
+
+      normalized.push({
+        _type: "block",
+        _key: key,
+        style,
+        ...(listItem ? { listItem, level: node.level ?? 1 } : {}),
+        markDefs,
+        children,
+      });
+      continue;
+    }
+
+    if (node._type === "codeBlock") {
+      const code = typeof node.code === "string" ? node.code : "";
+      if (!code.trim()) continue;
+      normalized.push({
+        _type: "codeBlock",
+        _key: key,
+        language: nonEmptyString(node.language) ?? "text",
+        filename: nonEmptyString(node.filename),
+        code,
+      });
+      continue;
+    }
+
+    if (node._type === "image") {
+      const resolvedUrl = node.asset
+        ? urlForImage(node as SanityImageSource, {
+            width: 1400,
+            quality: 85,
+          })
+        : nonEmptyString(node.imageUrl) ?? null;
+
+      if (!resolvedUrl) continue;
+
+      normalized.push({
+        _type: "image",
+        _key: key,
+        url: resolvedUrl,
+        alt: nonEmptyString(node.alt),
+        caption: nonEmptyString(node.caption),
+        width:
+          typeof node.imageDimensions?.width === "number"
+            ? node.imageDimensions.width
+            : undefined,
+        height:
+          typeof node.imageDimensions?.height === "number"
+            ? node.imageDimensions.height
+            : undefined,
+      });
+    }
+  }
+
+  return normalized;
+}
+
+function estimateReadingTimeMinutes(
+  blocks: readonly BlogPortableTextNode[]
+): number {
+  let wordCount = 0;
+
+  for (const node of blocks) {
+    if (node._type === "block") {
+      const text = node.children.map((span) => span.text).join(" ").trim();
+      if (text) {
+        wordCount += text.split(/\s+/).length;
+      }
+    } else if (node._type === "codeBlock") {
+      const lineCount = node.code.split(/\r?\n/).length;
+      // Count code lines conservatively as ~3 reading words equivalent per line
+      wordCount += Math.ceil(lineCount * 3);
+    }
+  }
+
+  return Math.max(1, Math.ceil(wordCount / 200));
+}
+
+function mapBlogPost(raw: NonNullable<RawBlogPost>): BlogPost | null {
+  const slug = nonEmptyString(raw.slug);
+  if (!slug) return null;
+
+  const localFallback = BLOG_POSTS.find((item) => item.slug === slug);
+
+  const fallbackCategory = localFallback?.category ?? BLOG_CATEGORIES[1];
+  const category =
+    mapBlogCategory(raw.category, fallbackCategory) ?? fallbackCategory;
+
+  const enBodyRaw = normalizeRichBlocks(raw.body?.en, `${slug}-en`);
+  const idBodyRaw = normalizeRichBlocks(raw.body?.id, `${slug}-id`);
+
+  const enBody =
+    enBodyRaw.length > 0
+      ? enBodyRaw
+      : idBodyRaw.length > 0
+        ? idBodyRaw
+        : (localFallback?.body.en ?? []);
+  const idBody =
+    idBodyRaw.length > 0
+      ? idBodyRaw
+      : enBodyRaw.length > 0
+        ? enBodyRaw
+        : (localFallback?.body.id ?? []);
+
+  const coverImage = raw.coverImage?.asset
+    ? urlForImage(raw.coverImage as SanityImageSource, {
+        width: 1600,
+        quality: 85,
+      })
+    : null;
+
+  const tags = Array.isArray(raw.tags)
+    ? raw.tags
+        .map((tag) => nonEmptyString(tag))
+        .filter((tag): tag is string => Boolean(tag))
+    : [];
+
+  const status: BlogPostStatus =
+    raw.status === "draft" ? "draft" : "published";
+
+  const publishedAt =
+    nonEmptyString(raw.publishedAt) ??
+    localFallback?.publishedAt ??
+    "2026-12-01T00:00:00.000Z";
+
+  return {
+    id: nonEmptyString(raw._id) ?? localFallback?.id ?? `post-${slug}`,
+    slug,
+    title: resolveLocalized(
+      raw.title,
+      localFallback?.title ?? { en: slug, id: slug }
+    ),
+    status,
+    featured:
+      typeof raw.featured === "boolean"
+        ? raw.featured
+        : (localFallback?.featured ?? false),
+    publishedAt,
+    category,
+    tags: tags.length > 0 ? tags : (localFallback?.tags ?? []),
+    coverImage,
+    coverImageAlt: resolveOptionalLocalized(raw.coverImage?.alt),
+    excerpt: resolveLocalized(
+      raw.excerpt,
+      localFallback?.excerpt ?? { en: "", id: "" }
+    ),
+    body: {
+      en: enBody,
+      id: idBody,
+    },
+    readingTimeMinutes: {
+      en:
+        enBody.length > 0
+          ? estimateReadingTimeMinutes(enBody)
+          : (localFallback?.readingTimeMinutes.en ?? 1),
+      id:
+        idBody.length > 0
+          ? estimateReadingTimeMinutes(idBody)
+          : (localFallback?.readingTimeMinutes.id ?? 1),
+    },
+  };
+}
+
+export async function getBlogCategories(): Promise<readonly BlogCategory[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+
+  if (!sanityClient) {
+    return BLOG_CATEGORIES;
+  }
+
+  try {
+    const rawList = await sanityClient.fetch<RawBlogCategory[]>(
+      BLOG_CATEGORIES_QUERY
+    );
+    if (!Array.isArray(rawList) || rawList.length === 0) {
+      return BLOG_CATEGORIES;
+    }
+
+    const mapped = rawList
+      .map((item) => mapBlogCategory(item))
+      .filter((item): item is BlogCategory => item !== null);
+
+    return mapped.length > 0 ? mapped : BLOG_CATEGORIES;
+  } catch (error) {
+    console.warn(
+      "[content] Falling back to local BLOG_CATEGORIES:",
+      error instanceof Error ? error.message : String(error)
+    );
+    return BLOG_CATEGORIES;
+  }
+}
+
+export async function getBlogPosts(): Promise<readonly BlogPost[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+
+  if (!sanityClient) {
+    return BLOG_POSTS;
+  }
+
+  try {
+    const rawList = await sanityClient.fetch<RawBlogPost[]>(POSTS_QUERY);
+    if (!Array.isArray(rawList) || rawList.length === 0) {
+      return BLOG_POSTS;
+    }
+
+    const mapped = rawList
+      .filter((item): item is NonNullable<RawBlogPost> => item !== null)
+      .map((item) => mapBlogPost(item))
+      .filter((item): item is BlogPost => item !== null);
+
+    return mapped.length > 0 ? mapped : BLOG_POSTS;
+  } catch (error) {
+    console.warn(
+      "[content] Falling back to local BLOG_POSTS:",
+      error instanceof Error ? error.message : String(error)
+    );
+    return BLOG_POSTS;
+  }
+}
+
+export async function getBlogPostBySlug(
+  slug: string
+): Promise<BlogPost | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts", `post:${slug}`);
+
+  if (sanityClient) {
+    try {
+      const raw = await sanityClient.fetch<RawBlogPost>(POST_BY_SLUG_QUERY, {
+        slug,
+      });
+      if (raw) {
+        const mapped = mapBlogPost(raw);
+        if (mapped) return mapped;
+      }
+    } catch (error) {
+      console.warn(
+        `[content] Falling back to local post for slug "${slug}":`,
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+  }
+
+  return BLOG_POSTS.find((post) => post.slug === slug) ?? null;
+}
+
+export async function getRelatedBlogPosts(
+  currentSlug: string
+): Promise<readonly BlogPost[]> {
+  const allPosts = await getBlogPosts();
+  return allPosts.filter((post) => post.slug !== currentSlug).slice(0, 2);
 }

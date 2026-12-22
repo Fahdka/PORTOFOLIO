@@ -1016,6 +1016,398 @@ const DOCUMENTS = [
     },
     accentColor: "blue",
   },
+
+  // Blog Posts (Milestone 7B fallback-aligned bilingual technical notes)
+  {
+    _id: "post-nextjs-16-bilingual-sanity-revalidation",
+    _type: "post",
+    title: {
+      en: "Dual-Language Architecture & On-Demand Revalidation in Next.js 16 + Sanity",
+      id: "Arsitektur Dual-Language & On-Demand Revalidation di Next.js 16 + Sanity",
+    },
+    slug: { _type: "slug", current: "nextjs-16-bilingual-sanity-revalidation" },
+    status: "published",
+    featured: true,
+    publishedAt: "2026-12-18T09:00:00.000Z",
+    category: {
+      _type: "reference",
+      _ref: "category-backend-system-architecture",
+    },
+    tags: ["Next.js 16", "Sanity CMS", "next-intl", "Caching"],
+    excerpt: {
+      en: "How fahdka.my.id isolates Sanity Embedded Studio from bilingual routing, layers Cache Components with local fallbacks, and purges tags instantly via HMAC webhooks.",
+      id: "Bagaimana fahdka.my.id mengisolasi Sanity Embedded Studio dari routing dwibahasa, memadukan Cache Components dengan fallback lokal, dan mem-purge tag via webhook HMAC.",
+    },
+    body: {
+      en: [
+        {
+          _type: "block",
+          _key: "p1e-intro",
+          style: "normal",
+          markDefs: [],
+          children: [
+            { _type: "span", _key: "p1e-intro-s1", text: "When building ", marks: [] },
+            { _type: "span", _key: "p1e-intro-s2", text: "fahdka.my.id", marks: ["code"] },
+            {
+              _type: "span",
+              _key: "p1e-intro-s3",
+              text: ", the hardest constraint was making sure a bilingual Next.js 16 portfolio, an embedded Sanity Studio, and on-demand cache invalidation coexist cleanly without route collisions or stale content.",
+              marks: [],
+            },
+          ],
+        },
+        ...toPortableText(["Isolating /studio and /api from Localization"], "p1e-h1").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            "In Next.js 16, request interception uses the src/proxy.ts convention. Excluding /studio and /api ensures Studio assets resolve cleanly and HMAC webhook signatures reach their handler intact.",
+          ],
+          "p1e-b1"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p1e-code-proxy",
+          language: "typescript",
+          filename: "src/proxy.ts",
+          code: `import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
+
+export default createMiddleware(routing);
+
+export const config = {
+  matcher: ["/((?!api|trpc|_next|_vercel|studio|.*\\\\..*).*)"],
+};`,
+        },
+        ...toPortableText(["Bilingual Data Layer with Graceful Fallback"], "p1e-h2").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            'Modeling localized fields as { en, id } objects and reading through src/lib/content.ts with Next.js 16 "use cache", cacheLife("hours"), and explicit cacheTag() lets cold builds and transient CMS hiccups fall back gracefully.',
+          ],
+          "p1e-b2"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p1e-code-content",
+          language: "typescript",
+          filename: "src/lib/content.ts",
+          code: `import { cacheLife, cacheTag } from "next/cache";
+
+export async function getBlogPostBySlug(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts", \`post:\${slug}\`);
+
+  if (sanityClient) {
+    const raw = await sanityClient.fetch(POST_BY_SLUG_QUERY, { slug });
+    if (raw) {
+      const mapped = mapBlogPost(raw);
+      if (mapped) return mapped;
+    }
+  }
+
+  return BLOG_POSTS.find((post) => post.slug === slug) ?? null;
+}`,
+        },
+        ...toPortableText(["HMAC-Verified On-Demand Revalidation"], "p1e-h3").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        {
+          _type: "codeBlock",
+          _key: "p1e-code-revalidate",
+          language: "typescript",
+          filename: "src/app/api/revalidate/route.ts",
+          code: `import { revalidateTag } from "next/cache";
+import { NextResponse, type NextRequest } from "next/server";
+import { parseBody } from "next-sanity/webhook";
+
+export async function POST(request: NextRequest) {
+  const secret = process.env.SANITY_REVALIDATE_SECRET?.trim();
+  if (!secret) {
+    return NextResponse.json({ error: "Missing secret" }, { status: 500 });
+  }
+
+  const { isValidSignature, body } = await parseBody(request, secret);
+  if (!isValidSignature || !body?._type) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  if (body._type === "post") {
+    revalidateTag("posts", { expire: 0 });
+    const slug = typeof body.slug === "string" ? body.slug : body.slug?.current;
+    if (slug) revalidateTag(\`post:\${slug}\`, { expire: 0 });
+  }
+
+  return NextResponse.json({ revalidated: true, type: body._type });
+}`,
+        },
+      ],
+      id: [
+        {
+          _type: "block",
+          _key: "p1i-intro",
+          style: "normal",
+          markDefs: [],
+          children: [
+            { _type: "span", _key: "p1i-intro-s1", text: "Saat membangun ", marks: [] },
+            { _type: "span", _key: "p1i-intro-s2", text: "fahdka.my.id", marks: ["code"] },
+            {
+              _type: "span",
+              _key: "p1i-intro-s3",
+              text: ", tantangan utamanya adalah memastikan portofolio dwibahasa Next.js 16, Sanity Embedded Studio, dan invalidasi cache on-demand bisa berjalan berdampingan tanpa tabrakan route ataupun konten basi.",
+              marks: [],
+            },
+          ],
+        },
+        ...toPortableText(["Isolasi /studio dan /api dari Lokalisasi"], "p1i-h1").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            "Di Next.js 16, intersepsi request menggunakan konvensi src/proxy.ts. Mengecualikan /studio dan /api memastikan aset Studio dimuat sempurna dan signature webhook HMAC sampai ke handler dengan utuh.",
+          ],
+          "p1i-b1"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p1i-code-proxy",
+          language: "typescript",
+          filename: "src/proxy.ts",
+          code: `import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
+
+export default createMiddleware(routing);
+
+export const config = {
+  matcher: ["/((?!api|trpc|_next|_vercel|studio|.*\\\\..*).*)"],
+};`,
+        },
+        ...toPortableText(["Layer Data Dwibahasa dengan Fallback Lokal"], "p1i-h2").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            'Pemodelan field dwibahasa sebagai objek { en, id } melalui src/lib/content.ts dengan "use cache", cacheLife("hours"), dan cacheTag() eksplisit menjaga build awal tetap lengkap meski env CMS belum diisi.',
+          ],
+          "p1i-b2"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p1i-code-content",
+          language: "typescript",
+          filename: "src/lib/content.ts",
+          code: `import { cacheLife, cacheTag } from "next/cache";
+
+export async function getBlogPostBySlug(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts", \`post:\${slug}\`);
+
+  if (sanityClient) {
+    const raw = await sanityClient.fetch(POST_BY_SLUG_QUERY, { slug });
+    if (raw) {
+      const mapped = mapBlogPost(raw);
+      if (mapped) return mapped;
+    }
+  }
+
+  return BLOG_POSTS.find((post) => post.slug === slug) ?? null;
+}`,
+        },
+        ...toPortableText(["On-Demand Revalidation dengan Verifikasi HMAC"], "p1i-h3").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        {
+          _type: "codeBlock",
+          _key: "p1i-code-revalidate",
+          language: "typescript",
+          filename: "src/app/api/revalidate/route.ts",
+          code: `import { revalidateTag } from "next/cache";
+import { NextResponse, type NextRequest } from "next/server";
+import { parseBody } from "next-sanity/webhook";
+
+export async function POST(request: NextRequest) {
+  const secret = process.env.SANITY_REVALIDATE_SECRET?.trim();
+  if (!secret) {
+    return NextResponse.json({ error: "Missing secret" }, { status: 500 });
+  }
+
+  const { isValidSignature, body } = await parseBody(request, secret);
+  if (!isValidSignature || !body?._type) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  if (body._type === "post") {
+    revalidateTag("posts", { expire: 0 });
+    const slug = typeof body.slug === "string" ? body.slug : body.slug?.current;
+    if (slug) revalidateTag(\`post:\${slug}\`, { expire: 0 });
+  }
+
+  return NextResponse.json({ revalidated: true, type: body._type });
+}`,
+        },
+      ],
+    },
+  },
+  {
+    _id: "post-securing-serverless-contact-pipeline",
+    _type: "post",
+    title: {
+      en: "Securing a Serverless Contact Pipeline: Resend, Turnstile, & Anti-Scraping",
+      id: "Mengamankan Pipeline Kontak Serverless: Resend, Turnstile, & Anti-Scraping",
+    },
+    slug: { _type: "slug", current: "securing-serverless-contact-pipeline" },
+    status: "published",
+    featured: false,
+    publishedAt: "2026-12-12T10:30:00.000Z",
+    category: {
+      _type: "reference",
+      _ref: "category-devops-production-ops",
+    },
+    tags: ["Security", "Server Actions", "Turnstile", "Resend"],
+    excerpt: {
+      en: "A practical defense-in-depth blueprint for public contact forms using Zod validation, honeypots, Cloudflare Turnstile verification, and zero-exposure WhatsApp redirects.",
+      id: "Cetak biru pertahanan berlapis untuk formulir kontak publik dengan validasi Zod, honeypot, verifikasi Cloudflare Turnstile, dan redirect WhatsApp anti-scraping.",
+    },
+    body: {
+      en: [
+        ...toPortableText(
+          [
+            "A public portfolio contact section attracts spam bots and scrapers. On fahdka.my.id, every submission passes through honeypot filtering, strict Zod validation, server-side Cloudflare Turnstile verification, and Resend using server-only secrets.",
+          ],
+          "p2e-intro"
+        ),
+        ...toPortableText(["Defense in Depth Before Sending Mail"], "p2e-h1").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        {
+          _type: "codeBlock",
+          _key: "p2e-code-zod",
+          language: "typescript",
+          filename: "src/actions/contact.ts",
+          code: `import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(150),
+  subject: z.string().trim().min(3).max(160),
+  message: z.string().trim().min(10).max(3000),
+  website: z.string().max(0).optional(), // Honeypot field
+  turnstileToken: z.string().optional(),
+});`,
+        },
+        ...toPortableText(["Anti-Scraping Redirect for WhatsApp"], "p2e-h2").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            "Instead of exposing a raw wa.me link in HTML/JSX, buttons link to /api/contact/whatsapp?locale=en which issues a 307 redirect with Cache-Control: no-store.",
+          ],
+          "p2e-b2"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p2e-code-wa",
+          language: "typescript",
+          filename: "src/app/api/contact/whatsapp/route.ts",
+          code: `import { NextResponse, type NextRequest } from "next/server";
+
+export function GET(request: NextRequest) {
+  const phone = process.env.WHATSAPP_NUMBER?.replace(/\\D/g, "");
+  if (!phone) {
+    return NextResponse.json({ error: "Unavailable" }, { status: 404 });
+  }
+
+  const locale = request.nextUrl.searchParams.get("locale") === "id" ? "id" : "en";
+  const text =
+    locale === "id"
+      ? "Halo Fahd, saya melihat portofolio Anda di fahdka.my.id..."
+      : "Hi Fahd, I saw your portfolio at fahdka.my.id...";
+
+  const target = \`https://wa.me/\${phone}?text=\${encodeURIComponent(text)}\`;
+  return NextResponse.redirect(target, {
+    status: 307,
+    headers: { "Cache-Control": "no-store" },
+  });
+}`,
+        },
+      ],
+      id: [
+        ...toPortableText(
+          [
+            "Bagian kontak pada portofolio publik selalu menjadi sasaran spam bot dan scraper. Di fahdka.my.id, setiap pengiriman melewati honeypot, validasi Zod ketat, verifikasi Cloudflare Turnstile server-side, dan Resend dengan secret server-only.",
+          ],
+          "p2i-intro"
+        ),
+        ...toPortableText(["Pertahanan Berlapis Sebelum Email Dikirim"], "p2i-h1").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        {
+          _type: "codeBlock",
+          _key: "p2i-code-zod",
+          language: "typescript",
+          filename: "src/actions/contact.ts",
+          code: `import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(150),
+  subject: z.string().trim().min(3).max(160),
+  message: z.string().trim().min(10).max(3000),
+  website: z.string().max(0).optional(), // Honeypot field
+  turnstileToken: z.string().optional(),
+});`,
+        },
+        ...toPortableText(["Redirect Anti-Scraping untuk WhatsApp"], "p2i-h2").map((b) => ({
+          ...b,
+          style: "h2",
+        })),
+        ...toPortableText(
+          [
+            "Alih-alih menampilkan tautan mentah wa.me di HTML/JSX, tombol publik diarahkan ke /api/contact/whatsapp?locale=id yang mengembalikan redirect 307 dengan header Cache-Control: no-store.",
+          ],
+          "p2i-b2"
+        ),
+        {
+          _type: "codeBlock",
+          _key: "p2i-code-wa",
+          language: "typescript",
+          filename: "src/app/api/contact/whatsapp/route.ts",
+          code: `import { NextResponse, type NextRequest } from "next/server";
+
+export function GET(request: NextRequest) {
+  const phone = process.env.WHATSAPP_NUMBER?.replace(/\\D/g, "");
+  if (!phone) {
+    return NextResponse.json({ error: "Unavailable" }, { status: 404 });
+  }
+
+  const locale = request.nextUrl.searchParams.get("locale") === "id" ? "id" : "en";
+  const text =
+    locale === "id"
+      ? "Halo Fahd, saya melihat portofolio Anda di fahdka.my.id..."
+      : "Hi Fahd, I saw your portfolio at fahdka.my.id...";
+
+  const target = \`https://wa.me/\${phone}?text=\${encodeURIComponent(text)}\`;
+  return NextResponse.redirect(target, {
+    status: 307,
+    headers: { "Cache-Control": "no-store" },
+  });
+}`,
+        },
+      ],
+    },
+  },
 ];
 
 async function run() {

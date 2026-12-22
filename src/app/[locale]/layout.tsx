@@ -6,14 +6,19 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { AmbientBackground } from "@/components/layout/ambient-background";
+import { CommandPaletteProvider } from "@/components/layout/command-palette-context";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { getSiteSettings } from "@/lib/content";
+import { getBlogPosts, getProjects, getSiteSettings } from "@/lib/content";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-import { localize } from "@/types/portfolio";
+import {
+  localize,
+  type CommandPostItem,
+  type CommandProjectItem,
+} from "@/types/portfolio";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -101,7 +106,41 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, projects, posts] = await Promise.all([
+    getSiteSettings(),
+    getProjects(),
+    getBlogPosts(),
+  ]);
+
+  const commandProjects: CommandProjectItem[] = projects.map((project) => ({
+    slug: project.slug,
+    indexNumber: project.indexNumber,
+    title: localize(project.title, locale),
+    tagline: localize(project.tagline, locale),
+  }));
+
+  const commandPosts: CommandPostItem[] = posts.map((post) => ({
+    slug: post.slug,
+    title: localize(post.title, locale),
+    categoryTitle: localize(post.category.title, locale),
+    readingTime: localize(post.readingTimeMinutes, locale),
+  }));
+
+  const showWhatsapp =
+    siteSettings.showWhatsappButton &&
+    process.env.ENABLE_WHATSAPP_BUTTON !== "false";
+
+  const emailAt = siteSettings.publicEmail?.indexOf("@") ?? -1;
+  const emailLocal =
+    siteSettings.publicEmail && emailAt > 0
+      ? siteSettings.publicEmail.slice(0, emailAt)
+      : undefined;
+  const emailDomain =
+    siteSettings.publicEmail &&
+    emailAt > 0 &&
+    emailAt < siteSettings.publicEmail.length - 1
+      ? siteSettings.publicEmail.slice(emailAt + 1)
+      : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -150,25 +189,33 @@ export default async function LocaleLayout({
             disableTransitionOnChange
           >
             <SmoothScroll>
-              <AmbientBackground />
-              <CustomCursor />
-              <Navbar
-                ownerName={siteSettings.ownerName}
-                monogram={siteSettings.monogram}
-                isAvailable={siteSettings.isAvailable}
-                availabilityStatus={localize(
-                  siteSettings.availabilityStatus,
-                  locale
-                )}
-              />
-              <div className="flex min-h-screen flex-col">
-                <main className="flex-1">{children}</main>
-                <Footer
+              <CommandPaletteProvider
+                projects={commandProjects}
+                posts={commandPosts}
+                showWhatsapp={showWhatsapp}
+                emailLocal={emailLocal}
+                emailDomain={emailDomain}
+              >
+                <AmbientBackground />
+                <CustomCursor />
+                <Navbar
                   ownerName={siteSettings.ownerName}
                   monogram={siteSettings.monogram}
-                  location={localize(siteSettings.location, locale)}
+                  isAvailable={siteSettings.isAvailable}
+                  availabilityStatus={localize(
+                    siteSettings.availabilityStatus,
+                    locale
+                  )}
                 />
-              </div>
+                <div className="flex min-h-screen flex-col">
+                  <main className="flex-1">{children}</main>
+                  <Footer
+                    ownerName={siteSettings.ownerName}
+                    monogram={siteSettings.monogram}
+                    location={localize(siteSettings.location, locale)}
+                  />
+                </div>
+              </CommandPaletteProvider>
             </SmoothScroll>
           </ThemeProvider>
         </NextIntlClientProvider>

@@ -120,3 +120,79 @@ export const CERTIFICATIONS_QUERY = defineQuery(`
     order
   }
 `);
+
+export const BLOG_CATEGORIES_QUERY = defineQuery(`
+  *[_type == "category"] | order(title.en asc){
+    _id,
+    "slug": slug.current,
+    title,
+    description,
+    accentColor
+  }
+`);
+
+export const POSTS_QUERY = defineQuery(`
+  *[_type == "post" && status == "published"] | order(featured desc, publishedAt desc){
+    _id,
+    "slug": slug.current,
+    title,
+    status,
+    featured,
+    publishedAt,
+    tags,
+    coverImage,
+    excerpt,
+    body{
+      en[]{
+        ...,
+        "imageUrl": select(_type == "image" => asset->url),
+        "imageDimensions": select(_type == "image" => asset->metadata.dimensions)
+      },
+      id[]{
+        ...,
+        "imageUrl": select(_type == "image" => asset->url),
+        "imageDimensions": select(_type == "image" => asset->metadata.dimensions)
+      }
+    },
+    category->{
+      _id,
+      "slug": slug.current,
+      title,
+      description,
+      accentColor
+    }
+  }
+`);
+
+export const POST_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "post" && status == "published" && slug.current == $slug][0]{
+    _id,
+    "slug": slug.current,
+    title,
+    status,
+    featured,
+    publishedAt,
+    tags,
+    coverImage,
+    excerpt,
+    body{
+      en[]{
+        ...,
+        "imageUrl": select(_type == "image" => asset->url),
+        "imageDimensions": select(_type == "image" => asset->metadata.dimensions)
+      },
+      id[]{
+        ...,
+        "imageUrl": select(_type == "image" => asset->url),
+        "imageDimensions": select(_type == "image" => asset->metadata.dimensions)
+      }
+    },
+    category->{
+      _id,
+      "slug": slug.current,
+      title,
+      description,
+      accentColor
+    }
+  }
+`);

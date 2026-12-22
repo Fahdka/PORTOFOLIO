@@ -167,3 +167,98 @@ export interface SiteSettingsData {
   cvPlaceholderNote: Localized<string>;
   skillGroups?: readonly SkillGroup[];
 }
+
+export type BlogCategoryAccent = "blue" | "gold" | "neutral";
+
+export interface BlogCategory {
+  id: string;
+  slug: string;
+  title: Localized<string>;
+  description: Localized<string>;
+  accentColor: BlogCategoryAccent;
+}
+
+export interface PortableTextMarkDef {
+  _key: string;
+  _type: "link";
+  href: string;
+  openInNewTab?: boolean;
+}
+
+export interface PortableTextSpan {
+  _type: "span";
+  _key: string;
+  text: string;
+  marks?: string[];
+}
+
+export interface PortableTextTextBlock {
+  _type: "block";
+  _key: string;
+  style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+  listItem?: "bullet" | "number";
+  level?: number;
+  markDefs?: PortableTextMarkDef[];
+  children: PortableTextSpan[];
+}
+
+export interface PortableTextCodeBlock {
+  _type: "codeBlock";
+  _key: string;
+  language: string;
+  filename?: string;
+  code: string;
+}
+
+export interface PortableTextImageBlock {
+  _type: "image";
+  _key: string;
+  url: string;
+  alt?: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
+export type BlogPortableTextNode =
+  | PortableTextTextBlock
+  | PortableTextCodeBlock
+  | PortableTextImageBlock;
+
+export type BlogPostStatus = "draft" | "published";
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: Localized<string>;
+  status: BlogPostStatus;
+  featured: boolean;
+  publishedAt: string;
+  category: BlogCategory;
+  tags: string[];
+  coverImage: string | null;
+  coverImageAlt?: Localized<string>;
+  excerpt: Localized<string>;
+  body: Localized<BlogPortableTextNode[]>;
+  readingTimeMinutes: Localized<number>;
+}
+
+export interface BlogHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+export interface CommandProjectItem {
+  slug: string;
+  indexNumber: string;
+  title: string;
+  tagline: string;
+}
+
+export interface CommandPostItem {
+  slug: string;
+  title: string;
+  categoryTitle: string;
+  readingTime: number;
+}

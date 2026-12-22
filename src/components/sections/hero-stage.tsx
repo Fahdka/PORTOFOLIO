@@ -64,43 +64,43 @@ export function CvStatusPill({ label, note }: CvStatusPillProps) {
 const STICKER_PILLS = [
   {
     label: "[ React ]",
-    rotate: -3,
+    rotateClass: "-rotate-[3deg]",
     className:
       "border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300",
   },
   {
     label: "[ TypeScript ]",
-    rotate: 2,
+    rotateClass: "rotate-[2deg]",
     className:
       "border-blue-500/35 bg-blue-500/10 text-blue-700 dark:text-blue-300",
   },
   {
     label: "[ Node.js ]",
-    rotate: -2,
+    rotateClass: "-rotate-[2deg]",
     className:
       "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   },
   {
     label: "[ GraphQL ]",
-    rotate: 3,
+    rotateClass: "rotate-[3deg]",
     className:
       "border-pink-500/35 bg-pink-500/10 text-pink-700 dark:text-pink-300",
   },
   {
     label: "[ PostgreSQL ]",
-    rotate: -2.5,
+    rotateClass: "-rotate-[2.5deg]",
     className:
       "border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
   },
   {
     label: "[ DevOps · Nginx ]",
-    rotate: 1.5,
+    rotateClass: "rotate-[1.5deg]",
     className:
       "border-gold-core/45 bg-gold-core/10 text-gold-text",
   },
   {
     label: "[ Motion ]",
-    rotate: -1.5,
+    rotateClass: "-rotate-[1.5deg]",
     className:
       "border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-300",
   },
@@ -140,7 +140,7 @@ export function HeroStage({
               dragConstraints={trayRef}
               dragElastic={0.18}
               dragSnapToOrigin
-              initial={{ rotate: reducedMotion ? 0 : pill.rotate }}
+              initial={false}
               whileHover={
                 reducedMotion ? undefined : { scale: 1.07, rotate: 0, y: -2 }
               }
@@ -150,6 +150,7 @@ export function HeroStage({
               className={cn(
                 "inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-xs font-medium backdrop-blur-sm select-none",
                 !reducedMotion && "cursor-grab active:cursor-grabbing",
+                !reducedMotion && pill.rotateClass,
                 pill.className
               )}
             >

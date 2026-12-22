@@ -2,19 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { useHydrated, useTheme } from "@wrksz/themes/client";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
+import { useCommandPalette } from "@/components/layout/command-palette-context";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { motionSprings } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { key: "works", href: "/#works" },
-  { key: "about", href: "/#about" },
-  { key: "certifications", href: "/#certifications" },
-  { key: "contact", href: "/#contact" },
+  { key: "works", href: "/#works", matchPrefix: "/projects" },
+  { key: "about", href: "/#about", matchPrefix: null },
+  { key: "blog", href: "/blog", matchPrefix: "/blog" },
+  { key: "lab", href: "/lab", matchPrefix: "/lab" },
+  { key: "certifications", href: "/#certifications", matchPrefix: "/certifications" },
+  { key: "contact", href: "/#contact", matchPrefix: null },
 ] as const;
 
 type NavbarProps = {
@@ -36,6 +39,7 @@ export function Navbar({
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
+  const { toggle: toggleCommandPalette } = useCommandPalette();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isDark = hydrated ? resolvedTheme !== "light" : true;
@@ -92,13 +96,13 @@ export function Navbar({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "border-surface absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 lg:hidden",
+                  "border-surface absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 xl:hidden",
                   isAvailable ? "bg-emerald-400" : "bg-amber-400"
                 )}
               />
             </span>
 
-            <span className="hidden min-w-0 flex-col leading-none lg:flex">
+            <span className="hidden min-w-0 flex-col leading-none xl:flex">
               <span className="font-display text-foreground text-xs font-bold tracking-[0.06em] whitespace-nowrap">
                 {displayName}
               </span>
@@ -116,33 +120,59 @@ export function Navbar({
           </Link>
 
           {/* Center: Bracketed Mono Links (Desktop/Tablet md+) */}
-          <div className="hidden items-center gap-1 md:flex lg:gap-2">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                data-cursor="pointer"
-                className="text-muted hover:text-foreground focus-visible:ring-gold-bright rounded-full px-2 py-1.5 font-mono text-[11px] whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none lg:px-2.5 lg:text-xs"
-              >
-                <span aria-hidden="true" className="text-border-strong mr-1">
-                  [
-                </span>
-                {t(`links.${item.key}`)}
-                <span aria-hidden="true" className="text-border-strong ml-1">
-                  ]
-                </span>
-              </Link>
-            ))}
+          <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.matchPrefix !== null &&
+                pathname.startsWith(item.matchPrefix);
+
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  data-cursor="pointer"
+                  className={cn(
+                    "focus-visible:ring-gold-bright rounded-full px-1.5 py-1.5 font-mono text-[11px] whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none lg:px-2 lg:text-xs",
+                    isActive
+                      ? "text-gold-text font-semibold"
+                      : "text-muted hover:text-foreground"
+                  )}
+                >
+                  <span aria-hidden="true" className="text-border-strong mr-0.5">
+                    [
+                  </span>
+                  {t(`links.${item.key}`)}
+                  <span aria-hidden="true" className="text-border-strong ml-0.5">
+                    ]
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Right: Locale Switcher + Theme Toggle + CTA / Mobile Menu */}
+          {/* Right: Cmd+K + Locale Switcher + Theme Toggle + CTA / Mobile Menu */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={toggleCommandPalette}
+              data-cursor="pointer"
+              aria-label={t("commandPalette")}
+              title={`${t("commandPalette")} (Ctrl/Cmd + K)`}
+              className="border-border-subtle bg-surface/70 text-muted hover:border-gold-core/50 hover:text-foreground focus-visible:ring-gold-bright inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none lg:w-auto lg:px-3"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <kbd className="hidden font-mono text-[10px] font-medium lg:inline">
+                {t("searchShortcut")}
+              </kbd>
+            </button>
+
             <button
               type="button"
               onClick={handleSwitchLocale}
               data-cursor="pointer"
               aria-label={t("switchLanguage")}
-              className="border-border-subtle bg-surface/70 hover:border-border-strong focus-visible:ring-gold-bright inline-flex h-9 min-w-[68px] cursor-pointer items-center justify-center gap-1 rounded-full border px-3 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-subtle bg-surface/70 hover:border-border-strong focus-visible:ring-gold-bright inline-flex h-9 min-w-[60px] cursor-pointer items-center justify-center gap-1 rounded-full border px-2.5 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <span
                 className={cn(
@@ -208,7 +238,7 @@ export function Navbar({
             <Link
               href="/#contact"
               data-cursor="pointer"
-              className="cta-luminous-gold gold-glow group focus-visible:ring-gold-bright hidden h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold whitespace-nowrap transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:inline-flex"
+              className="cta-luminous-gold gold-glow group focus-visible:ring-gold-bright hidden h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-bold whitespace-nowrap transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:inline-flex"
             >
               <span>{t("cta")}</span>
               <ArrowRight
@@ -263,22 +293,51 @@ export function Navbar({
                 </span>
               </div>
 
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={handleCloseMobile}
-                  className="text-muted hover:bg-surface/80 hover:text-foreground focus-visible:ring-gold-bright flex items-center rounded-xl px-3 py-2.5 font-mono text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <span aria-hidden="true" className="text-border-strong mr-2">
-                    [
-                  </span>
-                  {t(`links.${item.key}`)}
-                  <span aria-hidden="true" className="text-border-strong ml-2">
-                    ]
-                  </span>
-                </Link>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.matchPrefix !== null &&
+                  pathname.startsWith(item.matchPrefix);
+
+                return (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    onClick={handleCloseMobile}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "hover:bg-surface/80 focus-visible:ring-gold-bright flex items-center rounded-xl px-3 py-2.5 font-mono text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                      isActive
+                        ? "text-gold-text font-semibold"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    <span aria-hidden="true" className="text-border-strong mr-2">
+                      [
+                    </span>
+                    {t(`links.${item.key}`)}
+                    <span aria-hidden="true" className="text-border-strong ml-2">
+                      ]
+                    </span>
+                  </Link>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => {
+                  handleCloseMobile();
+                  toggleCommandPalette();
+                }}
+                className="border-border-subtle bg-surface/65 text-muted hover:border-gold-core/50 hover:text-foreground focus-visible:ring-gold-bright mt-2 flex items-center justify-between rounded-xl border px-3 py-2.5 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <span className="flex items-center gap-2">
+                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t("commandPalette")}</span>
+                </span>
+                <kbd className="text-gold-text font-mono text-[10px]">
+                  {t("searchShortcut")}
+                </kbd>
+              </button>
 
               <p className="text-muted px-3 pt-2 text-xs">{fullStatus}</p>
 
