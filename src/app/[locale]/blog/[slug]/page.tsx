@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BlogPostSkeleton } from "@/components/blog/blog-post-skeleton";
 import { CategoryBadge } from "@/components/blog/category-badge";
 import { PortableTextRenderer } from "@/components/blog/portable-text-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
@@ -78,20 +80,29 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+export default function BlogPostPage({ params }: BlogPostPageProps) {
+  return (
+    <Suspense fallback={<BlogPostSkeleton />}>
+      <BlogPostContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogPostContent({ params }: BlogPostPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const typedLocale = locale as AppLocale;
+
   const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  setRequestLocale(locale);
-  const typedLocale = locale as AppLocale;
   const localizedBody = localize(post.body, typedLocale);
 
   const [t, highlightedCodeMap, relatedPosts] = await Promise.all([
-    getTranslations("Blog"),
+    getTranslations({ locale: typedLocale, namespace: "Blog" }),
     highlightBlocksCodeMap(localizedBody),
     getRelatedBlogPosts(post.slug),
   ]);

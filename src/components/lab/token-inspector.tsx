@@ -91,7 +91,7 @@ export function TokenInspector({
           disabled={osReducedMotion}
           onClick={onToggleSimulateReducedMotion}
           className={cn(
-            "focus-visible:ring-gold-bright inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
+            "focus-visible:ring-gold-bright inline-flex min-h-7 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
             reducedMotion
               ? "border-gold-core bg-gold-core/15 text-gold-text font-semibold"
               : "border-border-subtle bg-canvas/70 text-muted hover:text-foreground"

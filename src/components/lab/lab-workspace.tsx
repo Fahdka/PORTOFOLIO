@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Accessibility, Layers, Sparkles, Sliders } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -27,6 +27,28 @@ export function LabWorkspace() {
   const osReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<LabTab>("all");
   const [simulateReducedMotion, setSimulateReducedMotion] = useState(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = LAB_TABS.findIndex((tab) => tab.id === activeTab);
+    let nextIndex = currentIndex;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % LAB_TABS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + LAB_TABS.length) % LAB_TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = LAB_TABS.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    setActiveTab(LAB_TABS[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   const effectiveReducedMotion =
     Boolean(osReducedMotion) || simulateReducedMotion;
@@ -42,22 +64,29 @@ export function LabWorkspace() {
         <div
           role="tablist"
           aria-label={t("eyebrow")}
+          onKeyDown={handleTabKeyDown}
           className="border-border-subtle bg-surface/80 inline-flex flex-wrap gap-1 rounded-full border p-1.5 backdrop-blur-sm"
         >
-          {LAB_TABS.map(({ id, icon: Icon }) => {
+          {LAB_TABS.map(({ id, icon: Icon }, index) => {
             const isActive = activeTab === id;
             return (
               <button
                 key={id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                id={`lab-tab-${id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="lab-tabpanel"
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveTab(id)}
                 data-cursor="pointer"
                 className={cn(
                   "focus-visible:ring-gold-bright relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-canvas"
+                    ? "text-gold-ink"
                     : "text-muted hover:text-foreground"
                 )}
               >
@@ -123,9 +152,14 @@ export function LabWorkspace() {
       </div>
 
       {/* Bento Showcase Grid */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div
+        role="tabpanel"
+        id="lab-tabpanel"
+        aria-labelledby={`lab-tab-${activeTab}`}
+        className="grid gap-6 lg:grid-cols-2"
+      >
         {showPhysics && (
-          <div className={cn(activeTab === "all" ? "lg:col-span-2" : "lg:col-span-2")}>
+          <div className="lg:col-span-2">
             <SpringPhysicsSandbox reducedMotion={effectiveReducedMotion} />
           </div>
         )}

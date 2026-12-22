@@ -116,6 +116,7 @@
   --color-gold-core: var(--gold-core);
   --color-gold-bright: var(--gold-bright);
   --color-gold-text: var(--gold-text);
+  --color-gold-ink: var(--cta-gold-ink);
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;

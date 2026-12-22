@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,6 +14,7 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArchitecturePreview } from "@/components/projects/architecture-preview";
 import { DeploymentBadge } from "@/components/projects/deployment-badge";
+import { ProjectDetailSkeleton } from "@/components/projects/project-detail-skeleton";
 import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getNextProject, getProjectBySlug, getProjects } from "@/lib/content";
@@ -61,20 +63,27 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
-  params,
-}: ProjectDetailPageProps) {
+export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  return (
+    <Suspense fallback={<ProjectDetailSkeleton />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const typedLocale = locale as AppLocale;
+
   const project = await getProjectBySlug(slug);
 
   if (!project) {
     notFound();
   }
 
-  setRequestLocale(locale);
-  const typedLocale = locale as AppLocale;
   const [t, nextProject] = await Promise.all([
-    getTranslations("CaseStudy"),
+    getTranslations({ locale: typedLocale, namespace: "CaseStudy" }),
     getNextProject(project.slug),
   ]);
 

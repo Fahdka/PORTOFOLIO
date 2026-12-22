@@ -25,6 +25,8 @@ export const siteSettings = defineType({
       title: "Monogram",
       type: "string",
       group: "identity",
+      description:
+        "Locked to “FK” in code (src/data/profile.ts) — this value is not rendered on the site.",
       initialValue: "FK",
       validation: (rule) => rule.max(3),
     }),

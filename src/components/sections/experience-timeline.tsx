@@ -82,7 +82,7 @@ export function ExperienceTimeline({
               data-cursor="pointer"
               className={cn(
                 "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
-                isActive ? "text-canvas" : "text-muted hover:text-foreground"
+                isActive ? "text-gold-ink" : "text-muted hover:text-foreground"
               )}
             >
               {isActive && (

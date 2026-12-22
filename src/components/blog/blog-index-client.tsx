@@ -54,7 +54,7 @@ export function BlogIndexClient({
             className={cn(
               "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
               activeCategory === "all"
-                ? "text-canvas"
+                ? "text-gold-ink"
                 : "text-muted hover:text-foreground"
             )}
           >
@@ -81,7 +81,7 @@ export function BlogIndexClient({
                 className={cn(
                   "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-canvas"
+                    ? "text-gold-ink"
                     : "text-muted hover:text-foreground"
                 )}
               >

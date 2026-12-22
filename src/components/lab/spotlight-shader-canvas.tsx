@@ -296,9 +296,10 @@ export function SpotlightShaderCanvas({
             <button
               key={mode}
               type="button"
+              aria-pressed={spectrum === mode}
               onClick={() => setSpectrum(mode)}
               className={cn(
-                "focus-visible:ring-gold-bright cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                "focus-visible:ring-gold-bright min-h-7 cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 spectrum === mode
                   ? "border-gold-core bg-gold-core/15 text-gold-text font-semibold"
                   : "border-border-subtle bg-canvas/70 text-muted hover:text-foreground"
@@ -314,9 +315,10 @@ export function SpotlightShaderCanvas({
             <button
               key={level}
               type="button"
+              aria-pressed={density === level}
               onClick={() => setDensity(level)}
               className={cn(
-                "focus-visible:ring-gold-bright cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                "focus-visible:ring-gold-bright min-h-7 cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 density === level
                   ? "border-blue-500/50 bg-blue-500/15 text-blue-700 dark:text-sky-300 font-semibold"
                   : "border-border-subtle bg-canvas/70 text-muted hover:text-foreground"

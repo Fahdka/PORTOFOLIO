@@ -931,7 +931,8 @@ export async function getSiteSettings(): Promise<SiteSettingsData> {
 
     return {
       ownerName: nonEmptyString(raw.ownerName) ?? SITE_SETTINGS.ownerName,
-      monogram: nonEmptyString(raw.monogram) ?? SITE_SETTINGS.monogram,
+      // Brand monogram is locked to "FK" (fahdka.my.id); CMS value intentionally ignored.
+      monogram: SITE_SETTINGS.monogram,
       location: resolveLocalized(raw.location, SITE_SETTINGS.location),
       availabilityStatus: resolveLocalized(
         raw.availabilityStatus,
