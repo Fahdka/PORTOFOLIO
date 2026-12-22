@@ -1,9 +1,9 @@
 import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { RequestCvButton } from "@/components/cv/request-cv-button";
 import { SmartLink } from "@/components/layout/smart-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import {
-  CvStatusPill,
   HeroStage,
   type HeroFeaturedCard,
 } from "@/components/sections/hero-stage";
@@ -41,10 +41,12 @@ export async function Hero({ locale }: HeroProps) {
     getFeaturedProjects(),
   ]);
 
-  const activeCvUrl =
+  const rawCvUrl =
     locale === "id"
       ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
       : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
+  const activeCvUrl =
+    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
 
   const headline = normalizeHeadline(
     siteSettings.heroHeadline,
@@ -102,7 +104,7 @@ export async function Hero({ locale }: HeroProps) {
 
           <Magnetic className="w-full sm:w-auto">
             <SmartLink
-              href="/#contact"
+              href="/services"
               data-cursor="pointer"
               className="border-border-strong bg-glass text-foreground hover:border-gold-core/50 focus-visible:ring-gold-bright tactile-press group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border px-5 font-sans text-sm font-semibold backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-auto"
             >
@@ -131,13 +133,7 @@ export async function Hero({ locale }: HeroProps) {
                 <span>{t("downloadCv")}</span>
               </a>
             ) : (
-              <CvStatusPill
-                label={t("cvLabel")}
-                note={
-                  localize(siteSettings.cvPlaceholderNote, locale) ||
-                  t("cvNote")
-                }
-              />
+              <RequestCvButton label={t("requestCv")} variant="hero" />
             ))}
         </div>
       </div>

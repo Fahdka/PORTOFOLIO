@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { AmbientBackground } from "@/components/layout/ambient-background";
+import { CvModalProvider } from "@/components/cv/cv-modal-context";
 import { CommandPaletteProvider } from "@/components/layout/command-palette-context";
 import { Footer } from "@/components/layout/footer";
 import { MobileBottomDock } from "@/components/layout/mobile-bottom-dock";
@@ -133,6 +134,13 @@ export default async function LocaleLayout({
     siteSettings.showWhatsappButton &&
     process.env.ENABLE_WHATSAPP_BUTTON !== "false";
 
+  const rawCvUrl =
+    locale === "id"
+      ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
+      : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
+  const publicCvUrl =
+    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
+
   const emailAt = siteSettings.publicEmail?.indexOf("@") ?? -1;
   const emailLocal =
     siteSettings.publicEmail && emailAt > 0
@@ -192,27 +200,31 @@ export default async function LocaleLayout({
             disableTransitionOnChange
           >
             <SmoothScroll>
-              <CommandPaletteProvider
-                projects={commandProjects}
-                posts={commandPosts}
-                showWhatsapp={showWhatsapp}
-                emailLocal={emailLocal}
-                emailDomain={emailDomain}
-              >
-                <AmbientBackground />
-                <ScrollProgressBar />
-                <CustomCursor />
-                <TapBloom />
-                <Navbar />
-                <div className="flex min-h-screen flex-col pb-24 md:pb-0">
-                  <main className="flex-1">{children}</main>
-                  <Footer
-                    ownerName={siteSettings.ownerName}
-                    location={localize(siteSettings.location, locale)}
-                  />
-                </div>
-                <MobileBottomDock />
-              </CommandPaletteProvider>
+              <CvModalProvider>
+                <CommandPaletteProvider
+                  projects={commandProjects}
+                  posts={commandPosts}
+                  showWhatsapp={showWhatsapp}
+                  showCvButton={siteSettings.showCvButton}
+                  publicCvUrl={publicCvUrl}
+                  emailLocal={emailLocal}
+                  emailDomain={emailDomain}
+                >
+                  <AmbientBackground />
+                  <ScrollProgressBar />
+                  <CustomCursor />
+                  <TapBloom />
+                  <Navbar />
+                  <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+                    <main className="flex-1">{children}</main>
+                    <Footer
+                      ownerName={siteSettings.ownerName}
+                      location={localize(siteSettings.location, locale)}
+                    />
+                  </div>
+                  <MobileBottomDock />
+                </CommandPaletteProvider>
+              </CvModalProvider>
             </SmoothScroll>
           </ThemeProvider>
         </NextIntlClientProvider>

@@ -3,30 +3,24 @@
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { useHydrated, useTheme } from "@wrksz/themes/client";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Send,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   submitContactAction,
   type ContactActionState,
 } from "@/actions/contact";
-
-interface TurnstileRenderOptions {
-  sitekey: string;
-  theme?: "auto" | "light" | "dark";
-  language?: string;
-}
-
-interface TurnstileApi {
-  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
-  reset: (widgetId: string) => void;
-  remove: (widgetId: string) => void;
-}
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
+import {
+  SCOPE_PREFILL_EVENT,
+  consumeScopePrefill,
+} from "@/lib/scope-prefill";
+import "@/types/turnstile";
 
 const INITIAL_CONTACT_STATE: ContactActionState = {
   status: "idle",
@@ -45,6 +39,9 @@ export function ContactForm() {
   const widgetIdRef = useRef<string | null>(null);
   const [shouldMountTurnstile, setShouldMountTurnstile] = useState(false);
   const [turnstileScriptReady, setTurnstileScriptReady] = useState(false);
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [prefillBadge, setPrefillBadge] = useState<string | null>(null);
   const [state, formAction, isPending] = useActionState(
     submitContactAction,
     INITIAL_CONTACT_STATE
@@ -54,6 +51,40 @@ export function ContactForm() {
     if (TURNSTILE_SITE_KEY) {
       setShouldMountTurnstile(true);
     }
+  }, []);
+
+  const handleClearPrefill = useCallback(() => {
+    setSubject("");
+    setMessage("");
+    setPrefillBadge(null);
+  }, []);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const applyPrefill = () => {
+      const payload = consumeScopePrefill();
+      if (!payload) return;
+
+      rafId = window.requestAnimationFrame(() => {
+        setSubject(payload.subject);
+        setMessage(payload.message);
+        setPrefillBadge(payload.summaryLabel);
+        if (TURNSTILE_SITE_KEY) {
+          setShouldMountTurnstile(true);
+        }
+      });
+    };
+
+    applyPrefill();
+    window.addEventListener(SCOPE_PREFILL_EVENT, applyPrefill);
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener(SCOPE_PREFILL_EVENT, applyPrefill);
+    };
   }, []);
 
   useEffect(() => {
@@ -112,15 +143,32 @@ export function ContactForm() {
       }
       widgetIdRef.current = null;
     };
-  }, [hydrated, locale, resolvedTheme, shouldMountTurnstile, turnstileScriptReady]);
+  }, [
+    hydrated,
+    locale,
+    resolvedTheme,
+    shouldMountTurnstile,
+    turnstileScriptReady,
+  ]);
 
   useEffect(() => {
+    let rafId = 0;
     if (state.status === "success") {
       formRef.current?.reset();
+      rafId = window.requestAnimationFrame(() => {
+        setSubject("");
+        setMessage("");
+        setPrefillBadge(null);
+      });
     }
     if (state.status !== "idle" && widgetIdRef.current && window.turnstile) {
       window.turnstile.reset(widgetIdRef.current);
     }
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, [state]);
 
   return (
@@ -136,9 +184,26 @@ export function ContactForm() {
         />
       )}
 
-      <h3 className="font-display text-foreground mb-6 text-xl font-bold tracking-[-0.025em]">
-        {t("heading")}
-      </h3>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-foreground text-xl font-bold tracking-[-0.025em]">
+          {t("heading")}
+        </h3>
+
+        {prefillBadge && (
+          <div className="border-gold-core/45 bg-gold-core/10 text-gold-text inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-[11px] font-semibold">
+            <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="truncate">{t("prefillBadge")}</span>
+            <button
+              type="button"
+              onClick={handleClearPrefill}
+              aria-label={t("prefillClear")}
+              className="hover:text-foreground focus-visible:ring-gold-bright ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
 
       <form
         ref={formRef}
@@ -222,6 +287,8 @@ export function ContactForm() {
             name="subject"
             type="text"
             required
+            value={subject}
+            onChange={(event) => setSubject(event.target.value)}
             placeholder={t("subjectPlaceholder")}
             aria-invalid={Boolean(state.fieldErrors?.subject)}
             className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 font-sans text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
@@ -245,6 +312,8 @@ export function ContactForm() {
             name="message"
             rows={5}
             required
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
             placeholder={t("messagePlaceholder")}
             aria-invalid={Boolean(state.fieldErrors?.message)}
             className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full resize-y rounded-xl border px-3.5 py-2.5 font-sans text-sm leading-relaxed transition-colors focus-visible:ring-2 focus-visible:outline-none"

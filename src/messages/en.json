@@ -12,6 +12,7 @@
     "links": {
       "home": "Home",
       "works": "Works",
+      "build": "Build",
       "about": "About",
       "blog": "Blog",
       "lab": "Lab",
@@ -38,6 +39,7 @@
     "rights": "All rights reserved.",
     "links": {
       "projects": "Projects",
+      "services": "Let's Build",
       "blog": "Blog",
       "lab": "Lab",
       "certifications": "Certifications",
@@ -50,9 +52,8 @@
     "subheadline": "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
     "ctaPrimary": "Explore Selected Works",
     "ctaSecondary": "Let's Build",
-    "cvLabel": "CV Updating Soon",
+    "requestCv": "Request Full CV",
     "downloadCv": "Download CV (PDF)",
-    "cvNote": "The latest Full-Stack Product Engineer CV PDF is being finalized and will be downloadable directly here.",
     "dragHint": "Interactive stack · drag or hover",
     "featuredLabel": "Featured Case Studies"
   },
@@ -61,6 +62,7 @@
     "heading": "Engineered for real operations & craft.",
     "subtitle": "Production systems and architecture case studies documented with verified engineering decisions, constraints, and outcomes.",
     "viewAll": "View All Projects",
+    "blogQuickLink": "Engineering Blog",
     "archiveTitle": "Projects Archive",
     "archiveSubtitle": "Complete index of verified production systems and architectural builds.",
     "backHome": "Back to Home",
@@ -148,7 +150,7 @@
     }
   },
   "Contact": {
-    "eyebrow": "Let's Build",
+    "eyebrow": "Direct Contact",
     "heading": "Open for product engineering projects & internships.",
     "subtitle": "Reach out directly via email, WhatsApp, or the validated message form below. I reply promptly from Batam (UTC+7).",
     "directHeading": "Direct Channels",
@@ -165,13 +167,18 @@
     "socialsHeading": "Profiles",
     "primaryLinks": "Primary",
     "secondaryLinks": "Secondary",
-    "cvTitle": "Resume / CV (PDF)",
-    "cvStatus": "Product Engineer CV is currently being updated.",
+    "cvTitle": "Full CV (Verified Access)",
+    "cvGatedTitle": "Request Full CV",
+    "cvGatedDesc": "Personal phone, address, and credential IDs stay private. Submit a quick verification request and I will reply with the latest EN or ID PDF.",
+    "cvRequestCta": "Request Full CV",
+    "cvVerifiedBadge": "Verified Access",
     "cvDownload": "Download CV (PDF)",
     "cvDownloadEn": "English PDF",
     "cvDownloadId": "Indonesian PDF",
     "form": {
       "heading": "Send a Message",
+      "prefillBadge": "Project scope prefilled",
+      "prefillClear": "Clear",
       "nameLabel": "Name",
       "namePlaceholder": "Your name",
       "emailLabel": "Email",
@@ -300,6 +307,7 @@
     },
     "pages": {
       "home": "Home",
+      "services": "Let's Build / Services",
       "projects": "Projects Archive",
       "blog": "Technical Blog",
       "lab": "Craftsmanship Lab",
@@ -307,6 +315,8 @@
       "contact": "Contact"
     },
     "actions": {
+      "requestCv": "Request Full CV",
+      "downloadCv": "Download CV (PDF)",
       "switchLanguage": "Switch Language",
       "toggleTheme": "Toggle Theme",
       "copyEmail": "Copy Email Address",
@@ -316,12 +326,87 @@
     },
     "badges": {
       "caseStudy": "Case Study",
-      "clipboard": "Clipboard"
+      "clipboard": "Clipboard",
+      "verified": "Verified"
     },
     "hints": {
       "navigate": "Navigate",
       "select": "Select",
       "close": "Close"
+    }
+  },
+  "Services": {
+    "metaTitle": "Let's Build — Product Studio & Services",
+    "metaDescription": "Collaborate with Fahd Khalaf Raissa on brand websites, custom web apps, e-commerce order engines, and DevOps or AI workflows.",
+    "backHome": "Back to Home",
+    "eyebrow": "Product Studio",
+    "heading": "Let's build something reliable.",
+    "subtitle": "Four focused engineering pillars backed by real production work—select what you need below to assemble a quick project brief.",
+    "gridHeading": "Service Pillars",
+    "selectService": "Add to brief",
+    "selectedService": "Selected",
+    "builderEyebrow": "Interactive Scope Builder",
+    "builderHeading": "Shape your project brief in 30 seconds.",
+    "builderSubtitle": "Pick one or more service pillars, project stage, and target timeline. Your summary stays ready for the contact form or WhatsApp.",
+    "servicesLabel": "Selected Services",
+    "clearSelection": "Clear selection",
+    "stageLabel": "Project Stage",
+    "timelineLabel": "Target Timeline",
+    "notesLabel": "Short Note (Optional)",
+    "notesPlaceholder": "Briefly mention goals, existing stack, or links...",
+    "previewHeading": "Live Brief Preview",
+    "previewEmptyHint": "Select any service card above or continue directly with a general inquiry.",
+    "previewSubjectLabel": "Subject",
+    "previewScopeLabel": "Services",
+    "previewStageLabel": "Stage",
+    "previewTimelineLabel": "Timeline",
+    "previewNoteLabel": "Note",
+    "previewGeneralScope": "General product engineering discussion",
+    "ctaForm": "Continue to Contact Form",
+    "ctaWhatsapp": "Discuss via WhatsApp",
+    "ctaHint": "Prefills subject and brief locally in your browser without exposing private contact details.",
+    "crossNavHeading": "Want to inspect the craft first?",
+    "viewCaseStudies": "Explore Case Studies",
+    "readBlog": "Read Engineering Blog"
+  },
+  "CvModal": {
+    "badge": "Verified Access",
+    "title": "Request Full CV",
+    "description": "To keep personal contact details and credential IDs private from scrapers, the complete CV PDF is sent directly to your work or institutional email after a quick verification.",
+    "close": "Close CV request dialog",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "e.g. Nadia Pratama",
+    "emailLabel": "Work / Official Email",
+    "emailPlaceholder": "name@company.com",
+    "orgLabel": "Company / Institution / Client",
+    "orgPlaceholder": "Company, university, or studio name",
+    "purposeLabel": "Purpose of Request",
+    "purposes": {
+      "recruitment": "Recruitment / HRD",
+      "project": "Project Inquiry",
+      "internship_scholarship": "Internship / Scholarship",
+      "other": "Other"
+    },
+    "cvLangLabel": "Preferred CV Language",
+    "cvLangEn": "English (EN)",
+    "cvLangId": "Indonesian (ID)",
+    "submit": "Send Access Request",
+    "submitting": "Sending request...",
+    "privacyFooter": "Your email is only used to reply with the requested PDF. No spam or mailing lists.",
+    "successTitle": "Request received",
+    "successBody": "Thank you. Your verified CV request has been sent, and I will reply directly to your email with the requested PDF.",
+    "done": "Close",
+    "validationError": "Please review the highlighted fields and try again.",
+    "turnstileFailed": "Human verification failed. Please complete the challenge and retry.",
+    "devNotConfigured": "Email delivery is not configured in this local environment yet. Set RESEND_API_KEY and CONTACT_RECEIVER_EMAIL in .env.local.",
+    "serviceUnavailable": "The CV request service is temporarily unavailable. Please reach out through the Contact form.",
+    "sendFailed": "Unable to send your request right now. Please try again shortly.",
+    "errors": {
+      "nameMin": "Please enter at least 2 characters.",
+      "nameMax": "Name must be 100 characters or fewer.",
+      "emailInvalid": "Please enter a valid email address.",
+      "orgMin": "Please enter at least 2 characters.",
+      "orgMax": "Organization name must be 120 characters or fewer."
     }
   }
 }

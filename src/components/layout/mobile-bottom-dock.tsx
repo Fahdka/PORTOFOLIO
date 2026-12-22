@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, Briefcase, FlaskConical, Home, Mail } from "lucide-react";
+import { Briefcase, FlaskConical, Home, Layers, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -14,14 +14,14 @@ import {
 import { cn } from "@/lib/utils";
 
 const DOCK_ITEMS: ReadonlyArray<{
-  key: "home" | "works" | "blog" | "lab" | "contact";
+  key: "home" | "works" | "build" | "lab" | "contact";
   href: string;
   section: ActiveNavSection;
   icon: typeof Home;
 }> = [
   { key: "home", href: "/", section: "home", icon: Home },
   { key: "works", href: "/#works", section: "works", icon: Briefcase },
-  { key: "blog", href: "/blog", section: "blog", icon: BookOpen },
+  { key: "build", href: "/services", section: "services", icon: Layers },
   { key: "lab", href: "/lab", section: "lab", icon: FlaskConical },
   { key: "contact", href: "/#contact", section: "contact", icon: Mail },
 ];

@@ -77,8 +77,8 @@ export const SITE_SETTINGS: SiteSettingsData = {
   cvFileEnUrl: null,
   showCvButton: true,
   cvPlaceholderNote: {
-    en: "Updated Full-Stack Product Engineer resume (PDF) is being finalized. Reach out directly if you need a copy.",
-    id: "CV terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi. Hubungi saya langsung bila membutuhkan salinannya.",
+    en: "Full CV includes personal contact details and credential IDs. Request verified access to receive the latest EN or ID PDF directly.",
+    id: "CV lengkap memuat detail kontak pribadi dan ID kredensial. Ajukan akses terverifikasi untuk menerima PDF terbaru versi ID atau EN secara langsung.",
   },
 };
 

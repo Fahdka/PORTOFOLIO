@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { SmartLink } from "@/components/layout/smart-link";
 
 const FOOTER_LINKS = [
+  { key: "services", href: "/services" },
   { key: "projects", href: "/projects" },
   { key: "blog", href: "/blog" },
   { key: "lab", href: "/lab" },

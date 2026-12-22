@@ -11,7 +11,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getBlogPosts(),
   ]);
 
-  const staticPaths = ["", "/projects", "/certifications", "/blog", "/lab"];
+  const staticPaths = [
+    "",
+    "/services",
+    "/projects",
+    "/certifications",
+    "/blog",
+    "/lab",
+  ];
 
   const entries: Array<{
     path: string;
@@ -26,7 +33,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         path === "" || path === "/blog"
           ? ("weekly" as const)
           : ("monthly" as const),
-      priority: path === "" ? 1 : path === "/blog" || path === "/lab" ? 0.85 : 0.8,
+      priority:
+        path === ""
+          ? 1
+          : path === "/services"
+            ? 0.9
+            : path === "/blog" || path === "/lab"
+              ? 0.85
+              : 0.8,
     })),
     ...projects.map((project) => ({
       path: `/projects/${project.slug}`,

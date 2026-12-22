@@ -1,11 +1,11 @@
-import { Download, FileText } from "lucide-react";
+import { Download, FileCheck2, FileText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact/contact-form";
 import { DirectChannelsBar } from "@/components/contact/direct-channels-bar";
+import { RequestCvButton } from "@/components/cv/request-cv-button";
 import { SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
-import { localize } from "@/types/portfolio";
 
 type ContactProps = {
   locale: AppLocale;
@@ -36,12 +36,17 @@ export async function Contact({ locale }: ContactProps) {
 
   const emailParts = splitEmailParts(siteSettings.publicEmail);
 
-  const primaryCvUrl =
+  const rawCvUrl =
     locale === "id"
       ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
       : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
+  const primaryCvUrl =
+    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
   const hasBothCvs = Boolean(
-    siteSettings.cvFileIdUrl && siteSettings.cvFileEnUrl
+    siteSettings.cvFileIdUrl &&
+      siteSettings.cvFileEnUrl &&
+      /^https?:\/\//i.test(siteSettings.cvFileIdUrl) &&
+      /^https?:\/\//i.test(siteSettings.cvFileEnUrl)
   );
 
   return (
@@ -138,21 +143,34 @@ export async function Contact({ locale }: ContactProps) {
                   </div>
                 </div>
               ) : (
-                <div className="border-border-subtle bg-surface/65 flex items-start gap-3 rounded-2xl border border-dashed p-5 backdrop-blur-sm">
-                  <span className="border-gold-core/35 bg-gold-core/10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border">
-                    <FileText
-                      className="text-gold-text h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <div className="space-y-1">
-                    <p className="text-foreground font-sans text-sm font-semibold">
-                      {t("cvTitle")}
-                    </p>
-                    <p className="text-muted font-sans text-xs leading-relaxed">
-                      {localize(siteSettings.cvPlaceholderNote, locale)}
-                    </p>
+                <div className="border-border-subtle bg-surface/85 space-y-4 rounded-2xl border p-5 backdrop-blur-sm">
+                  <div className="flex items-start gap-3">
+                    <span className="border-gold-core/40 bg-gold-core/10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border">
+                      <FileCheck2
+                        className="text-gold-text h-4 w-4"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-foreground font-sans text-sm font-semibold">
+                          {t("cvGatedTitle")}
+                        </p>
+                        <span className="border-gold-core/35 bg-gold-core/10 text-gold-text rounded-full border px-2 py-0.5 font-sans text-[10px] font-semibold">
+                          {t("cvVerifiedBadge")}
+                        </span>
+                      </div>
+                      <p className="text-muted font-sans text-xs leading-relaxed">
+                        {t("cvGatedDesc")}
+                      </p>
+                    </div>
                   </div>
+
+                  <RequestCvButton
+                    label={t("cvRequestCta")}
+                    variant="card"
+                    className="w-full sm:w-auto"
+                  />
                 </div>
               ))}
           </div>

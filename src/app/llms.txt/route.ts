@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { SERVICES } from "@/data/services";
 import {
   getBlogPosts,
   getCertifications,
@@ -50,12 +51,22 @@ async function buildLlmsMarkdown(): Promise<string> {
     (link) => `- [${link.label}](${link.url}): ${link.handle}`
   );
 
+  const serviceLines = SERVICES.map(
+    (service) =>
+      `- [${localize(service.title, "en")}](${SITE_URL}/en/services): ${localize(service.description, "en")}`
+  );
+
   return [
     `# ${ownerName}`,
     "",
     `> Full-Stack Product Engineer — Batam, Indonesia (UTC+7). ${heroSubheadline}`,
     "",
     `Bilingual personal studio and engineering portfolio available in English ([fahdka.my.id/en](${SITE_URL}/en)) and Bahasa Indonesia ([fahdka.my.id/id](${SITE_URL}/id)). Information Technology undergraduate at Universitas Internasional Batam (2025–present) and Software Engineering graduate from SMK Negeri 7 Batam.`,
+    "",
+    "## Services",
+    `- [Let's Build / Product Studio (EN)](${SITE_URL}/en/services): Service pillars and interactive scope builder to prepare a project brief.`,
+    `- [Mulai Proyek / Layanan (ID)](${SITE_URL}/id/services): Pilar layanan dan scope builder interaktif untuk menyusun ringkasan proyek.`,
+    ...serviceLines,
     "",
     "## Projects",
     `- [Projects Archive (EN)](${SITE_URL}/en/projects): Complete index of production systems and architecture case studies.`,

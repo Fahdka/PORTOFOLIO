@@ -28,6 +28,7 @@ function mapSectionToNav(id: string): ActiveNavSection {
 
 function resolveRouteSection(pathname: string): ActiveNavSection {
   if (pathname.startsWith("/projects")) return "works";
+  if (pathname.startsWith("/services")) return "services";
   if (pathname.startsWith("/blog")) return "blog";
   if (pathname.startsWith("/lab")) return "lab";
   if (pathname.startsWith("/certifications")) return "certifications";

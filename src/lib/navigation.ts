@@ -10,6 +10,7 @@ export const NAV_CONTENT_CLEARANCE = 108;
 export type ActiveNavSection =
   | "home"
   | "works"
+  | "services"
   | "about"
   | "blog"
   | "lab"
@@ -68,6 +69,7 @@ export function resolveHrefSection(href: string): ActiveNavSection {
   if (normalized === "/" || normalized === "/#") return "home";
   if (normalized.startsWith("/#works") || normalized === "#works") return "works";
   if (normalized.startsWith("/projects")) return "works";
+  if (normalized.startsWith("/services")) return "services";
   if (
     normalized.startsWith("/#about") ||
     normalized === "#about" ||

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUpRight, FileText } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Link } from "@/i18n/navigation";
 import { motionSprings } from "@/lib/motion";
@@ -19,46 +19,6 @@ export type HeroFeaturedCard = {
   statusLabel: string;
   previewHighlights: string[];
 };
-
-type CvStatusPillProps = {
-  label: string;
-  note: string;
-};
-
-export function CvStatusPill({ label, note }: CvStatusPillProps) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="relative flex w-full flex-col items-center sm:inline-flex sm:w-auto">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        onBlur={() => setOpen(false)}
-        aria-expanded={open}
-        data-cursor="pointer"
-        className="border-border-strong bg-surface/75 text-muted hover:border-gold-core/50 hover:text-foreground focus-visible:ring-gold-bright tactile-press inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border px-4 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-auto"
-      >
-        <FileText className="text-gold-text h-3.5 w-3.5" aria-hidden="true" />
-        <span>{label}</span>
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            role="status"
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.97 }}
-            transition={motionSprings.snappy}
-            className="border-border-strong bg-surface/95 text-foreground absolute top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border p-3.5 text-left font-sans text-xs leading-relaxed shadow-xl backdrop-blur-md"
-          >
-            {note}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 const STACK_PILLS = [
   {

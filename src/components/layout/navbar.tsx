@@ -170,8 +170,9 @@ export function Navbar() {
 
             <Magnetic className="hidden md:inline-flex">
               <Link
-                href="/#contact"
-                onClick={handleLinkClick("/#contact")}
+                href="/services"
+                onClick={handleLinkClick("/services")}
+                aria-current={activeSection === "services" ? "page" : undefined}
                 data-cursor="pointer"
                 className="cta-luminous-gold gold-glow tactile-press group focus-visible:ring-gold-bright inline-flex h-9 items-center gap-1.5 rounded-full px-4 font-sans text-xs font-semibold whitespace-nowrap outline-none hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >

@@ -12,6 +12,7 @@
     "links": {
       "home": "Beranda",
       "works": "Karya",
+      "build": "Layanan",
       "about": "Tentang",
       "blog": "Blog",
       "lab": "Lab",
@@ -38,6 +39,7 @@
     "rights": "Hak cipta dilindungi.",
     "links": {
       "projects": "Proyek",
+      "services": "Mulai Proyek",
       "blog": "Blog",
       "lab": "Lab",
       "certifications": "Sertifikasi",
@@ -50,9 +52,8 @@
     "subheadline": "Merancang dan membangun produk web end-to-end—dari arsitektur backend dan pemodelan database yang tangguh hingga antarmuka interaktif berperforma tinggi.",
     "ctaPrimary": "Lihat Karya Pilihan",
     "ctaSecondary": "Mulai Proyek",
-    "cvLabel": "CV Segera Diperbarui",
+    "requestCv": "Minta Akses CV",
     "downloadCv": "Unduh CV (PDF)",
-    "cvNote": "CV PDF terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi dan akan tersedia untuk diunduh langsung di sini.",
     "dragHint": "Stack interaktif · geser atau arahkan",
     "featuredLabel": "Studi Kasus Unggulan"
   },
@@ -61,6 +62,7 @@
     "heading": "Dirancang untuk operasional nyata & presisi.",
     "subtitle": "Sistem produksi dan studi kasus arsitektur yang didokumentasikan lengkap dengan keputusan rekayasa, batasan teknis, serta metrik terverifikasi.",
     "viewAll": "Lihat Semua Proyek",
+    "blogQuickLink": "Blog Rekayasa",
     "archiveTitle": "Arsip Proyek",
     "archiveSubtitle": "Indeks lengkap sistem produksi dan karya arsitektur terverifikasi.",
     "backHome": "Kembali ke Beranda",
@@ -148,7 +150,7 @@
     }
   },
   "Contact": {
-    "eyebrow": "Mulai Proyek",
+    "eyebrow": "Kontak Langsung",
     "heading": "Terbuka untuk proyek product engineering & peluang magang.",
     "subtitle": "Hubungi saya langsung melalui email, WhatsApp, atau formulir tervalidasi di samping. Lokasi Batam (UTC+7).",
     "directHeading": "Jalur Kontak Langsung",
@@ -165,13 +167,18 @@
     "socialsHeading": "Profil",
     "primaryLinks": "Utama",
     "secondaryLinks": "Sekunder",
-    "cvTitle": "Resume / CV (PDF)",
-    "cvStatus": "CV Product Engineer segera diperbarui.",
+    "cvTitle": "CV Lengkap (Akses Terverifikasi)",
+    "cvGatedTitle": "Minta Akses CV",
+    "cvGatedDesc": "Nomor HP, alamat, dan ID kredensial dijaga tetap privat. Ajukan permintaan singkat dan saya akan membalas langsung dengan PDF versi ID atau EN.",
+    "cvRequestCta": "Minta Akses CV",
+    "cvVerifiedBadge": "Akses Terverifikasi",
     "cvDownload": "Unduh CV (PDF)",
     "cvDownloadEn": "PDF English",
     "cvDownloadId": "PDF Indonesia",
     "form": {
       "heading": "Kirim Pesan",
+      "prefillBadge": "Scope proyek terisi otomatis",
+      "prefillClear": "Hapus",
       "nameLabel": "Nama",
       "namePlaceholder": "Nama Anda",
       "emailLabel": "Email",
@@ -300,6 +307,7 @@
     },
     "pages": {
       "home": "Beranda",
+      "services": "Mulai Proyek / Layanan",
       "projects": "Arsip Proyek",
       "blog": "Blog Teknis",
       "lab": "Craftsmanship Lab",
@@ -307,6 +315,8 @@
       "contact": "Kontak"
     },
     "actions": {
+      "requestCv": "Minta Akses CV",
+      "downloadCv": "Unduh CV (PDF)",
       "switchLanguage": "Ganti Bahasa",
       "toggleTheme": "Ganti Tema Warna",
       "copyEmail": "Salin Alamat Email",
@@ -316,12 +326,87 @@
     },
     "badges": {
       "caseStudy": "Studi Kasus",
-      "clipboard": "Clipboard"
+      "clipboard": "Clipboard",
+      "verified": "Terverifikasi"
     },
     "hints": {
       "navigate": "Navigasi",
       "select": "Pilih",
       "close": "Tutup"
+    }
+  },
+  "Services": {
+    "metaTitle": "Mulai Proyek — Product Studio & Layanan",
+    "metaDescription": "Kolaborasi bersama Fahd Khalaf Raissa untuk website brand, aplikasi web kustom, mesin pemesanan e-commerce, serta DevOps dan workflow AI.",
+    "backHome": "Kembali ke Beranda",
+    "eyebrow": "Product Studio",
+    "heading": "Mari bangun produk yang andal.",
+    "subtitle": "Empat pilar layanan terfokus yang didukung bukti produksi nyata—pilih kebutuhan Anda di bawah untuk menyusun brief cepat.",
+    "gridHeading": "Pilar Layanan",
+    "selectService": "Pilih layanan",
+    "selectedService": "Dipilih",
+    "builderEyebrow": "Interactive Scope Builder",
+    "builderHeading": "Susun ringkasan proyek dalam 30 detik.",
+    "builderSubtitle": "Pilih satu atau beberapa layanan, tahap pengerjaan, dan target waktu. Ringkasan langsung siap dikirim ke formulir kontak atau WhatsApp.",
+    "servicesLabel": "Layanan Dipilih",
+    "clearSelection": "Reset pilihan",
+    "stageLabel": "Tahap Proyek",
+    "timelineLabel": "Target Timeline",
+    "notesLabel": "Catatan Singkat (Opsional)",
+    "notesPlaceholder": "Ceritakan singkat tujuan, stack yang dipakai, atau tautan referensi...",
+    "previewHeading": "Live Brief Preview",
+    "previewEmptyHint": "Pilih kartu layanan di atas atau lanjutkan langsung dengan diskusi umum.",
+    "previewSubjectLabel": "Subjek",
+    "previewScopeLabel": "Layanan",
+    "previewStageLabel": "Tahap",
+    "previewTimelineLabel": "Timeline",
+    "previewNoteLabel": "Catatan",
+    "previewGeneralScope": "Diskusi umum pengembangan produk web",
+    "ctaForm": "Lanjut ke Form Kontak",
+    "ctaWhatsapp": "Diskusi via WhatsApp",
+    "ctaHint": "Mengisi subjek & brief otomatis di browser Anda tanpa mengekspos kontak pribadi.",
+    "crossNavHeading": "Ingin melihat bukti karya terlebih dahulu?",
+    "viewCaseStudies": "Lihat Studi Kasus",
+    "readBlog": "Baca Blog Rekayasa"
+  },
+  "CvModal": {
+    "badge": "Akses Terverifikasi",
+    "title": "Minta Akses CV",
+    "description": "Demi menjaga privasi nomor kontak pribadi dan ID kredensial dari scraper, CV lengkap dikirim langsung ke email kerja atau institusi Anda setelah verifikasi singkat.",
+    "close": "Tutup dialog permintaan CV",
+    "nameLabel": "Nama Lengkap",
+    "namePlaceholder": "mis. Nadia Pratama",
+    "emailLabel": "Email Resmi / Kerja",
+    "emailPlaceholder": "nama@perusahaan.com",
+    "orgLabel": "Perusahaan / Institusi / Klien",
+    "orgPlaceholder": "Nama perusahaan, kampus, atau studio",
+    "purposeLabel": "Keperluan Permintaan",
+    "purposes": {
+      "recruitment": "Rekrutmen / HRD",
+      "project": "Diskusi Proyek",
+      "internship_scholarship": "Magang / Beasiswa",
+      "other": "Lainnya"
+    },
+    "cvLangLabel": "Bahasa CV yang Diminta",
+    "cvLangEn": "English (EN)",
+    "cvLangId": "Indonesia (ID)",
+    "submit": "Kirim Permintaan Akses",
+    "submitting": "Mengirim permintaan...",
+    "privacyFooter": "Email Anda hanya digunakan untuk membalas dengan lampiran PDF CV. Bebas spam dan milis.",
+    "successTitle": "Permintaan diterima",
+    "successBody": "Terima kasih. Permintaan akses CV Anda telah dikirim dan saya akan membalas langsung ke email tersebut dengan PDF yang diminta.",
+    "done": "Tutup",
+    "validationError": "Mohon periksa kembali kolom yang ditandai lalu coba lagi.",
+    "turnstileFailed": "Verifikasi keamanan gagal. Silakan selesaikan tantangan dan coba lagi.",
+    "devNotConfigured": "Layanan email belum dikonfigurasi di environment lokal ini. Isi RESEND_API_KEY dan CONTACT_RECEIVER_EMAIL pada .env.local.",
+    "serviceUnavailable": "Layanan permintaan CV sementara tidak tersedia. Silakan hubungi melalui formulir Kontak.",
+    "sendFailed": "Permintaan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi.",
+    "errors": {
+      "nameMin": "Masukkan minimal 2 karakter.",
+      "nameMax": "Nama maksimal 100 karakter.",
+      "emailInvalid": "Masukkan alamat email yang valid.",
+      "orgMin": "Masukkan minimal 2 karakter.",
+      "orgMax": "Nama institusi maksimal 120 karakter."
     }
   }
 }

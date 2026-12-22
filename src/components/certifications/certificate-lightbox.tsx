@@ -103,14 +103,35 @@ export function CertificateLightbox({
             {/* Preview Frame */}
             <div className="p-5 sm:p-6">
               {certification.certificateImage ? (
-                <div className="border-border-subtle bg-canvas relative aspect-[4/3] w-full overflow-hidden rounded-2xl border">
+                <div
+                  onContextMenu={(event) => event.preventDefault()}
+                  className="border-border-subtle bg-canvas relative aspect-[4/3] w-full overflow-hidden rounded-2xl border select-none"
+                >
                   <Image
                     src={certification.certificateImage}
                     alt={localize(certification.title, locale)}
                     fill
-                    className="object-contain"
+                    draggable={false}
+                    onContextMenu={(event) => event.preventDefault()}
+                    className="pointer-events-none object-contain select-none"
                     sizes="(max-width: 768px) 100vw, 640px"
                   />
+                  {/* Subtle diagonal verification watermark scoped strictly to lightbox preview */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.14] select-none dark:opacity-[0.12]"
+                  >
+                    <div className="grid -rotate-24 grid-cols-2 gap-x-10 gap-y-12 text-center whitespace-nowrap">
+                      {Array.from({ length: 8 }).map((_, index) => (
+                        <span
+                          key={index}
+                          className="text-foreground font-mono text-[11px] font-medium tracking-[0.18em] uppercase sm:text-xs"
+                        >
+                          fahdka.my.id · Verification Preview
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               ) : (
                 <div className="border-gold-core/40 bg-canvas bg-micro-dot-matrix flex min-h-[220px] flex-col items-center justify-center gap-4 rounded-2xl border p-8 text-center">

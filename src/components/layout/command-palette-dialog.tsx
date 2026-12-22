@@ -11,9 +11,12 @@ import {
   Check,
   Copy,
   Database,
+  Download,
   FlaskConical,
   Home,
   Languages,
+  Layers,
+  Lock,
   Mail,
   MessageCircle,
   Moon,
@@ -23,6 +26,7 @@ import {
 } from "lucide-react";
 import { useRouter as useNextRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useCvModal } from "@/components/cv/cv-modal-context";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useSmartNavigation } from "@/lib/navigation";
@@ -33,6 +37,8 @@ type CommandPaletteDialogProps = {
   projects: readonly CommandProjectItem[];
   posts: readonly CommandPostItem[];
   showWhatsapp: boolean;
+  showCvButton: boolean;
+  publicCvUrl: string | null;
   emailLocal?: string;
   emailDomain?: string;
 };
@@ -55,6 +61,8 @@ export function CommandPaletteDialog({
   projects,
   posts,
   showWhatsapp,
+  showCvButton,
+  publicCvUrl,
   emailLocal,
   emailDomain,
 }: CommandPaletteDialogProps) {
@@ -64,6 +72,7 @@ export function CommandPaletteDialog({
   const nextRouter = useNextRouter();
   const pathname = usePathname();
   const lenis = useLenis();
+  const { openCvModal } = useCvModal();
   const { navigate: smartNavigate } = useSmartNavigation();
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
@@ -156,6 +165,18 @@ export function CommandPaletteDialog({
     );
   };
 
+  const handleRequestCv = () => {
+    onClose();
+    if (publicCvUrl) {
+      window.open(publicCvUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    // Defer opening CV modal by one frame to prevent scroll-lock race conditions
+    window.requestAnimationFrame(() => {
+      openCvModal();
+    });
+  };
+
   const handleOpenStudio = () => {
     lenis?.start();
     onClose();
@@ -231,6 +252,20 @@ export function CommandPaletteDialog({
                   <span>{t("pages.home")}</span>
                 </span>
                 <span className="text-muted font-mono text-[10px]">/</span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.services")} services build layanan mulai proyek scope builder`}
+                onSelect={() => navigate("/services")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Layers className="text-gold-text h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.services")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /services
+                </span>
               </Command.Item>
 
               <Command.Item
@@ -371,6 +406,36 @@ export function CommandPaletteDialog({
               heading={t("groups.actions")}
               className={GROUP_HEADING_CLASS}
             >
+              {showCvButton && (
+                <Command.Item
+                  value={`${t("actions.requestCv")} ${t("actions.downloadCv")} cv resume pdf hrd`}
+                  onSelect={handleRequestCv}
+                  className={ITEM_CLASS}
+                >
+                  <span className="flex items-center gap-2.5">
+                    {publicCvUrl ? (
+                      <Download
+                        className="text-gold-text h-4 w-4"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Lock
+                        className="text-gold-text h-4 w-4"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>
+                      {publicCvUrl
+                        ? t("actions.downloadCv")
+                        : t("actions.requestCv")}
+                    </span>
+                  </span>
+                  <span className="text-muted font-sans text-[11px]">
+                    {t("badges.verified")}
+                  </span>
+                </Command.Item>
+              )}
+
               <Command.Item
                 value={`${t("actions.switchLanguage")} language bahasa id en`}
                 onSelect={handleToggleLanguage}

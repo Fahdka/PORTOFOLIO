@@ -1,4 +1,4 @@
-import { ArrowRight, MoveHorizontal } from "lucide-react";
+import { ArrowRight, BookOpen, MoveHorizontal } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SmartLink } from "@/components/layout/smart-link";
 import { SectionReveal } from "@/components/motion/reveal";
@@ -35,17 +35,28 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
             </p>
           </div>
 
-          <SmartLink
-            href="/projects"
-            data-cursor="pointer"
-            className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text tactile-press group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <span>{t("viewAll")}</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </SmartLink>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <SmartLink
+              href="/projects"
+              data-cursor="pointer"
+              className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text tactile-press group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <span>{t("viewAll")}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </SmartLink>
+
+            <SmartLink
+              href="/blog"
+              data-cursor="pointer"
+              className="border-border-subtle bg-canvas/80 text-muted hover:border-gold-core/40 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("blogQuickLink")}</span>
+            </SmartLink>
+          </div>
         </div>
 
         {/* Mobile Swipe Gesture Hint */}

@@ -34,6 +34,8 @@ type CommandPaletteProviderProps = {
   projects: readonly CommandProjectItem[];
   posts: readonly CommandPostItem[];
   showWhatsapp: boolean;
+  showCvButton: boolean;
+  publicCvUrl: string | null;
   emailLocal?: string;
   emailDomain?: string;
   children: ReactNode;
@@ -43,6 +45,8 @@ export function CommandPaletteProvider({
   projects,
   posts,
   showWhatsapp,
+  showCvButton,
+  publicCvUrl,
   emailLocal,
   emailDomain,
   children,
@@ -82,6 +86,8 @@ export function CommandPaletteProvider({
           projects={projects}
           posts={posts}
           showWhatsapp={showWhatsapp}
+          showCvButton={showCvButton}
+          publicCvUrl={publicCvUrl}
           emailLocal={emailLocal}
           emailDomain={emailDomain}
         />
