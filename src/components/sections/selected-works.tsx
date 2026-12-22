@@ -1,7 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MoveHorizontal } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { SmartLink } from "@/components/layout/smart-link";
+import { SectionReveal } from "@/components/motion/reveal";
 import { ProjectCard } from "@/components/projects/project-card";
-import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { getProjects } from "@/lib/content";
 
@@ -18,39 +19,56 @@ export async function SelectedWorks({ locale }: SelectedWorksProps) {
   return (
     <section
       id="works"
-      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-7 overflow-x-clip px-4 py-20 sm:scroll-mt-3 sm:px-6 sm:py-24"
     >
-      <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-2.5">
-          <span className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase">
-            {t("eyebrow")}
-          </span>
-          <h2 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
-            {t("heading")}
-          </h2>
-          <p className="text-muted max-w-[60ch] text-sm leading-relaxed sm:text-base">
-            {t("subtitle")}
-          </p>
+      <SectionReveal>
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
+          <div className="space-y-2.5">
+            <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+              {t("eyebrow")}
+            </span>
+            <h2 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+              {t("heading")}
+            </h2>
+            <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
+              {t("subtitle")}
+            </p>
+          </div>
+
+          <SmartLink
+            href="/projects"
+            data-cursor="pointer"
+            className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text tactile-press group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <span>{t("viewAll")}</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </SmartLink>
         </div>
 
-        <Link
-          href="/projects"
-          data-cursor="pointer"
-          className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 hover:text-gold-text group focus-visible:ring-gold-bright inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-medium backdrop-blur-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-          <span>{t("viewAll")}</span>
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+        {/* Mobile Swipe Gesture Hint */}
+        <p className="text-muted mb-3 flex items-center gap-1.5 font-sans text-xs md:hidden">
+          <MoveHorizontal
+            className="text-gold-text h-3.5 w-3.5 shrink-0"
             aria-hidden="true"
           />
-        </Link>
-      </div>
+          <span>{t("swipeHint")}</span>
+        </p>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} locale={locale} />
-        ))}
-      </div>
+        {/* Mobile: Horizontal Snap Deck | Desktop: 2-Column Editorial Grid */}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              className="w-[85vw] max-w-[360px] shrink-0 snap-center transition-transform duration-150 active:scale-[0.97] md:w-auto md:max-w-none md:shrink md:active:scale-100"
+            >
+              <ProjectCard project={project} locale={locale} />
+            </div>
+          ))}
+        </div>
+      </SectionReveal>
     </section>
   );
 }

@@ -15,7 +15,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArchitecturePreview } from "@/components/projects/architecture-preview";
 import { DeploymentBadge } from "@/components/projects/deployment-badge";
 import { ProjectDetailSkeleton } from "@/components/projects/project-detail-skeleton";
-import { Link } from "@/i18n/navigation";
+import { SmartLink } from "@/components/layout/smart-link";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getNextProject, getProjectBySlug, getProjects } from "@/lib/content";
 import { localize } from "@/types/portfolio";
@@ -93,22 +93,22 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   const showPublicRepo = !project.isPrivateRepo && Boolean(project.repoUrl);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
+    <article className="mx-auto max-w-5xl px-4 pt-28 pb-24 sm:px-6 md:pt-32">
       {/* Back Link */}
-      <Link
+      <SmartLink
         href="/#works"
         data-cursor="pointer"
-        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-sans text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{t("backToWorks")}</span>
-      </Link>
+      </SmartLink>
 
       {/* Case Study Header */}
       <header className="mt-8 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border-gold-core/40 bg-gold-core/10 text-gold-text inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-wider">
-            {project.indexNumber} {"//"} {t("caseStudyTag")}
+          <span className="border-gold-core/40 bg-gold-core/10 text-gold-text inline-flex items-center rounded-full border px-3 py-1 font-sans text-xs font-semibold">
+            {t("caseStudyTag")}
           </span>
           <DeploymentBadge status={project.deploymentStatus} />
         </div>
@@ -166,14 +166,14 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
           )}
 
           {isMaintenance && (
-            <Link
+            <SmartLink
               href="/#contact"
               data-cursor="pointer"
-              className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:outline-none"
+              className="cta-luminous-gold gold-glow tactile-press focus-visible:ring-gold-bright inline-flex h-11 items-center gap-2 rounded-full px-5 font-sans text-sm font-semibold hover:scale-[1.02] focus-visible:ring-2 focus-visible:outline-none"
             >
               <MessageSquare className="h-4 w-4" aria-hidden="true" />
               <span>{t("requestDemo")}</span>
-            </Link>
+            </SmartLink>
           )}
 
           {project.isPrivateRepo && (
@@ -383,8 +383,8 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
                 key={decision.title.en}
                 className="border-border-subtle bg-surface/85 flex flex-col gap-3 rounded-2xl border p-6 backdrop-blur-sm"
               >
-                <span className="text-gold-text font-mono text-xs font-medium tracking-wider">
-                  DECISION {String(idx + 1).padStart(2, "0")}
+                <span className="text-gold-text font-sans text-xs font-semibold">
+                  Decision {idx + 1}
                 </span>
                 <h3 className="font-display text-foreground text-lg font-bold tracking-tight">
                   {localize(decision.title, typedLocale)}
@@ -441,19 +441,19 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
         aria-label={t("nextCaseStudy")}
         className="border-border-subtle mt-20 border-t pt-10"
       >
-        <Link
+        <SmartLink
           href={`/projects/${nextProject.slug}`}
           data-cursor="case"
-          className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex flex-col justify-between gap-4 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:flex-row sm:items-center sm:p-8"
+          className="group border-border-subtle bg-surface/85 gold-border-shimmer tactile-press focus-visible:ring-gold-bright flex flex-col justify-between gap-4 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:flex-row sm:items-center sm:p-8"
         >
           <div className="space-y-1.5">
-            <span className="text-gold-text font-mono text-xs tracking-wider uppercase">
-              {t("nextCaseStudy")} · {nextProject.indexNumber}
+            <span className="text-gold-text font-sans text-xs font-semibold">
+              {t("nextCaseStudy")}
             </span>
-            <p className="font-display text-foreground group-hover:text-gold-text text-xl font-bold tracking-tight transition-colors sm:text-2xl">
+            <p className="font-display text-foreground group-hover:text-gold-text text-xl font-bold tracking-[-0.025em] transition-colors sm:text-2xl">
               {localize(nextProject.title, typedLocale)}
             </p>
-            <p className="text-muted text-sm">
+            <p className="text-muted font-sans text-sm">
               {localize(nextProject.tagline, typedLocale)}
             </p>
           </div>
@@ -464,7 +464,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
               aria-hidden="true"
             />
           </span>
-        </Link>
+        </SmartLink>
       </nav>
     </article>
   );

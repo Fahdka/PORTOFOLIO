@@ -12,10 +12,10 @@ export const SITE_SETTINGS: SiteSettingsData = {
     id: "Tersedia untuk Proyek & Magang",
   },
   isAvailable: true,
-  heroHeadline: "FAHD KHALAF RAISSA",
+  heroHeadline: "Fahd Khalaf Raissa",
   heroBadge: {
-    en: "FULL-STACK PRODUCT ENGINEER",
-    id: "FULL-STACK PRODUCT ENGINEER",
+    en: "Full-Stack Product Engineer",
+    id: "Full-Stack Product Engineer",
   },
   heroSubheadline: {
     en: "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
@@ -77,8 +77,8 @@ export const SITE_SETTINGS: SiteSettingsData = {
   cvFileEnUrl: null,
   showCvButton: true,
   cvPlaceholderNote: {
-    en: "CV Product Engineer is currently being updated. PDF download will be enabled directly from Sanity Studio.",
-    id: "CV Product Engineer segera diperbarui. Unduhan PDF akan aktif langsung melalui Sanity Studio.",
+    en: "Updated Full-Stack Product Engineer resume (PDF) is being finalized. Reach out directly if you need a copy.",
+    id: "CV terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi. Hubungi saya langsung bila membutuhkan salinannya.",
   },
 };
 

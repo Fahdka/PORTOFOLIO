@@ -5,6 +5,7 @@ import { Award, Eye } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { CertificateLightbox } from "@/components/certifications/certificate-lightbox";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import type { AppLocale } from "@/i18n/routing";
 import { motionSprings } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -76,9 +77,9 @@ export function CertificationsGrid({
                   onClick={() => setActiveFilter(filter)}
                   data-cursor="pointer"
                   className={cn(
-                    "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                    "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                     isActive
-                      ? "text-gold-ink"
+                      ? "text-gold-ink font-semibold"
                       : "text-muted hover:text-foreground"
                   )}
                 >
@@ -102,55 +103,59 @@ export function CertificationsGrid({
 
         {filteredItems.length === 0 ? (
           <div className="border-border-subtle bg-surface/65 rounded-2xl border border-dashed p-10 text-center">
-            <p className="text-muted text-sm">{t("emptyCategory")}</p>
+            <p className="text-muted font-sans text-sm">{t("emptyCategory")}</p>
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
             {filteredItems.map((cert) => (
-              <button
+              <SpotlightCard
                 key={cert.id}
-                type="button"
-                onClick={() => setSelectedCert(cert)}
-                data-cursor="view"
-                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full min-w-0 cursor-pointer flex-col justify-between gap-5 rounded-2xl border p-6 text-left backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="group border-border-subtle bg-surface/85 hover:border-gold-core/45 h-full min-w-0 rounded-2xl border backdrop-blur-sm"
               >
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="border-gold-core/40 bg-gold-core/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
-                      <Award
-                        className="text-gold-text h-5 w-5"
-                        aria-hidden="true"
-                      />
-                    </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  data-cursor="view"
+                  className="focus-visible:ring-gold-bright relative z-10 flex h-full w-full cursor-pointer flex-col justify-between gap-5 rounded-2xl p-6 text-left outline-none focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="border-gold-core/40 bg-gold-core/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+                        <Award
+                          className="text-gold-text h-5 w-5"
+                          aria-hidden="true"
+                        />
+                      </span>
 
-                    <span className="border-border-subtle bg-canvas/70 text-muted rounded-full border px-2.5 py-1 font-mono text-[10px]">
-                      {t(`filters.${cert.category}`)}
-                    </span>
+                      <span className="border-border-subtle bg-canvas/70 text-muted rounded-full border px-2.5 py-1 font-sans text-[11px] font-medium">
+                        {t(`filters.${cert.category}`)}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-foreground group-hover:text-gold-text text-lg font-bold tracking-[-0.025em] transition-colors">
+                        {localize(cert.title, locale)}
+                      </h3>
+                      <p className="text-foreground/85 font-sans text-xs font-medium">
+                        {cert.issuer}
+                      </p>
+                      <p className="text-muted font-sans text-xs leading-relaxed">
+                        {localize(cert.summary, locale)}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-foreground group-hover:text-gold-text text-lg font-bold tracking-tight transition-colors">
-                      {localize(cert.title, locale)}
-                    </h3>
-                    <p className="text-foreground/85 text-xs font-medium">
-                      {cert.issuer}
-                    </p>
-                    <p className="text-muted line-clamp-2 text-xs leading-relaxed">
-                      {localize(cert.summary, locale)}
-                    </p>
+                  <div className="border-border-subtle flex w-full items-center justify-between border-t pt-4">
+                    <span className="text-gold-text font-mono text-[11px] font-medium">
+                      {localize(cert.issueDate, locale)}
+                    </span>
+                    <span className="text-muted group-hover:text-foreground inline-flex items-center gap-1.5 font-sans text-xs font-medium transition-colors">
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t("openPreview")}</span>
+                    </span>
                   </div>
-                </div>
-
-                <div className="border-border-subtle flex w-full items-center justify-between border-t pt-4 font-mono text-[11px]">
-                  <span className="text-gold-text font-medium">
-                    {localize(cert.issueDate, locale)}
-                  </span>
-                  <span className="text-muted group-hover:text-foreground inline-flex items-center gap-1.5 transition-colors">
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t("openPreview")}</span>
-                  </span>
-                </div>
-              </button>
+                </button>
+              </SpotlightCard>
             ))}
           </div>
         )}

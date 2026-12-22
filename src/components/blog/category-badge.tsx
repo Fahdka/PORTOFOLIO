@@ -15,7 +15,7 @@ export function CategoryBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wide",
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 font-sans text-[11px] font-medium",
         accentColor === "gold" &&
           "border-gold-core/45 bg-gold-core/10 text-gold-text",
         accentColor === "blue" &&

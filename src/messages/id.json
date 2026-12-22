@@ -10,6 +10,7 @@
     "unavailableShort": "SIBUK",
     "availableFull": "Tersedia untuk Proyek & Magang",
     "links": {
+      "home": "Beranda",
       "works": "Karya",
       "about": "Tentang",
       "blog": "Blog",
@@ -19,9 +20,9 @@
     },
     "commandPalette": "Pencarian cepat & perintah",
     "searchShortcut": "⌘K",
-    "cta": "Mari Bangun",
+    "cta": "Mulai Proyek",
     "toggleTheme": "Ganti tema warna",
-    "switchLanguage": "Ganti bahasa",
+    "switchLanguage": "Ganti ke English",
     "openMenu": "Buka menu navigasi",
     "closeMenu": "Tutup menu navigasi",
     "darkMode": "Gelap",
@@ -44,11 +45,11 @@
     }
   },
   "Hero": {
-    "headline": "FAHD KHALAF RAISSA",
-    "roleBadge": "FULL-STACK PRODUCT ENGINEER",
+    "headline": "Fahd Khalaf Raissa",
+    "roleBadge": "Full-Stack Product Engineer",
     "subheadline": "Merancang dan membangun produk web end-to-end—dari arsitektur backend dan pemodelan database yang tangguh hingga antarmuka interaktif berperforma tinggi.",
     "ctaPrimary": "Lihat Karya Pilihan",
-    "ctaSecondary": "Mari Bangun",
+    "ctaSecondary": "Mulai Proyek",
     "cvLabel": "CV Segera Diperbarui",
     "downloadCv": "Unduh CV (PDF)",
     "cvNote": "CV PDF terbaru untuk posisi Full-Stack Product Engineer sedang difinalisasi dan akan tersedia untuk diunduh langsung di sini.",
@@ -56,7 +57,7 @@
     "featuredLabel": "Studi Kasus Unggulan"
   },
   "Projects": {
-    "eyebrow": "STUDI KASUS PILIHAN",
+    "eyebrow": "Studi Kasus Pilihan",
     "heading": "Dirancang untuk operasional nyata & presisi.",
     "subtitle": "Sistem produksi dan studi kasus arsitektur yang didokumentasikan lengkap dengan keputusan rekayasa, batasan teknis, serta metrik terverifikasi.",
     "viewAll": "Lihat Semua Proyek",
@@ -64,6 +65,7 @@
     "archiveSubtitle": "Indeks lengkap sistem produksi dan karya arsitektur terverifikasi.",
     "backHome": "Kembali ke Beranda",
     "readCaseStudy": "Baca Studi Kasus",
+    "swipeHint": "Geser untuk melihat",
     "moreStack": "+{count}",
     "status": {
       "live": "Live",
@@ -74,7 +76,7 @@
   },
   "CaseStudy": {
     "backToWorks": "Kembali ke Karya Pilihan",
-    "caseStudyTag": "STUDI KASUS REKAYASA",
+    "caseStudyTag": "Studi Kasus Rekayasa",
     "roleLabel": "Peran",
     "teamLabel": "Konteks Tim",
     "yearLabel": "Tahun",
@@ -85,20 +87,20 @@
     "viewSource": "Lihat Profil GitHub",
     "metricsHeading": "Metrik & Spesifikasi Terverifikasi",
     "sections": {
-      "problem": "01 // Konteks & Masalah",
-      "solution": "02 // Arsitektur Sistem & Solusi",
-      "decisions": "03 // Keputusan Rekayasa Utama",
-      "outcomes": "04 // Hasil & Tech Stack",
+      "problem": "Konteks & Masalah",
+      "solution": "Arsitektur Sistem & Solusi",
+      "decisions": "Keputusan Rekayasa Utama",
+      "outcomes": "Hasil & Tech Stack",
       "techStack": "Tech Stack"
     },
     "nextCaseStudy": "Studi Kasus Berikutnya",
     "galleryHeading": "Galeri Produksi",
-    "diagramNote": "Cetak Biru Arsitektur · Screenshot produksi disinkronkan via Sanity di Fase 2"
+    "diagramNote": "Ringkasan Arsitektur Sistem"
   },
   "About": {
-    "eyebrow": "TENTANG & STACK",
+    "eyebrow": "Tentang & Stack",
     "heading": "Berangkat dari rekayasa produk & disiplin operasional.",
-    "profileFallbackLabel": "Fallback monogram · Foto dikelola via Studio di Fase 2",
+    "profileFallbackLabel": "",
     "locationLabel": "Lokasi",
     "coreHeading": "Core Stack",
     "coreBadge": "Siap Produksi",
@@ -106,7 +108,7 @@
     "exploringBadge": "Sedang Didalami"
   },
   "Experience": {
-    "eyebrow": "LINIMASA",
+    "eyebrow": "Linimasa",
     "heading": "Pengalaman kerja, organisasi kampus, & pendidikan.",
     "subtitle": "Disiplin operasional dan kuliah malam S1 TI yang membentuk cara saya merilis software andal.",
     "currentBadge": "Aktif",
@@ -118,16 +120,16 @@
     }
   },
   "Certifications": {
-    "eyebrow": "SERTIFIKASI & PEMBELAJARAN",
+    "eyebrow": "Sertifikasi & Pembelajaran",
     "heading": "Kredensial terverifikasi & pembelajaran berkelanjutan.",
     "subtitle": "Pilihan skor ujian, uji kompetensi keahlian, dan sertifikasi teknis.",
     "viewAll": "Lihat Arsip Lengkap",
     "archiveTitle": "Arsip Sertifikasi",
     "archiveSubtitle": "Filter kredensial berdasarkan bidang dan klik kartu untuk meninjau detail sertifikat.",
     "backHome": "Kembali ke Beranda",
-    "upcomingNote": "Jalur belajar tambahan (Dicoding/IDCamp AI Engineer & AWS Academy) akan dikelola dinamis melalui Sanity Studio di Fase 2 setelah file sertifikat siap.",
+    "upcomingNote": "Saat ini sedang menyelesaikan jalur pembelajaran lanjutan di bidang AI Engineering (Dicoding/IDCamp) dan Cloud Computing (AWS Academy).",
     "openPreview": "Tinjau Sertifikat",
-    "emptyCategory": "Belum ada sertifikat pada kategori ini. Kredensial tambahan akan ditambahkan melalui Studio.",
+    "emptyCategory": "Belum ada kredensial pada kategori ini.",
     "filters": {
       "all": "Semua",
       "web_engineering": "Web Engineering",
@@ -141,20 +143,25 @@
       "issued": "Tanggal Terbit",
       "credentialId": "ID Kredensial",
       "verifyCredential": "Verifikasi Kredensial",
-      "placeholderNote": "Frame pratinjau editorial · Scan sertifikat resolusi tinggi akan disinkronkan dari Sanity Studio di Fase 2.",
+      "placeholderNote": "Catatan kredensial terverifikasi. Salinan sertifikat resolusi tinggi tersedia atas permintaan.",
       "verifiedBadge": "Catatan Terverifikasi"
     }
   },
   "Contact": {
-    "eyebrow": "MARI BANGUN",
+    "eyebrow": "Mulai Proyek",
     "heading": "Terbuka untuk proyek product engineering & peluang magang.",
     "subtitle": "Hubungi saya langsung melalui email, WhatsApp, atau formulir tervalidasi di samping. Lokasi Batam (UTC+7).",
     "directHeading": "Jalur Kontak Langsung",
+    "directChannelsHint": "Jalur kontak cepat & langsung",
+    "emailCompose": "Kirim Email",
     "copyEmail": "Salin Alamat Email",
+    "copyEmailShort": "Salin Email",
+    "copiedShort": "Tersalin!",
     "emailCopied": "Email berhasil disalin",
     "emailCopyError": "Clipboard tidak tersedia — silakan gunakan formulir.",
+    "whatsappLabel": "WhatsApp",
     "whatsappCta": "Hubungi via WhatsApp",
-    "whatsappSub": "Redirect server terlindungi · pesan pembuka otomatis",
+    "whatsappSub": "Chat langsung",
     "socialsHeading": "Profil",
     "primaryLinks": "Utama",
     "secondaryLinks": "Sekunder",
@@ -190,7 +197,7 @@
     }
   },
   "Blog": {
-    "eyebrow": "CATATAN TEKNIS & ARSITEKTUR",
+    "eyebrow": "Catatan Teknis & Arsitektur",
     "heading": "Blog Rekayasa",
     "subtitle": "Bedah arsitektur, keputusan produksi, dan catatan praktis dari proses membangun fahdka.my.id serta sistem web nyata.",
     "backHome": "Kembali ke Beranda",
@@ -205,24 +212,24 @@
     "copyCode": "Salin",
     "copiedCode": "Tersalin!",
     "copyError": "Gagal",
-    "emptyCategory": "Belum ada artikel terbit di kategori ini. Segera hadir atau tambahkan artikel baru lewat Sanity Studio.",
+    "emptyCategory": "Belum ada artikel terbit di kategori ini. Nantikan catatan teknis terbaru segera.",
     "relatedHeading": "Catatan Teknis Lainnya"
   },
   "Lab": {
-    "eyebrow": "LAB INTERAKTIF // MOTION CRAFT",
+    "eyebrow": "Lab Interaktif",
     "heading": "Craftsmanship Lab",
-    "subtitle": "Ruang eksperimen lazy-loaded untuk menguji fisika spring, kanvas spotlight 60fps, token desain, serta komitmen aksesibilitas reduced-motion.",
+    "subtitle": "Ruang eksperimen lazy-loaded untuk menguji fisika spring, kanvas spotlight micro-dot 60fps, token desain, serta komitmen aksesibilitas reduced-motion.",
     "backHome": "Kembali ke Beranda",
     "tabs": {
       "all": "Semua Eksperimen",
-      "physics": "01 Fisika",
-      "shader": "02 Grid Spotlight",
-      "tokens": "03 Token & A11y"
+      "physics": "Fisika",
+      "shader": "Grid Spotlight",
+      "tokens": "Token & A11y"
     },
     "reducedMotionToggle": "Reduced Motion",
     "osReducedMotionActive": "OS prefers-reduced-motion aktif",
     "physics": {
-      "eyebrow": "FISIKA SPRING & MAGNETIK",
+      "eyebrow": "Fisika Spring & Magnetik",
       "title": "Spring Physics Sandbox",
       "description": "Atur stiffness, damping, dan mass secara real-time untuk merasakan respons tombol magnetik, impulse orb, dan draggable pills.",
       "reset": "Reset",
@@ -241,14 +248,14 @@
       "impulseLabel": "Lintasan impulse spring",
       "triggerImpulse": "Uji Impulse",
       "magneticButton": "Tombol Magnetik",
-      "magneticHint": "Dekatkan kursor untuk merasakan tarikan spring",
+      "magneticHint": "Dekatkan kursor atau sentuh untuk tarikan spring",
       "reducedActiveHint": "Reduced motion aktif — transisi instan",
       "dragHint": "Geser pill lalu lepas untuk memantul kembali"
     },
     "shader": {
-      "eyebrow": "KANVAS 60FPS & RIPPLE",
-      "title": "Interactive Grid & Spotlight Canvas",
-      "description": "Kanvas HTML5 adaptif tema yang merender grid arsitektural dengan spotlight kursor dan gelombang ripple saat diklik. Otomatis berhenti di luar layar via IntersectionObserver.",
+      "eyebrow": "Kanvas 60fps & Ripple",
+      "title": "Interactive Micro-Dot Spotlight",
+      "description": "Kanvas HTML5 adaptif tema yang merender matriks micro-dot dengan spotlight kursor dan gelombang ripple saat diklik atau diketuk. Otomatis berhenti di luar layar via IntersectionObserver.",
       "spectrum": {
         "dual": "Dual Aurora",
         "blue": "Gemini Blue",
@@ -259,20 +266,20 @@
         "balanced": "Seimbang",
         "airy": "Lega"
       },
-      "canvasAriaLabel": "Kanvas grid arsitektural interaktif dengan spotlight biru dan emas",
-      "clickHint": "Gerakkan kursor · klik area mana saja untuk ripple",
+      "canvasAriaLabel": "Kanvas matriks micro-dot interaktif dengan spotlight biru dan emas serta gelombang ripple",
+      "clickHint": "Gerakkan kursor atau ketuk area mana saja untuk ripple",
       "staticMode": "Reduced motion · mode render statis",
       "pulsesLabel": "{count} gelombang pulse dipicu",
       "emitPulse": "Picu Pulse"
     },
     "tokens": {
-      "eyebrow": "TOKEN & AKSESIBILITAS",
+      "eyebrow": "Token & Aksesibilitas",
       "title": "Token & Micro-Interaction Inspector",
       "description": "Tinjau token warna 60–30–10 aktif dan komponen mikro-interaksi lengkap dengan sakelar aksesibilitas Reduced Motion.",
       "a11yReduced": "Reduced",
       "a11yFull": "Motion Penuh",
       "tiltCardLabel": "Kartu Perspektif 3D",
-      "tiltCardTitle": "Arahkan kursor untuk menguji kemiringan",
+      "tiltCardTitle": "Arahkan kursor atau sentuh untuk menguji kemiringan",
       "tiltCardSub": "Otomatis terkunci di 0° saat mode prefers-reduced-motion aktif.",
       "magneticCta": "CTA Gold Glow",
       "magneticLabel": "Tombol magnetik",

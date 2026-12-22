@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Accessibility, Layers, Sparkles, Sliders } from "lucide-react";
+import { Accessibility, Layers, Sliders, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { SpringPhysicsSandbox } from "@/components/lab/spring-physics-sandbox";
@@ -92,9 +92,9 @@ export function LabWorkspace() {
                 onClick={() => setActiveTab(id)}
                 data-cursor="pointer"
                 className={cn(
-                  "focus-visible:ring-gold-bright relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                  "focus-visible:ring-gold-bright tactile-press relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-gold-ink"
+                    ? "text-gold-ink font-semibold"
                     : "text-muted hover:text-foreground"
                 )}
               >
@@ -114,7 +114,7 @@ export function LabWorkspace() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           {osReducedMotion && (
-            <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-700 dark:text-amber-300">
+            <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-sans text-[11px] font-medium text-amber-700 dark:text-amber-300">
               {t("osReducedMotionActive")}
             </span>
           )}
@@ -127,9 +127,9 @@ export function LabWorkspace() {
             disabled={Boolean(osReducedMotion)}
             data-cursor="pointer"
             className={cn(
-              "border-border-strong bg-surface/85 focus-visible:ring-gold-bright inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-xs backdrop-blur-sm transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
+              "border-border-strong bg-surface/85 tactile-press focus-visible:ring-gold-bright inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
               effectiveReducedMotion
-                ? "border-gold-core/60 text-gold-text"
+                ? "border-gold-core/60 text-gold-text font-semibold"
                 : "text-muted hover:text-foreground"
             )}
           >
@@ -171,13 +171,17 @@ export function LabWorkspace() {
         )}
 
         {showShader && (
-          <div className={cn("min-w-0", activeTab === "shader" && "lg:col-span-2")}>
+          <div
+            className={cn("min-w-0", activeTab === "shader" && "lg:col-span-2")}
+          >
             <SpotlightShaderCanvas reducedMotion={effectiveReducedMotion} />
           </div>
         )}
 
         {showTokens && (
-          <div className={cn("min-w-0", activeTab === "tokens" && "lg:col-span-2")}>
+          <div
+            className={cn("min-w-0", activeTab === "tokens" && "lg:col-span-2")}
+          >
             <TokenInspector
               reducedMotion={effectiveReducedMotion}
               osReducedMotion={Boolean(osReducedMotion)}

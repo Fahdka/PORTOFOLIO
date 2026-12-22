@@ -3,7 +3,7 @@ export function BlogPostSkeleton() {
     <div
       aria-busy="true"
       aria-live="polite"
-      className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36"
+      className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-32"
     >
       {/* Back link placeholder */}
       <div className="bg-surface/70 h-4 w-28 animate-pulse rounded-full" />

@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { Check, Copy, Play, RotateCcw } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Check, Copy, Play, RotateCcw, Sparkles } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -23,10 +23,22 @@ const PRESETS: ReadonlyArray<{
 ];
 
 const PHYSICS_PILLS = [
-  { label: "[ 60fps ]", tone: "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-sky-300" },
-  { label: "[ Spring ]", tone: "border-gold-core/45 bg-gold-core/10 text-gold-text" },
-  { label: "[ Tactile ]", tone: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
-  { label: "[ Motion ]", tone: "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300" },
+  {
+    label: "60fps",
+    tone: "border-blue-500/35 bg-blue-500/10 text-blue-700 dark:text-sky-300",
+  },
+  {
+    label: "Spring",
+    tone: "border-gold-core/45 bg-gold-core/10 text-gold-text",
+  },
+  {
+    label: "Tactile",
+    tone: "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  },
+  {
+    label: "Motion",
+    tone: "border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  },
 ] as const;
 
 type SpringSliderProps = {
@@ -52,11 +64,14 @@ function SpringSlider({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between font-mono text-xs">
-        <label htmlFor={id} className="text-foreground">
+      <div className="flex items-center justify-between text-xs">
+        <label htmlFor={id} className="text-foreground font-sans font-medium">
           {label}
         </label>
-        <span aria-hidden="true" className="text-gold-text font-semibold">
+        <span
+          aria-hidden="true"
+          className="text-gold-text font-mono font-semibold"
+        >
           {displayValue}
         </span>
       </div>
@@ -84,8 +99,9 @@ export function SpringPhysicsSandbox({
 }: SpringPhysicsSandboxProps) {
   const t = useTranslations("Lab.physics");
   const playfieldRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLButtonElement>(null);
   const magnetRectRef = useRef<DOMRect | null>(null);
-  const [dragArmed, setDragArmed] = useState(false);
+  const [trackTravel, setTrackTravel] = useState(180);
   const [params, setParams] = useState<SpringParams>({
     stiffness: 420,
     damping: 30,
@@ -93,6 +109,20 @@ export function SpringPhysicsSandbox({
   });
   const [impulseTarget, setImpulseTarget] = useState<number>(0);
   const [copied, setCopied] = useState(false);
+
+  // Measure track inner width dynamically via ResizeObserver so GPU `x` travel never clips
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 0;
+      // padding 8px left + 8px right (px-2) + 36px orb (w-9) = 52px
+      setTrackTravel(Math.max(0, Math.floor(width - 52)));
+    });
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
 
   const springConfig = {
     stiffness: params.stiffness,
@@ -127,6 +157,10 @@ export function SpringPhysicsSandbox({
     magnetY.set(0);
   };
 
+  const triggerImpulse = () => {
+    setImpulseTarget((prev) => (prev === 0 ? 1 : 0));
+  };
+
   const configSnippet = JSON.stringify(
     {
       type: "spring",
@@ -159,13 +193,13 @@ export function SpringPhysicsSandbox({
     <section className="border-border-subtle bg-surface/85 rounded-2xl border p-6 backdrop-blur-sm sm:p-7">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
-          <span className="text-gold-text font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
-            01 // {t("eyebrow")}
+          <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+            {t("eyebrow")}
           </span>
-          <h2 className="font-display text-foreground text-2xl font-bold tracking-tight">
+          <h2 className="font-display text-foreground text-2xl font-bold tracking-[-0.025em]">
             {t("title")}
           </h2>
-          <p className="text-muted max-w-2xl text-sm leading-relaxed">
+          <p className="text-muted max-w-2xl font-sans text-sm leading-relaxed">
             {t("description")}
           </p>
         </div>
@@ -174,7 +208,7 @@ export function SpringPhysicsSandbox({
           type="button"
           onClick={() => setParams(PRESETS[0].params)}
           data-cursor="pointer"
-          className="border-border-strong bg-canvas/80 text-muted hover:border-gold-core/50 hover:text-foreground focus-visible:ring-gold-bright inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border px-3.5 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="border-border-strong bg-canvas/80 text-muted hover:border-gold-core/50 hover:text-foreground tactile-press focus-visible:ring-gold-bright inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-full border px-3.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t("reset")}</span>
@@ -186,7 +220,7 @@ export function SpringPhysicsSandbox({
         <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Presets */}
           <div className="space-y-2">
-            <span className="text-muted block font-mono text-[10px] tracking-wider uppercase">
+            <span className="text-muted block font-sans text-xs font-medium">
               {t("presetsLabel")}
             </span>
             <div className="flex flex-wrap gap-2">
@@ -199,7 +233,7 @@ export function SpringPhysicsSandbox({
                     onClick={() => setParams(preset.params)}
                     data-cursor="pointer"
                     className={cn(
-                      "focus-visible:ring-gold-bright min-h-7 cursor-pointer rounded-full border px-3 py-1 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                      "focus-visible:ring-gold-bright tactile-press min-h-8 cursor-pointer rounded-full border px-3 py-1 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                       isSelected
                         ? "border-gold-core bg-gold-core/15 text-gold-text font-semibold"
                         : "border-border-subtle bg-canvas/70 text-muted hover:border-border-strong hover:text-foreground"
@@ -252,16 +286,19 @@ export function SpringPhysicsSandbox({
           {/* Live Transition Config */}
           <div className="border-border-subtle bg-canvas/85 min-w-0 overflow-hidden rounded-xl border">
             <div className="border-border-subtle flex items-center justify-between border-b px-3.5 py-2">
-              <span className="text-muted font-mono text-[10px] tracking-wider uppercase">
+              <span className="text-muted font-mono text-[10px]">
                 motion/react transition
               </span>
               <button
                 type="button"
                 onClick={handleCopyConfig}
-                className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex min-h-6 cursor-pointer items-center gap-1 rounded px-2 font-mono text-[10px] focus-visible:ring-2 focus-visible:outline-none"
+                className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex min-h-6 cursor-pointer items-center gap-1 rounded px-2 font-sans text-[11px] font-medium focus-visible:ring-2 focus-visible:outline-none"
               >
                 {copied ? (
-                  <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                  <Check
+                    className="h-3 w-3 text-emerald-500"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <Copy className="h-3 w-3" aria-hidden="true" />
                 )}
@@ -277,50 +314,44 @@ export function SpringPhysicsSandbox({
         {/* Interactive Playfield Column */}
         <div
           ref={playfieldRef}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== "touch" && !reducedMotion) {
-              setDragArmed(true);
-            }
-          }}
-          onPointerDown={() => {
-            if (!reducedMotion) {
-              setDragArmed(true);
-            }
-          }}
-          className="border-border-strong bg-canvas/85 bg-architectural-grid relative flex min-h-[320px] min-w-0 flex-col items-center justify-between gap-6 overflow-hidden rounded-2xl border p-6 lg:col-span-7"
+          className="border-border-strong bg-canvas/85 bg-micro-dot-matrix relative flex min-h-[320px] min-w-0 flex-col items-center justify-between gap-6 overflow-hidden rounded-2xl border p-5 sm:p-6 lg:col-span-7"
         >
-          {/* Impulse Orb Track */}
+          {/* Impulse Orb Track (Click/tap directly or use button) */}
           <div className="w-full space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-muted font-mono text-[11px]">
+              <span className="text-muted font-sans text-xs font-medium">
                 {t("impulseLabel")}
               </span>
               <button
                 type="button"
-                onClick={() => setImpulseTarget((prev) => (prev === 0 ? 1 : 0))}
+                onClick={triggerImpulse}
                 data-cursor="pointer"
-                className="border-border-strong bg-surface hover:border-gold-core/50 text-foreground focus-visible:ring-gold-bright inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 font-mono text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="border-border-strong bg-surface hover:border-gold-core/50 text-foreground tactile-press focus-visible:ring-gold-bright inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 font-sans text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
               >
                 <Play className="text-gold-text h-3 w-3" aria-hidden="true" />
                 <span>{t("triggerImpulse")}</span>
               </button>
             </div>
 
-            <div className="border-border-subtle bg-surface/75 relative flex h-12 w-full items-center rounded-full border px-2">
-              <motion.div
-                animate={{
-                  left: impulseTarget === 1 ? "calc(100% - 2.75rem)" : "0.5rem",
-                }}
+            <button
+              ref={trackRef}
+              type="button"
+              onClick={triggerImpulse}
+              aria-label={t("triggerImpulse")}
+              className="border-border-subtle bg-surface/80 hover:border-gold-core/45 focus-visible:ring-gold-bright relative flex h-12 w-full cursor-pointer items-center overflow-hidden rounded-full border px-2 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <motion.span
+                animate={{ x: impulseTarget === 1 ? trackTravel : 0 }}
                 transition={
                   reducedMotion
                     ? { duration: 0 }
                     : { type: "spring", ...springConfig }
                 }
-                className="cta-luminous-gold gold-glow absolute flex h-9 w-9 items-center justify-center rounded-full font-mono text-[10px] font-bold"
+                className="cta-luminous-gold gold-glow flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
               >
-                FK
-              </motion.div>
-            </div>
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
 
           {/* Magnetic Target Button */}
@@ -330,6 +361,8 @@ export function SpringPhysicsSandbox({
               onPointerEnter={handleMagnetEnter}
               onPointerMove={handleMagnetMove}
               onPointerLeave={handleMagnetLeave}
+              onPointerUp={handleMagnetLeave}
+              onPointerCancel={handleMagnetLeave}
               style={{
                 x: reducedMotion ? 0 : springMagnetX,
                 y: reducedMotion ? 0 : springMagnetY,
@@ -341,23 +374,23 @@ export function SpringPhysicsSandbox({
                   : { type: "spring", ...springConfig }
               }
               data-cursor="pointer"
-              className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-7 text-sm font-bold focus-visible:ring-2 focus-visible:outline-none"
+              className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-7 font-sans text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none"
             >
               {t("magneticButton")}
             </motion.button>
-            <span className="text-muted font-mono text-[10px]">
+            <span className="text-muted text-center font-sans text-xs">
               {reducedMotion ? t("reducedActiveHint") : t("magneticHint")}
             </span>
           </div>
 
-          {/* Draggable Physics Pills */}
+          {/* Immediately Draggable Physics Pills (Works on first touch on Mobile) */}
           <div className="flex w-full flex-col items-center gap-2">
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {PHYSICS_PILLS.map((pill) => (
                 <motion.span
                   key={pill.label}
-                  drag={!reducedMotion && dragArmed}
-                  dragConstraints={!reducedMotion && dragArmed ? playfieldRef : undefined}
+                  drag={!reducedMotion}
+                  dragConstraints={playfieldRef}
                   dragElastic={0.22}
                   dragSnapToOrigin
                   whileHover={reducedMotion ? undefined : { scale: 1.07 }}
@@ -368,8 +401,9 @@ export function SpringPhysicsSandbox({
                       : { type: "spring", ...springConfig }
                   }
                   className={cn(
-                    "inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-xs font-medium backdrop-blur-sm select-none",
-                    !reducedMotion && "cursor-grab active:cursor-grabbing",
+                    "inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium backdrop-blur-sm select-none",
+                    !reducedMotion &&
+                      "cursor-grab touch-none active:cursor-grabbing",
                     pill.tone
                   )}
                 >
@@ -377,7 +411,7 @@ export function SpringPhysicsSandbox({
                 </motion.span>
               ))}
             </div>
-            <span className="text-muted font-mono text-[10px]">
+            <span className="text-muted font-sans text-xs">
               {t("dragHint")}
             </span>
           </div>

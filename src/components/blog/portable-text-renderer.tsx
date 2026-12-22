@@ -45,7 +45,7 @@ export function PortableTextRenderer({
         return (
           <h2
             id={id}
-            className="group font-display text-foreground mt-12 mb-4 scroll-mt-28 text-2xl font-bold tracking-[-0.02em] sm:text-[26px]"
+            className="group font-display text-foreground mt-12 mb-4 scroll-mt-28 md:scroll-mt-32 text-2xl font-bold tracking-[-0.025em] sm:text-[26px]"
           >
             <a
               href={`#${id}`}
@@ -72,7 +72,7 @@ export function PortableTextRenderer({
         return (
           <h3
             id={id}
-            className="group font-display text-foreground mt-9 mb-3 scroll-mt-28 text-xl font-bold tracking-[-0.015em]"
+            className="group font-display text-foreground mt-9 mb-3 scroll-mt-28 md:scroll-mt-32 text-xl font-bold tracking-[-0.02em]"
           >
             <a
               href={`#${id}`}

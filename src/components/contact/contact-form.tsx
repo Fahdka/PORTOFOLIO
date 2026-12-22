@@ -2,8 +2,9 @@
 
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { useHydrated, useTheme } from "@wrksz/themes/client";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   submitContactAction,
   type ContactActionState,
@@ -12,6 +13,7 @@ import {
 interface TurnstileRenderOptions {
   sitekey: string;
   theme?: "auto" | "light" | "dark";
+  language?: string;
 }
 
 interface TurnstileApi {
@@ -34,6 +36,9 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 export function ContactForm() {
   const t = useTranslations("Contact.form");
+  const locale = useLocale();
+  const { resolvedTheme } = useTheme();
+  const hydrated = useHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const turnstileSlotRef = useRef<HTMLDivElement>(null);
@@ -85,13 +90,19 @@ export function ContactForm() {
 
     const slot = turnstileSlotRef.current;
     const api = window.turnstile;
-    if (!slot || !api || widgetIdRef.current) {
+    if (!slot || !api) {
       return;
+    }
+
+    if (widgetIdRef.current) {
+      api.remove(widgetIdRef.current);
+      widgetIdRef.current = null;
     }
 
     const widgetId = api.render(slot, {
       sitekey: TURNSTILE_SITE_KEY,
-      theme: "auto",
+      theme: hydrated ? (resolvedTheme === "light" ? "light" : "dark") : "auto",
+      language: locale,
     });
     widgetIdRef.current = widgetId;
 
@@ -101,7 +112,7 @@ export function ContactForm() {
       }
       widgetIdRef.current = null;
     };
-  }, [shouldMountTurnstile, turnstileScriptReady]);
+  }, [hydrated, locale, resolvedTheme, shouldMountTurnstile, turnstileScriptReady]);
 
   useEffect(() => {
     if (state.status === "success") {
@@ -125,7 +136,7 @@ export function ContactForm() {
         />
       )}
 
-      <h3 className="font-display text-foreground mb-6 text-xl font-bold tracking-tight">
+      <h3 className="font-display text-foreground mb-6 text-xl font-bold tracking-[-0.025em]">
         {t("heading")}
       </h3>
 
@@ -153,7 +164,7 @@ export function ContactForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-name"
-              className="text-foreground font-mono text-[11px] font-medium tracking-wider uppercase"
+              className="text-foreground/90 font-sans text-xs font-medium"
             >
               {t("nameLabel")}
             </label>
@@ -165,10 +176,10 @@ export function ContactForm() {
               autoComplete="name"
               placeholder={t("namePlaceholder")}
               aria-invalid={Boolean(state.fieldErrors?.name)}
-              className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 font-sans text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
             />
             {state.fieldErrors?.name && (
-              <p className="text-xs text-rose-500">
+              <p className="font-sans text-xs text-rose-500">
                 {t(`errors.${state.fieldErrors.name}`)}
               </p>
             )}
@@ -177,7 +188,7 @@ export function ContactForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-email"
-              className="text-foreground font-mono text-[11px] font-medium tracking-wider uppercase"
+              className="text-foreground/90 font-sans text-xs font-medium"
             >
               {t("emailLabel")}
             </label>
@@ -189,10 +200,10 @@ export function ContactForm() {
               autoComplete="email"
               placeholder={t("emailPlaceholder")}
               aria-invalid={Boolean(state.fieldErrors?.email)}
-              className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 font-sans text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
             />
             {state.fieldErrors?.email && (
-              <p className="text-xs text-rose-500">
+              <p className="font-sans text-xs text-rose-500">
                 {t(`errors.${state.fieldErrors.email}`)}
               </p>
             )}
@@ -202,7 +213,7 @@ export function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-subject"
-            className="text-foreground font-mono text-[11px] font-medium tracking-wider uppercase"
+            className="text-foreground/90 font-sans text-xs font-medium"
           >
             {t("subjectLabel")}
           </label>
@@ -213,10 +224,10 @@ export function ContactForm() {
             required
             placeholder={t("subjectPlaceholder")}
             aria-invalid={Boolean(state.fieldErrors?.subject)}
-            className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full rounded-xl border px-3.5 py-2.5 font-sans text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
           />
           {state.fieldErrors?.subject && (
-            <p className="text-xs text-rose-500">
+            <p className="font-sans text-xs text-rose-500">
               {t(`errors.${state.fieldErrors.subject}`)}
             </p>
           )}
@@ -225,7 +236,7 @@ export function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-message"
-            className="text-foreground font-mono text-[11px] font-medium tracking-wider uppercase"
+            className="text-foreground/90 font-sans text-xs font-medium"
           >
             {t("messageLabel")}
           </label>
@@ -236,10 +247,10 @@ export function ContactForm() {
             required
             placeholder={t("messagePlaceholder")}
             aria-invalid={Boolean(state.fieldErrors?.message)}
-            className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full resize-y rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="border-border-strong bg-canvas/80 text-foreground placeholder:text-muted/70 focus-visible:border-gold-core focus-visible:ring-gold-bright/50 w-full resize-y rounded-xl border px-3.5 py-2.5 font-sans text-sm leading-relaxed transition-colors focus-visible:ring-2 focus-visible:outline-none"
           />
           {state.fieldErrors?.message && (
-            <p className="text-xs text-rose-500">
+            <p className="font-sans text-xs text-rose-500">
               {t(`errors.${state.fieldErrors.message}`)}
             </p>
           )}
@@ -257,8 +268,8 @@ export function ContactForm() {
             aria-live="polite"
             className={
               state.status === "success"
-                ? "flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-emerald-800 sm:text-sm dark:text-emerald-200"
-                : "flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-800 sm:text-sm dark:text-rose-200"
+                ? "flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 font-sans text-xs leading-relaxed text-emerald-800 sm:text-sm dark:text-emerald-200"
+                : "flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 font-sans text-xs leading-relaxed text-rose-800 sm:text-sm dark:text-rose-200"
             }
           >
             {state.status === "success" ? (
@@ -280,7 +291,7 @@ export function ContactForm() {
           type="submit"
           disabled={isPending}
           data-cursor="pointer"
-          className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition-transform hover:scale-[1.01] focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
+          className="cta-luminous-gold gold-glow tactile-press focus-visible:ring-gold-bright inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-semibold hover:scale-[1.01] focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isPending ? (
             <>

@@ -5,10 +5,13 @@ import { ArrowUpRight, Calendar, Clock, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { CategoryBadge } from "@/components/blog/category-badge";
+import { SectionReveal } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { formatPublishedDate } from "@/lib/blog-utils";
 import { motionSprings } from "@/lib/motion";
+import { useSmartNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import {
   localize,
@@ -29,6 +32,7 @@ export function BlogIndexClient({
 }: BlogIndexClientProps) {
   const t = useTranslations("Blog");
   const reducedMotion = useReducedMotion();
+  const { handleLinkClick } = useSmartNavigation();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [layoutArmed, setLayoutArmed] = useState(false);
   const armLayout = () => {
@@ -42,7 +46,7 @@ export function BlogIndexClient({
       : posts.filter((post) => post.category.slug === activeCategory);
 
   return (
-    <div className="space-y-8">
+    <SectionReveal className="space-y-8">
       {/* Category Filter Tabs */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div
@@ -60,9 +64,9 @@ export function BlogIndexClient({
             onClick={() => setActiveCategory("all")}
             data-cursor="pointer"
             className={cn(
-              "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
+              "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
               activeCategory === "all"
-                ? "text-gold-ink"
+                ? "text-gold-ink font-semibold"
                 : "text-muted hover:text-foreground"
             )}
           >
@@ -87,9 +91,9 @@ export function BlogIndexClient({
                 onClick={() => setActiveCategory(category.slug)}
                 data-cursor="pointer"
                 className={cn(
-                  "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                  "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-gold-ink"
+                    ? "text-gold-ink font-semibold"
                     : "text-muted hover:text-foreground"
                 )}
               >
@@ -108,7 +112,7 @@ export function BlogIndexClient({
           })}
         </div>
 
-        <span className="text-muted font-mono text-xs">
+        <span className="text-muted font-sans text-xs font-medium">
           {t("articleCount", { count: filteredPosts.length })}
         </span>
       </div>
@@ -116,7 +120,7 @@ export function BlogIndexClient({
       {/* Posts Grid or Empty State */}
       {filteredPosts.length === 0 ? (
         <div className="border-border-subtle bg-surface/65 rounded-2xl border border-dashed p-12 text-center">
-          <p className="text-muted text-sm">{t("emptyCategory")}</p>
+          <p className="text-muted font-sans text-sm">{t("emptyCategory")}</p>
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
@@ -126,76 +130,81 @@ export function BlogIndexClient({
             const readingTime = localize(post.readingTimeMinutes, locale);
 
             return (
-              <Link
+              <SpotlightCard
                 key={post.id}
-                href={`/blog/${post.slug}`}
-                data-cursor="case"
-                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full min-w-0 flex-col justify-between gap-6 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:p-7"
+                className="group border-border-subtle bg-surface/85 hover:border-gold-core/45 h-full min-w-0 rounded-2xl border backdrop-blur-sm"
               >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <CategoryBadge
-                      label={localize(post.category.title, locale)}
-                      accentColor={post.category.accentColor}
-                    />
-                    {post.featured && (
-                      <span className="text-gold-text inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-wider uppercase">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                        <span>{t("featuredBadge")}</span>
-                      </span>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  onClick={handleLinkClick(`/blog/${post.slug}`)}
+                  data-cursor="case"
+                  className="focus-visible:ring-gold-bright relative z-10 flex h-full flex-col justify-between gap-6 rounded-2xl p-6 outline-none focus-visible:ring-2 focus-visible:outline-none sm:p-7"
+                >
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CategoryBadge
+                        label={localize(post.category.title, locale)}
+                        accentColor={post.category.accentColor}
+                      />
+                      {post.featured && (
+                        <span className="text-gold-text inline-flex items-center gap-1 font-sans text-[11px] font-semibold">
+                          <Sparkles className="h-3 w-3" aria-hidden="true" />
+                          <span>{t("featuredBadge")}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <h2 className="font-display text-foreground group-hover:text-gold-text text-xl font-bold tracking-[-0.025em] transition-colors sm:text-2xl">
+                        {title}
+                      </h2>
+                      <p className="text-muted font-sans text-sm leading-relaxed">
+                        {excerpt}
+                      </p>
+                    </div>
+
+                    {post.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {post.tags.slice(0, 4).map((tag) => (
+                          <span
+                            key={tag}
+                            className="border-border-subtle bg-canvas/70 text-muted rounded-md border px-2 py-0.5 font-sans text-[11px]"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
 
-                  <div className="space-y-2.5">
-                    <h2 className="font-display text-foreground group-hover:text-gold-text text-xl font-bold tracking-tight transition-colors sm:text-2xl">
-                      {title}
-                    </h2>
-                    <p className="text-muted text-sm leading-relaxed">
-                      {excerpt}
-                    </p>
-                  </div>
-
-                  {post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {post.tags.slice(0, 4).map((tag) => (
-                        <span
-                          key={tag}
-                          className="border-border-subtle bg-canvas/70 text-muted rounded-md border px-2 py-0.5 font-mono text-[10px]"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
+                  <div className="border-border-subtle flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+                    <div className="text-muted flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        <time dateTime={post.publishedAt}>
+                          {formatPublishedDate(post.publishedAt, locale)}
+                        </time>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t("minRead", { minutes: readingTime })}</span>
+                      </span>
                     </div>
-                  )}
-                </div>
 
-                <div className="border-border-subtle flex flex-wrap items-center justify-between gap-3 border-t pt-4 font-mono text-[11px]">
-                  <div className="text-muted flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      <time dateTime={post.publishedAt}>
-                        {formatPublishedDate(post.publishedAt, locale)}
-                      </time>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{t("minRead", { minutes: readingTime })}</span>
+                    <span className="text-foreground group-hover:text-gold-text inline-flex items-center gap-1 font-sans text-xs font-semibold transition-colors">
+                      <span>{t("readArticle")}</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </span>
                   </div>
-
-                  <span className="text-foreground group-hover:text-gold-text inline-flex items-center gap-1 font-medium transition-colors">
-                    <span>{t("readArticle")}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </SpotlightCard>
             );
           })}
         </div>
       )}
-    </div>
+    </SectionReveal>
   );
 }

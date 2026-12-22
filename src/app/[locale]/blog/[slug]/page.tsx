@@ -8,7 +8,8 @@ import { BlogPostSkeleton } from "@/components/blog/blog-post-skeleton";
 import { CategoryBadge } from "@/components/blog/category-badge";
 import { PortableTextRenderer } from "@/components/blog/portable-text-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
-import { Link } from "@/i18n/navigation";
+import { SmartLink } from "@/components/layout/smart-link";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { extractHeadings, formatPublishedDate } from "@/lib/blog-utils";
 import {
@@ -135,20 +136,20 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
   };
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-36">
+    <article className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Link
+      <SmartLink
         href="/blog"
         data-cursor="pointer"
-        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="text-muted hover:text-gold-text focus-visible:ring-gold-bright inline-flex items-center gap-2 rounded-full font-sans text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{t("backToBlog")}</span>
-      </Link>
+      </SmartLink>
 
       {/* Article Header */}
       <header className="mt-8 max-w-4xl space-y-5">
@@ -240,44 +241,51 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
         >
           <h2
             id="related-heading"
-            className="text-gold-text mb-5 font-mono text-xs tracking-[0.12em] uppercase"
+            className="text-gold-text mb-5 font-sans text-xs font-semibold tracking-wide"
           >
             {t("relatedHeading")}
           </h2>
 
           <div className="grid gap-5 md:grid-cols-2">
             {relatedPosts.map((related) => (
-              <Link
+              <SpotlightCard
                 key={related.id}
-                href={`/blog/${related.slug}`}
-                data-cursor="case"
-                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex flex-col justify-between gap-4 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="group border-border-subtle bg-surface/85 hover:border-gold-core/45 rounded-2xl border backdrop-blur-sm"
               >
-                <div className="space-y-2.5">
-                  <CategoryBadge
-                    label={localize(related.category.title, typedLocale)}
-                    accentColor={related.category.accentColor}
-                  />
-                  <h3 className="font-display text-foreground group-hover:text-gold-text text-lg font-bold tracking-tight transition-colors">
-                    {localize(related.title, typedLocale)}
-                  </h3>
-                  <p className="text-muted line-clamp-2 text-xs leading-relaxed">
-                    {localize(related.excerpt, typedLocale)}
-                  </p>
-                </div>
+                <SmartLink
+                  href={`/blog/${related.slug}`}
+                  data-cursor="case"
+                  className="focus-visible:ring-gold-bright relative z-10 flex h-full flex-col justify-between gap-4 rounded-2xl p-6 outline-none focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <div className="space-y-2.5">
+                    <CategoryBadge
+                      label={localize(related.category.title, typedLocale)}
+                      accentColor={related.category.accentColor}
+                    />
+                    <h3 className="font-display text-foreground group-hover:text-gold-text text-lg font-bold tracking-[-0.025em] transition-colors">
+                      {localize(related.title, typedLocale)}
+                    </h3>
+                    <p className="text-muted font-sans text-xs leading-relaxed">
+                      {localize(related.excerpt, typedLocale)}
+                    </p>
+                  </div>
 
-                <div className="text-muted flex items-center justify-between font-mono text-[11px]">
-                  <span>
-                    {t("minRead", {
-                      minutes: localize(related.readingTimeMinutes, typedLocale),
-                    })}
-                  </span>
-                  <ArrowUpRight
-                    className="group-hover:text-gold-text h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
+                  <div className="text-muted flex items-center justify-between font-mono text-[11px]">
+                    <span>
+                      {t("minRead", {
+                        minutes: localize(
+                          related.readingTimeMinutes,
+                          typedLocale
+                        ),
+                      })}
+                    </span>
+                    <ArrowUpRight
+                      className="group-hover:text-gold-text h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </SmartLink>
+              </SpotlightCard>
             ))}
           </div>
         </section>

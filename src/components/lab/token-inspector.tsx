@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Accessibility, Sparkles } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -28,7 +28,12 @@ export function TokenInspector({
 }: TokenInspectorProps) {
   const t = useTranslations("Lab.tokens");
   const [toggleOn, setToggleOn] = useState(true);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number; gx: number; gy: number }>({
+  const [tilt, setTilt] = useState<{
+    rx: number;
+    ry: number;
+    gx: number;
+    gy: number;
+  }>({
     rx: 0,
     ry: 0,
     gx: 50,
@@ -37,11 +42,50 @@ export function TokenInspector({
 
   const btnRectRef = useRef<DOMRect | null>(null);
   const tiltRectRef = useRef<DOMRect | null>(null);
+  const resetTimerRef = useRef<number | null>(null);
 
   const btnX = useMotionValue(0);
   const btnY = useMotionValue(0);
   const springBtnX = useSpring(btnX, motionSprings.snappy);
   const springBtnY = useSpring(btnY, motionSprings.snappy);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearPendingReset = () => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+  };
+
+  const resetTilt = () => {
+    tiltRectRef.current = null;
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  };
+
+  const applyTilt = (
+    clientX: number,
+    clientY: number,
+    element: HTMLDivElement
+  ) => {
+    if (reducedMotion) return;
+    const rect = tiltRectRef.current ?? element.getBoundingClientRect();
+    tiltRectRef.current = rect;
+    const nx = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+    const ny = Math.min(1, Math.max(0, (clientY - rect.top) / Math.max(1, rect.height)));
+    setTilt({
+      rx: (0.5 - ny) * 14,
+      ry: (nx - 0.5) * 16,
+      gx: nx * 100,
+      gy: ny * 100,
+    });
+  };
 
   const handleMagneticEnter = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (reducedMotion) return;
@@ -65,40 +109,48 @@ export function TokenInspector({
 
   const handleTiltEnter = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
+    clearPendingReset();
     tiltRectRef.current = event.currentTarget.getBoundingClientRect();
   };
 
-  const handleTiltMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleTiltDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
-    const rect =
-      tiltRectRef.current ?? event.currentTarget.getBoundingClientRect();
-    tiltRectRef.current = rect;
-    const nx = (event.clientX - rect.left) / Math.max(1, rect.width);
-    const ny = (event.clientY - rect.top) / Math.max(1, rect.height);
-    setTilt({
-      rx: (0.5 - ny) * 14,
-      ry: (nx - 0.5) * 16,
-      gx: nx * 100,
-      gy: ny * 100,
-    });
+    clearPendingReset();
+    tiltRectRef.current = event.currentTarget.getBoundingClientRect();
+    applyTilt(event.clientX, event.clientY, event.currentTarget);
   };
 
-  const handleTiltLeave = () => {
-    tiltRectRef.current = null;
-    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const handleTiltMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    applyTilt(event.clientX, event.clientY, event.currentTarget);
+  };
+
+  const handleTiltUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") {
+      clearPendingReset();
+      resetTimerRef.current = window.setTimeout(() => {
+        resetTilt();
+      }, 450);
+    }
+  };
+
+  const handleTiltLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "touch") {
+      clearPendingReset();
+      resetTilt();
+    }
   };
 
   return (
     <section className="border-border-subtle bg-surface/85 flex h-full flex-col gap-5 rounded-2xl border p-6 backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5">
-          <span className="text-gold-text font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
-            03 // {t("eyebrow")}
+          <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
+            {t("eyebrow")}
           </span>
-          <h2 className="font-display text-foreground text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="font-display text-foreground text-xl font-bold tracking-[-0.025em] sm:text-2xl">
             {t("title")}
           </h2>
-          <p className="text-muted text-sm leading-relaxed">
+          <p className="text-muted font-sans text-sm leading-relaxed">
             {t("description")}
           </p>
         </div>
@@ -110,7 +162,7 @@ export function TokenInspector({
           disabled={osReducedMotion}
           onClick={onToggleSimulateReducedMotion}
           className={cn(
-            "focus-visible:ring-gold-bright inline-flex min-h-7 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
+            "focus-visible:ring-gold-bright tactile-press inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-75",
             reducedMotion
               ? "border-gold-core bg-gold-core/15 text-gold-text font-semibold"
               : "border-border-subtle bg-canvas/70 text-muted hover:text-foreground"
@@ -123,45 +175,45 @@ export function TokenInspector({
 
       {/* Micro-Interaction Component Trio */}
       <div className="grid gap-4 sm:grid-cols-2">
-        {/* 3D Tilt Card */}
-        <div
-          className="sm:col-span-2"
-          style={{ perspective: "900px" }}
-        >
+        {/* 3D Tilt Card (Desktop hover + Mobile touch/tap tilt) */}
+        <div className="sm:col-span-2" style={{ perspective: "900px" }}>
           <motion.div
             onPointerEnter={handleTiltEnter}
+            onPointerDown={handleTiltDown}
             onPointerMove={handleTiltMove}
+            onPointerUp={handleTiltUp}
+            onPointerCancel={handleTiltUp}
             onPointerLeave={handleTiltLeave}
             animate={
               reducedMotion
                 ? { rotateX: 0, rotateY: 0 }
                 : { rotateX: tilt.rx, rotateY: tilt.ry }
             }
-            transition={
-              reducedMotion ? { duration: 0 } : motionSprings.smooth
-            }
-            className="border-border-strong bg-canvas/85 relative overflow-hidden rounded-xl border p-5"
+            transition={reducedMotion ? { duration: 0 } : motionSprings.smooth}
+            className="border-border-strong bg-canvas/85 relative touch-none overflow-hidden rounded-xl border p-5 select-none"
             style={{ transformStyle: "preserve-3d" }}
           >
             {!reducedMotion && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-60 transition-opacity"
+                className="pointer-events-none absolute inset-0 opacity-65 transition-opacity"
                 style={{
-                  background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(245, 208, 97, 0.22), rgba(59, 130, 246, 0.12) 45%, transparent 72%)`,
+                  background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(245, 208, 97, 0.24), rgba(59, 130, 246, 0.14) 45%, transparent 72%)`,
                 }}
               />
             )}
             <div className="relative z-10 flex items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-gold-text inline-flex items-center gap-1.5 font-mono text-[10px] tracking-wider uppercase">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <span className="text-gold-text inline-flex items-center gap-1.5 font-sans text-xs font-semibold">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t("tiltCardLabel")}</span>
                 </span>
-                <p className="font-display text-foreground text-base font-bold">
+                <p className="font-display text-foreground text-base font-bold tracking-[-0.02em]">
                   {t("tiltCardTitle")}
                 </p>
-                <p className="text-muted text-xs">{t("tiltCardSub")}</p>
+                <p className="text-muted font-sans text-xs">
+                  {t("tiltCardSub")}
+                </p>
               </div>
               <span className="border-border-strong bg-surface/90 text-muted shrink-0 rounded-md border px-2 py-1 font-mono text-[10px]">
                 {reducedMotion
@@ -179,17 +231,19 @@ export function TokenInspector({
             onPointerEnter={handleMagneticEnter}
             onPointerMove={handleMagneticMove}
             onPointerLeave={handleMagneticLeave}
+            onPointerUp={handleMagneticLeave}
+            onPointerCancel={handleMagneticLeave}
             style={{
               x: reducedMotion ? 0 : springBtnX,
               y: reducedMotion ? 0 : springBtnY,
             }}
             whileTap={reducedMotion ? undefined : { scale: 0.95 }}
             data-cursor="pointer"
-            className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-5 text-xs font-bold focus-visible:ring-2 focus-visible:outline-none"
+            className="cta-luminous-gold gold-glow focus-visible:ring-gold-bright inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-5 font-sans text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
           >
             {t("magneticCta")}
           </motion.button>
-          <span className="text-muted font-mono text-[10px]">
+          <span className="text-muted font-sans text-xs">
             {t("magneticLabel")}
           </span>
         </div>
@@ -220,7 +274,7 @@ export function TokenInspector({
               )}
             />
           </button>
-          <span className="text-muted font-mono text-[10px]">
+          <span className="text-muted font-sans text-xs">
             {t("tactileToggleLabel")}:{" "}
             <strong className="text-foreground">
               {toggleOn ? "ON" : "OFF"}
@@ -231,7 +285,7 @@ export function TokenInspector({
 
       {/* Live 60-30-10 Token Swatches */}
       <div className="mt-auto space-y-2.5 pt-2">
-        <span className="text-muted block font-mono text-[10px] tracking-wider uppercase">
+        <span className="text-muted block font-sans text-xs font-medium">
           {t("paletteLabel")}
         </span>
         <div className="grid grid-cols-5 gap-2">

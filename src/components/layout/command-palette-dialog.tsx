@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useHydrated, useTheme } from "@wrksz/themes/client";
 import { Command } from "cmdk";
+import { useLenis } from "lenis/react";
 import {
   Award,
   BookOpen,
@@ -24,6 +25,7 @@ import { useRouter as useNextRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { useSmartNavigation } from "@/lib/navigation";
 import type { CommandPostItem, CommandProjectItem } from "@/types/portfolio";
 
 type CommandPaletteDialogProps = {
@@ -43,7 +45,10 @@ function assemblePublicEmail(local?: string, domain?: string): string {
 }
 
 const ITEM_CLASS =
-  "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground/90 transition-colors select-none aria-selected:bg-blue-500/12 aria-selected:text-foreground dark:aria-selected:bg-blue-500/18 data-[selected=true]:ring-1 data-[selected=true]:ring-[var(--gold-core)]/45";
+  "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 font-sans text-sm text-foreground/90 transition-colors select-none aria-selected:bg-blue-500/12 aria-selected:text-foreground dark:aria-selected:bg-blue-500/18 data-[selected=true]:ring-1 data-[selected=true]:ring-[var(--gold-core)]/45";
+
+const GROUP_HEADING_CLASS =
+  "[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-sans [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold";
 
 export function CommandPaletteDialog({
   onClose,
@@ -58,6 +63,8 @@ export function CommandPaletteDialog({
   const router = useRouter();
   const nextRouter = useNextRouter();
   const pathname = usePathname();
+  const lenis = useLenis();
+  const { navigate: smartNavigate } = useSmartNavigation();
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -67,14 +74,28 @@ export function CommandPaletteDialog({
   const isDark = hydrated ? resolvedTheme !== "light" : true;
   const nextLocale: AppLocale = locale === "en" ? "id" : "en";
 
+  // Dedicated scroll-lock effect including Lenis stop/start
+  useEffect(() => {
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    lenis?.stop();
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      lenis?.start();
+    };
+  }, [lenis]);
+
+  // Dedicated focus restoration & Escape handler so Lenis changes never steal focus
   useEffect(() => {
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const rafId = window.requestAnimationFrame(() => {
       inputRef.current?.focus();
@@ -92,14 +113,14 @@ export function CommandPaletteDialog({
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = prevOverflow;
       previousFocusRef.current?.focus();
     };
   }, [onClose]);
 
   const navigate = (href: string) => {
+    lenis?.start();
     onClose();
-    router.push(href);
+    smartNavigate(href);
   };
 
   const handleCopyEmail = async () => {
@@ -136,6 +157,7 @@ export function CommandPaletteDialog({
   };
 
   const handleOpenStudio = () => {
+    lenis?.start();
     onClose();
     // Root-level App Router navigation keeps /studio outside next-intl [locale]
     nextRouter.push("/studio");
@@ -146,7 +168,8 @@ export function CommandPaletteDialog({
       role="dialog"
       aria-modal="true"
       aria-label={t("ariaLabel")}
-      className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] sm:pt-[15vh]"
+      data-lenis-prevent
+      className="fixed inset-0 z-[90] flex items-start justify-center overscroll-contain px-4 pt-[12vh] sm:pt-[15vh]"
     >
       {/* Backdrop */}
       <button
@@ -158,6 +181,7 @@ export function CommandPaletteDialog({
 
       {/* Palette Surface */}
       <div
+        data-lenis-prevent
         className="border-border-strong bg-surface/95 relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border backdrop-blur-xl"
         style={{ boxShadow: "var(--shadow-pill)" }}
       >
@@ -171,28 +195,31 @@ export function CommandPaletteDialog({
             <Command.Input
               ref={inputRef}
               placeholder={t("placeholder")}
-              className="text-foreground placeholder:text-muted h-14 w-full bg-transparent text-sm outline-none"
+              className="text-foreground placeholder:text-muted h-14 w-full bg-transparent font-sans text-sm outline-none"
             />
             <button
               type="button"
               onClick={onClose}
               aria-label={t("close")}
-              className="border-border-subtle bg-canvas/70 text-muted hover:text-foreground focus-visible:ring-gold-bright flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-subtle bg-canvas/70 text-muted hover:text-foreground focus-visible:ring-gold-bright tactile-press flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border focus-visible:ring-2 focus-visible:outline-none"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
           {/* Results List */}
-          <Command.List className="max-h-[58vh] overflow-y-auto overscroll-contain p-2">
-            <Command.Empty className="text-muted py-10 text-center font-mono text-xs">
+          <Command.List
+            data-lenis-prevent
+            className="max-h-[60vh] overflow-y-auto overscroll-contain p-2"
+          >
+            <Command.Empty className="text-muted py-10 text-center font-sans text-sm">
               {t("empty")}
             </Command.Empty>
 
             {/* Navigation */}
             <Command.Group
               heading={t("groups.navigation")}
-              className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+              className={GROUP_HEADING_CLASS}
             >
               <Command.Item
                 value={`${t("pages.home")} home beranda index`}
@@ -282,7 +309,7 @@ export function CommandPaletteDialog({
                 <Command.Separator className="bg-border-subtle my-2 h-px" />
                 <Command.Group
                   heading={t("groups.projects")}
-                  className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+                  className={GROUP_HEADING_CLASS}
                 >
                   {projects.map((project) => (
                     <Command.Item
@@ -292,12 +319,13 @@ export function CommandPaletteDialog({
                       className={ITEM_CLASS}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="text-gold-text shrink-0 font-mono text-[11px] font-semibold">
-                          {project.indexNumber}
-                        </span>
+                        <Briefcase
+                          className="text-gold-text h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span className="truncate">{project.title}</span>
                       </span>
-                      <span className="text-muted hidden shrink-0 font-mono text-[10px] sm:inline">
+                      <span className="text-muted hidden shrink-0 font-sans text-[11px] sm:inline">
                         {t("badges.caseStudy")}
                       </span>
                     </Command.Item>
@@ -312,7 +340,7 @@ export function CommandPaletteDialog({
                 <Command.Separator className="bg-border-subtle my-2 h-px" />
                 <Command.Group
                   heading={t("groups.blog")}
-                  className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+                  className={GROUP_HEADING_CLASS}
                 >
                   {posts.map((post) => (
                     <Command.Item
@@ -341,7 +369,7 @@ export function CommandPaletteDialog({
             <Command.Separator className="bg-border-subtle my-2 h-px" />
             <Command.Group
               heading={t("groups.actions")}
-              className="[&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.12em] [&_[cmdk-group-heading]]:uppercase"
+              className={GROUP_HEADING_CLASS}
             >
               <Command.Item
                 value={`${t("actions.switchLanguage")} language bahasa id en`}
@@ -379,7 +407,7 @@ export function CommandPaletteDialog({
                   )}
                   <span>{t("actions.toggleTheme")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
+                <span className="text-muted font-sans text-[11px]">
                   {isDark ? "Dark → Light" : "Light → Dark"}
                 </span>
               </Command.Item>
@@ -406,7 +434,7 @@ export function CommandPaletteDialog({
                       : t("actions.copyEmail")}
                   </span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
+                <span className="text-muted font-sans text-[11px]">
                   {t("badges.clipboard")}
                 </span>
               </Command.Item>
@@ -425,7 +453,7 @@ export function CommandPaletteDialog({
                     <span>{t("actions.whatsapp")}</span>
                   </span>
                   <span className="text-muted font-mono text-[10px]">
-                    /api/contact/whatsapp
+                    WhatsApp
                   </span>
                 </Command.Item>
               )}
@@ -447,14 +475,23 @@ export function CommandPaletteDialog({
           </Command.List>
 
           {/* Footer Hints */}
-          <div className="border-border-subtle bg-canvas/70 text-muted flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-mono text-[10px]">
+          <div className="border-border-subtle bg-canvas/70 text-muted flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-sans text-[11px]">
             <div className="flex items-center gap-3">
-              <span>↑↓ {t("hints.navigate")}</span>
-              <span>↵ {t("hints.select")}</span>
-              <span>ESC {t("hints.close")}</span>
+              <span>
+                <kbd className="font-mono text-[10px]">↑↓</kbd>{" "}
+                {t("hints.navigate")}
+              </span>
+              <span>
+                <kbd className="font-mono text-[10px]">↵</kbd>{" "}
+                {t("hints.select")}
+              </span>
+              <span>
+                <kbd className="font-mono text-[10px]">ESC</kbd>{" "}
+                {t("hints.close")}
+              </span>
             </div>
-            <span className="text-gold-text hidden sm:inline">
-              fahdka.my.id
+            <span className="text-gold-text hidden font-medium sm:inline">
+              fahdka.
             </span>
           </div>
         </Command>

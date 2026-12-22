@@ -10,8 +10,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       id: "YNG Apparel — Custom Streetwear & DTF Studio OS",
     },
     shortTitle: {
-      en: "YNG APPAREL STUDIO OS",
-      id: "YNG APPAREL STUDIO OS",
+      en: "YNG Apparel Studio OS",
+      id: "YNG Apparel Studio OS",
     },
     tagline: {
       en: "End-to-end custom streetwear storefront, exact pricing matrix engine, and 5-stage production OS.",
@@ -73,7 +73,7 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
         },
       },
       {
-        value: "225 / 225",
+        value: "225/225 Tests",
         label: {
           en: "Automated Tests Passed",
           id: "Tes Otomatis Lulus",
@@ -124,8 +124,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       {
         id: "customer-storefront",
         badge: {
-          en: "SIDE 01 // CUSTOMER",
-          id: "SISI 01 // PELANGGAN",
+          en: "Customer Surface",
+          id: "Sisi Pelanggan",
         },
         title: {
           en: "Customer Storefront & Custom Lab",
@@ -153,8 +153,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       {
         id: "internal-studio-os",
         badge: {
-          en: "SIDE 02 // OPERATIONS",
-          id: "SISI 02 // OPERASIONAL",
+          en: "Operations Surface",
+          id: "Sisi Operasional",
         },
         title: {
           en: "Internal Studio OS (Admin)",
@@ -236,8 +236,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
     },
     previewDiagram: {
       eyebrow: {
-        en: "SYSTEM BLUEPRINT // V1.8.1",
-        id: "CETAK BIRU SISTEM // V1.8.1",
+        en: "System Blueprint · v1.8.1",
+        id: "Cetak Biru Sistem · v1.8.1",
       },
       title: {
         en: "Two-Sided GraphQL + Binary Pipeline",
@@ -292,8 +292,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       id: "fahdka.my.id — Personal Studio & Arsitektur",
     },
     shortTitle: {
-      en: "FAHDKA PERSONAL STUDIO",
-      id: "FAHDKA PERSONAL STUDIO",
+      en: "fahdka.my.id Personal Studio",
+      id: "fahdka.my.id Personal Studio",
     },
     tagline: {
       en: "Bilingual dual-theme personal studio engineered with 60fps spring interactions and owner-only headless CMS architecture.",
@@ -326,9 +326,20 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       "Zod",
       "Resend",
       "Cloudflare Turnstile",
-      "Sanity CMS (Phase 2)",
+      "Sanity CMS",
     ],
     metrics: [
+      {
+        value: "100 A11y & SEO",
+        label: {
+          en: "Lighthouse Audited",
+          id: "Audit Lighthouse",
+        },
+        detail: {
+          en: "WCAG AA dual-theme & bilingual SEO",
+          id: "Dual-theme WCAG AA & SEO dwibahasa",
+        },
+      },
       {
         value: "ID / EN",
         label: {
@@ -341,25 +352,14 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
         },
       },
       {
-        value: "60–30–10",
+        value: "Edge Cached",
         label: {
-          en: "Dual-Theme Tokens",
-          id: "Token Dual-Theme",
+          en: "Cache Components",
+          id: "Cache Components",
         },
         detail: {
-          en: "Obsidian Dark & Porcelain Light",
-          id: "Obsidian Dark & Porcelain Light",
-        },
-      },
-      {
-        value: "60 fps",
-        label: {
-          en: "Spring Motion Craft",
-          id: "Animasi Spring",
-        },
-        detail: {
-          en: "GPU-composited · reduced-motion safe",
-          id: "GPU-composited · patuh reduced-motion",
+          en: "HMAC on-demand Sanity revalidation",
+          id: "Revalidasi HMAC on-demand Sanity",
         },
       },
       {
@@ -392,8 +392,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       {
         id: "design-motion-layer",
         badge: {
-          en: "LAYER 01 // CRAFT & UX",
-          id: "LAPISAN 01 // CRAFT & UX",
+          en: "Craft & UX",
+          id: "Craft & UX",
         },
         title: {
           en: "Dual-Theme Design System & Tactile Motion",
@@ -406,12 +406,12 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
         highlights: {
           en: [
             "Obsidian Dark default + Porcelain Light mode via @wrksz/themes without React 19 script errors",
-            "Inline SVG 48×48 architectural crosshair grid + Gemini Blue aurora layers",
+            "Masked micro-dot matrix + calm diffused sapphire and champagne gold aurora layers",
             "Custom magnetic pointer using useMotionValue/useSpring, unmounted on touch & reduced-motion",
           ],
           id: [
             "Default Obsidian Dark + mode Porcelain Light via @wrksz/themes bebas error script React 19",
-            "Grid arsitektural crosshair SVG inline 48×48 + lapisan aurora Biru Gemini",
+            "Matriks micro-dot bermasker + lapisan aurora biru safir dan emas sampanye yang tenang",
             "Kursor magnetik kustom berbasis useMotionValue/useSpring, nonaktif di layar sentuh & reduced-motion",
           ],
         },
@@ -419,27 +419,27 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       {
         id: "architecture-security-layer",
         badge: {
-          en: "LAYER 02 // INFRA & SECURITY",
-          id: "LAPISAN 02 // INFRA & KEAMANAN",
+          en: "Infra & Security",
+          id: "Infra & Keamanan",
         },
         title: {
-          en: "Route Isolation & Phase 2 CMS Blueprint",
-          id: "Isolasi Route & Cetak Biru CMS Fase 2",
+          en: "Route Isolation & Headless CMS Pipeline",
+          id: "Isolasi Route & Pipeline Headless CMS",
         },
         summary: {
-          en: "Production-first routing and security boundaries engineered before integrating Sanity Studio.",
-          id: "Batasan routing dan keamanan produksi yang disiapkan sejak awal sebelum integrasi Sanity Studio.",
+          en: "Production-first routing and security boundaries isolating embedded Sanity Studio and webhook endpoints.",
+          id: "Batasan routing dan keamanan produksi yang mengisolasi Sanity Studio tertanam serta endpoint webhook.",
         },
         highlights: {
           en: [
             "src/proxy.ts isolates /studio, /api, and static assets from next-intl locale redirects",
-            "Typed Localized<T> seed data mirrors Sanity GROQ schema for zero-rewrite migration",
-            "Planned server-only contact pipeline (Zod + Resend + Turnstile) & WhatsApp redirect handler",
+            "Typed Localized<T> domain contract mirrors Sanity GROQ schema with local fallback",
+            "Server-only contact pipeline (Zod + Resend + Turnstile) & anti-scraping WhatsApp redirect",
           ],
           id: [
             "src/proxy.ts mengisolasi /studio, /api, dan aset statis dari redirect locale next-intl",
-            "Data seed bertipe Localized<T> selaras skema GROQ Sanity agar migrasi tanpa bongkar UI",
-            "Arsitektur kontak server-only (Zod + Resend + Turnstile) & redirect WhatsApp anti-scraping",
+            "Kontrak domain bertipe Localized<T> selaras skema GROQ Sanity dengan fallback lokal",
+            "Pipeline kontak server-only (Zod + Resend + Turnstile) & redirect WhatsApp anti-scraping",
           ],
         },
       },
@@ -471,8 +471,8 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
           id: "Layer Data TypeScript Selaras Skema Sanity",
         },
         description: {
-          en: "Authored domain types with Localized<T> objects ({ en, id }) and structured arrays matching the Sanity schema specification so Phase 2 swaps data sources cleanly behind a single interface.",
-          id: "Menyusun tipe domain dengan objek Localized<T> ({ en, id }) dan struktur array yang identik dengan spesifikasi skema Sanity agar Fase 2 cukup menukar sumber data.",
+          en: "Authored domain types with Localized<T> objects ({ en, id }) and structured arrays matching the Sanity GROQ schema so CMS content and local fallbacks share a single interface.",
+          id: "Menyusun tipe domain dengan objek Localized<T> ({ en, id }) dan struktur array yang selaras dengan skema GROQ Sanity sehingga konten CMS dan fallback lokal berbagi satu kontrak tipe.",
         },
       },
     ],
@@ -480,18 +480,18 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       en: [
         "All localized pages and case study slugs statically prerender under Next.js 16 Turbopack with strict TypeScript and ESLint zero-error gates.",
         "Dual-theme tokens pass WCAG AA contrast guidelines across Obsidian Dark and Porcelain Light modes.",
-        "Actual Lighthouse production scores will be recorded here following Phase 1 deployment.",
+        "Verified 100 Accessibility and SEO scores with edge-cached rendering and HMAC-verified Sanity revalidation.",
       ],
       id: [
         "Seluruh halaman dwibahasa dan slug studi kasus ter-prerender statis di Next.js 16 Turbopack dengan quality gate TypeScript strict & ESLint 0 error.",
         "Token warna dual-theme dirancang memenuhi standar kontras WCAG AA pada mode Obsidian Dark dan Porcelain Light.",
-        "Skor Lighthouse produksi aktual akan dicatat di sini setelah deployment Fase 1 selesai.",
+        "Meraih skor 100 pada Accessibility dan SEO dengan rendering edge-cached serta revalidasi Sanity terverifikasi HMAC.",
       ],
     },
     previewDiagram: {
       eyebrow: {
-        en: "STUDIO ARCHITECTURE // PHASE 1 MVP",
-        id: "ARSITEKTUR STUDIO // FASE 1 MVP",
+        en: "Studio Architecture",
+        id: "Arsitektur Studio",
       },
       title: {
         en: "Bilingual App Router & Security Boundary",

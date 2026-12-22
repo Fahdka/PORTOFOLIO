@@ -10,6 +10,7 @@
     "unavailableShort": "BUSY",
     "availableFull": "Available for Projects & Internships",
     "links": {
+      "home": "Home",
       "works": "Works",
       "about": "About",
       "blog": "Blog",
@@ -21,7 +22,7 @@
     "searchShortcut": "⌘K",
     "cta": "Let's Build",
     "toggleTheme": "Toggle color theme",
-    "switchLanguage": "Switch language",
+    "switchLanguage": "Switch to Indonesian",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "darkMode": "Dark",
@@ -44,8 +45,8 @@
     }
   },
   "Hero": {
-    "headline": "FAHD KHALAF RAISSA",
-    "roleBadge": "FULL-STACK PRODUCT ENGINEER",
+    "headline": "Fahd Khalaf Raissa",
+    "roleBadge": "Full-Stack Product Engineer",
     "subheadline": "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
     "ctaPrimary": "Explore Selected Works",
     "ctaSecondary": "Let's Build",
@@ -56,7 +57,7 @@
     "featuredLabel": "Featured Case Studies"
   },
   "Projects": {
-    "eyebrow": "SELECTED CASE STUDIES",
+    "eyebrow": "Selected Case Studies",
     "heading": "Engineered for real operations & craft.",
     "subtitle": "Production systems and architecture case studies documented with verified engineering decisions, constraints, and outcomes.",
     "viewAll": "View All Projects",
@@ -64,6 +65,7 @@
     "archiveSubtitle": "Complete index of verified production systems and architectural builds.",
     "backHome": "Back to Home",
     "readCaseStudy": "Read Case Study",
+    "swipeHint": "Swipe to explore",
     "moreStack": "+{count}",
     "status": {
       "live": "Live",
@@ -74,7 +76,7 @@
   },
   "CaseStudy": {
     "backToWorks": "Back to Selected Works",
-    "caseStudyTag": "ENGINEERING CASE STUDY",
+    "caseStudyTag": "Engineering Case Study",
     "roleLabel": "Role",
     "teamLabel": "Team Context",
     "yearLabel": "Year",
@@ -85,20 +87,20 @@
     "viewSource": "View GitHub Profile",
     "metricsHeading": "Verified Metrics & Specs",
     "sections": {
-      "problem": "01 // Context & Problem",
-      "solution": "02 // System Architecture & Solution",
-      "decisions": "03 // Key Engineering Decisions",
-      "outcomes": "04 // Outcomes & Tech Stack",
+      "problem": "Context & Problem",
+      "solution": "System Architecture & Solution",
+      "decisions": "Key Engineering Decisions",
+      "outcomes": "Outcomes & Tech Stack",
       "techStack": "Tech Stack"
     },
     "nextCaseStudy": "Next Case Study",
     "galleryHeading": "Production Gallery",
-    "diagramNote": "Architecture Blueprint · Production screenshots synced via Sanity in Phase 2"
+    "diagramNote": "System Architecture Overview"
   },
   "About": {
-    "eyebrow": "ABOUT & STACK",
+    "eyebrow": "About & Stack",
     "heading": "Grounded in product engineering & operational rigor.",
-    "profileFallbackLabel": "Monogram fallback · Photo managed via Studio in Phase 2",
+    "profileFallbackLabel": "",
     "locationLabel": "Base",
     "coreHeading": "Core Stack",
     "coreBadge": "Production Ready",
@@ -106,7 +108,7 @@
     "exploringBadge": "Active Growth"
   },
   "Experience": {
-    "eyebrow": "TIMELINE",
+    "eyebrow": "Timeline",
     "heading": "Work, campus leadership, & education.",
     "subtitle": "Operational discipline and evening IT studies reinforcing how I deliver reliable software.",
     "currentBadge": "Current",
@@ -118,16 +120,16 @@
     }
   },
   "Certifications": {
-    "eyebrow": "CERTIFICATIONS & COURSEWORK",
+    "eyebrow": "Certifications & Coursework",
     "heading": "Verified credentials & continuous learning.",
     "subtitle": "Selected examination scores, competency assessments, and technical certifications.",
     "viewAll": "View Full Archive",
     "archiveTitle": "Certifications Archive",
     "archiveSubtitle": "Filter verified credentials by discipline and open any card to inspect details.",
     "backHome": "Back to Home",
-    "upcomingNote": "Additional learning tracks (Dicoding/IDCamp AI Engineer & AWS Academy) will be published dynamically via Sanity Studio in Phase 2 once certificates are finalized.",
+    "upcomingNote": "Currently completing additional coursework in AI Engineering (Dicoding/IDCamp) and Cloud Computing (AWS Academy).",
     "openPreview": "Inspect Certificate",
-    "emptyCategory": "No certificates uploaded under this category yet. Additional credentials will be added via Studio.",
+    "emptyCategory": "No credentials listed in this category yet.",
     "filters": {
       "all": "All",
       "web_engineering": "Web Engineering",
@@ -141,20 +143,25 @@
       "issued": "Issued",
       "credentialId": "Credential ID",
       "verifyCredential": "Verify Credential",
-      "placeholderNote": "Editorial preview frame · High-resolution certificate scan will sync from Sanity Studio in Phase 2.",
+      "placeholderNote": "Verified institutional credential. High-resolution scan available on request.",
       "verifiedBadge": "Verified Record"
     }
   },
   "Contact": {
-    "eyebrow": "LET'S BUILD",
+    "eyebrow": "Let's Build",
     "heading": "Open for product engineering projects & internships.",
     "subtitle": "Reach out directly via email, WhatsApp, or the validated message form below. I reply promptly from Batam (UTC+7).",
     "directHeading": "Direct Channels",
+    "directChannelsHint": "Direct compose & instant channels",
+    "emailCompose": "Send Email",
     "copyEmail": "Copy Email Address",
+    "copyEmailShort": "Copy Email",
+    "copiedShort": "Copied!",
     "emailCopied": "Email copied to clipboard",
     "emailCopyError": "Clipboard unavailable — use the form instead.",
+    "whatsappLabel": "WhatsApp",
     "whatsappCta": "Message on WhatsApp",
-    "whatsappSub": "Protected server redirect · prefilled greeting",
+    "whatsappSub": "Instant chat",
     "socialsHeading": "Profiles",
     "primaryLinks": "Primary",
     "secondaryLinks": "Secondary",
@@ -190,7 +197,7 @@
     }
   },
   "Blog": {
-    "eyebrow": "TECHNICAL NOTES & LOGS",
+    "eyebrow": "Technical Notes & Logs",
     "heading": "Engineering Blog",
     "subtitle": "Architectural breakdowns, production trade-offs, and practical notes from building fahdka.my.id and real-world web systems.",
     "backHome": "Back to Home",
@@ -205,24 +212,24 @@
     "copyCode": "Copy",
     "copiedCode": "Copied!",
     "copyError": "Failed",
-    "emptyCategory": "No published articles in this category yet. Check back soon or add a draft from Sanity Studio.",
+    "emptyCategory": "No published articles in this category yet. Check back soon for new engineering notes.",
     "relatedHeading": "More Technical Notes"
   },
   "Lab": {
-    "eyebrow": "INTERACTIVE LAB // MOTION CRAFT",
+    "eyebrow": "Interactive Craft",
     "heading": "Craftsmanship Lab",
-    "subtitle": "A lazy-loaded sandbox showcasing spring physics, 60fps canvas spotlights, design tokens, and reduced-motion accessibility patterns.",
+    "subtitle": "A lazy-loaded sandbox showcasing spring physics, 60fps micro-dot spotlights, design tokens, and reduced-motion accessibility patterns.",
     "backHome": "Back to Home",
     "tabs": {
       "all": "All Experiments",
-      "physics": "01 Physics",
-      "shader": "02 Spotlight Grid",
-      "tokens": "03 Tokens & A11y"
+      "physics": "Physics",
+      "shader": "Spotlight Grid",
+      "tokens": "Tokens & A11y"
     },
     "reducedMotionToggle": "Reduced Motion",
     "osReducedMotionActive": "OS prefers-reduced-motion active",
     "physics": {
-      "eyebrow": "SPRING & MAGNETIC PHYSICS",
+      "eyebrow": "Spring & Magnetic Physics",
       "title": "Spring Physics Sandbox",
       "description": "Tune stiffness, damping, and mass in real time to test how magnetic buttons, impulse orbs, and draggable pills respond.",
       "reset": "Reset",
@@ -241,14 +248,14 @@
       "impulseLabel": "Spring impulse track",
       "triggerImpulse": "Trigger Impulse",
       "magneticButton": "Magnetic Action",
-      "magneticHint": "Move pointer near button to feel spring pull",
+      "magneticHint": "Move pointer or tap near button to feel spring pull",
       "reducedActiveHint": "Reduced motion enabled — instant transitions",
       "dragHint": "Drag any pill and release to snap back"
     },
     "shader": {
-      "eyebrow": "60FPS CANVAS & RIPPLE",
-      "title": "Interactive Grid & Spotlight Canvas",
-      "description": "Theme-aware HTML5 Canvas rendering an architectural crosshair grid with cursor spotlighting and click ripple waves. Pauses off-screen via IntersectionObserver.",
+      "eyebrow": "60fps Canvas & Ripple",
+      "title": "Interactive Micro-Dot Spotlight",
+      "description": "Theme-aware HTML5 Canvas rendering a micro-dot matrix with cursor spotlighting and click/tap ripple waves. Pauses off-screen via IntersectionObserver.",
       "spectrum": {
         "dual": "Dual Aurora",
         "blue": "Gemini Blue",
@@ -259,20 +266,20 @@
         "balanced": "Balanced",
         "airy": "Airy"
       },
-      "canvasAriaLabel": "Interactive architectural grid canvas with blue and gold spotlight",
-      "clickHint": "Move cursor · click anywhere for ripple",
+      "canvasAriaLabel": "Interactive micro-dot matrix canvas with blue and gold spotlight and ripple waves",
+      "clickHint": "Move cursor or tap anywhere for ripple",
       "staticMode": "Reduced motion · static render mode",
       "pulsesLabel": "{count} pulse waves triggered",
       "emitPulse": "Emit Pulse"
     },
     "tokens": {
-      "eyebrow": "TOKENS & ACCESSIBILITY",
+      "eyebrow": "Tokens & Accessibility",
       "title": "Token & Micro-Interaction Inspector",
       "description": "Inspect live 60–30–10 color tokens and tactile components with an instant Reduced Motion accessibility switch.",
       "a11yReduced": "Reduced",
       "a11yFull": "Full Motion",
       "tiltCardLabel": "3D Perspective Card",
-      "tiltCardTitle": "Hover to inspect surface tilt",
+      "tiltCardTitle": "Hover or touch to inspect surface tilt",
       "tiltCardSub": "Automatically locks to 0° under prefers-reduced-motion.",
       "magneticCta": "Gold Glow CTA",
       "magneticLabel": "Magnetic button",

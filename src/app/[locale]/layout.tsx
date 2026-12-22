@@ -8,9 +8,12 @@ import { ThemeProvider } from "@wrksz/themes/next";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { CommandPaletteProvider } from "@/components/layout/command-palette-context";
 import { Footer } from "@/components/layout/footer";
+import { MobileBottomDock } from "@/components/layout/mobile-bottom-dock";
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { TapBloom } from "@/components/motion/tap-bloom";
 import { getBlogPosts, getProjects, getSiteSettings } from "@/lib/content";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -23,14 +26,14 @@ import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -197,24 +200,18 @@ export default async function LocaleLayout({
                 emailDomain={emailDomain}
               >
                 <AmbientBackground />
+                <ScrollProgressBar />
                 <CustomCursor />
-                <Navbar
-                  ownerName={siteSettings.ownerName}
-                  monogram={siteSettings.monogram}
-                  isAvailable={siteSettings.isAvailable}
-                  availabilityStatus={localize(
-                    siteSettings.availabilityStatus,
-                    locale
-                  )}
-                />
-                <div className="flex min-h-screen flex-col">
+                <TapBloom />
+                <Navbar />
+                <div className="flex min-h-screen flex-col pb-24 md:pb-0">
                   <main className="flex-1">{children}</main>
                   <Footer
                     ownerName={siteSettings.ownerName}
-                    monogram={siteSettings.monogram}
                     location={localize(siteSettings.location, locale)}
                   />
                 </div>
+                <MobileBottomDock />
               </CommandPaletteProvider>
             </SmoothScroll>
           </ThemeProvider>

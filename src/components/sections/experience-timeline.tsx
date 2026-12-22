@@ -28,8 +28,7 @@ const CATEGORY_META: Record<
 > = {
   work: {
     icon: Briefcase,
-    badgeClass:
-      "border-gold-core/40 bg-gold-core/10 text-gold-text",
+    badgeClass: "border-gold-core/40 bg-gold-core/10 text-gold-text",
   },
   organization: {
     icon: Users,
@@ -89,8 +88,8 @@ export function ExperienceTimeline({
               onClick={() => setActiveFilter(filter)}
               data-cursor="pointer"
               className={cn(
-                "focus-visible:ring-gold-bright relative cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none",
-                isActive ? "text-gold-ink" : "text-muted hover:text-foreground"
+                "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-4 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
+                isActive ? "text-gold-ink font-semibold" : "text-muted hover:text-foreground"
               )}
             >
               {isActive && (
@@ -139,7 +138,7 @@ export function ExperienceTimeline({
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium",
+                          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-sans text-[11px] font-medium",
                           meta.badgeClass
                         )}
                       >
@@ -148,7 +147,7 @@ export function ExperienceTimeline({
                       </span>
 
                       {item.isCurrent && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                           <span
                             aria-hidden="true"
                             className="h-1.5 w-1.5 rounded-full bg-emerald-400"
@@ -158,11 +157,11 @@ export function ExperienceTimeline({
                       )}
                     </div>
 
-                    <h3 className="font-display text-foreground text-lg font-bold tracking-tight sm:text-xl">
+                    <h3 className="font-display text-foreground text-lg font-bold tracking-[-0.025em] sm:text-xl">
                       {localize(item.title, locale)}
                     </h3>
 
-                    <p className="text-foreground/85 text-sm font-medium">
+                    <p className="text-foreground/85 font-sans text-sm font-medium">
                       {item.organization}
                     </p>
                   </div>
@@ -171,7 +170,7 @@ export function ExperienceTimeline({
                     <span className="text-gold-text font-mono text-xs font-medium whitespace-nowrap">
                       {localize(item.period, locale)}
                     </span>
-                    <span className="text-muted inline-flex items-center gap-1 font-mono text-[11px]">
+                    <span className="text-muted inline-flex items-center gap-1 font-sans text-xs">
                       <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>{item.location}</span>
                     </span>
@@ -182,7 +181,7 @@ export function ExperienceTimeline({
                   {localize(item.highlights, locale).map((highlight) => (
                     <li
                       key={highlight}
-                      className="text-muted flex items-start gap-2.5 text-sm leading-relaxed"
+                      className="text-muted flex items-start gap-2.5 font-sans text-sm leading-relaxed"
                     >
                       <span
                         aria-hidden="true"
