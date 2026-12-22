@@ -37,6 +37,7 @@ type CvResponseMessageKey =
   | "successSent"
   | "validationError"
   | "turnstileFailed"
+  | "rateLimited"
   | "devNotConfigured"
   | "serviceUnavailable"
   | "sendFailed";
@@ -44,6 +45,7 @@ type CvResponseMessageKey =
 interface CvApiResponse {
   ok: boolean;
   messageKey?: CvResponseMessageKey;
+  retryAfterSeconds?: number;
   fieldErrors?: Partial<Record<"name" | "email" | "organization", CvFieldErrorKey>>;
 }
 
@@ -92,6 +94,9 @@ export function RequestCvModal({ onClose }: RequestCvModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [messageKey, setMessageKey] = useState<CvResponseMessageKey | null>(
+    null
+  );
+  const [retryAfterSeconds, setRetryAfterSeconds] = useState<number | null>(
     null
   );
   const [fieldErrors, setFieldErrors] = useState<
@@ -200,6 +205,7 @@ export function RequestCvModal({ onClose }: RequestCvModalProps) {
     setIsSubmitting(true);
     setStatus("idle");
     setMessageKey(null);
+    setRetryAfterSeconds(null);
     setFieldErrors({});
 
     try {
@@ -227,7 +233,19 @@ export function RequestCvModal({ onClose }: RequestCvModalProps) {
       }
 
       setStatus("error");
-      setMessageKey(data.messageKey ?? "sendFailed");
+      if (response.status === 429 || data.messageKey === "rateLimited") {
+        const headerRetry = Number(response.headers.get("Retry-After") ?? "0");
+        const resolvedRetry =
+          typeof data.retryAfterSeconds === "number" && data.retryAfterSeconds > 0
+            ? data.retryAfterSeconds
+            : Number.isFinite(headerRetry) && headerRetry > 0
+              ? headerRetry
+              : 900;
+        setRetryAfterSeconds(resolvedRetry);
+        setMessageKey("rateLimited");
+      } else {
+        setMessageKey(data.messageKey ?? "sendFailed");
+      }
       if (data.fieldErrors) {
         setFieldErrors(data.fieldErrors);
       }
@@ -520,7 +538,16 @@ export function RequestCvModal({ onClose }: RequestCvModalProps) {
                     className="mt-0.5 h-4 w-4 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{t(messageKey)}</span>
+                  <span>
+                    {messageKey === "rateLimited"
+                      ? t("rateLimited", {
+                          minutes: Math.max(
+                            1,
+                            Math.ceil((retryAfterSeconds ?? 900) / 60)
+                          ),
+                        })
+                      : t(messageKey)}
+                  </span>
                 </div>
               )}
 

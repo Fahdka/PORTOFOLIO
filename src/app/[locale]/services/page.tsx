@@ -6,6 +6,7 @@ import { ScopeBuilder } from "@/components/services/scope-builder";
 import { SERVICES } from "@/data/services";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
+import { safeJsonLd } from "@/lib/sanitize";
 import { localize } from "@/types/portfolio";
 
 const SITE_URL = (
@@ -92,7 +93,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
     <div className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       <SmartLink

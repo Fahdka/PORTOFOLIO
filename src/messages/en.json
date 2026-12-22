@@ -256,9 +256,10 @@
       "successSent": "Message received. Thank you for reaching out—I will get back to you soon.",
       "validationError": "Please review the highlighted fields and try again.",
       "turnstileFailed": "Human verification failed. Please complete the challenge and retry.",
+      "rateLimited": "{minutes, plural, one {Too many messages sent from your connection. Please wait about # minute before trying again.} other {Too many messages sent from your connection. Please wait about # minutes before trying again.}}",
       "devNotConfigured": "Contact email service is not configured in this local environment yet. Set RESEND_API_KEY and CONTACT_RECEIVER_EMAIL in .env.local to enable delivery.",
       "serviceUnavailable": "The email service is temporarily unavailable. Please try Copy Email or WhatsApp.",
-      "sendFailed": "Could not deliver your message right now. Please try again shortly.",
+      "sendFailed": "Could not deliver your message right now. Please try again shortly, or reach out directly via Copy Email or WhatsApp.",
       "errors": {
         "nameMin": "Please enter at least 2 characters.",
         "emailInvalid": "Please enter a valid email address.",
@@ -503,9 +504,10 @@
     "done": "Close",
     "validationError": "Please review the highlighted fields and try again.",
     "turnstileFailed": "Human verification failed. Please complete the challenge and retry.",
+    "rateLimited": "{minutes, plural, one {Too many CV requests from your connection. Please wait about # minute before trying again.} other {Too many CV requests from your connection. Please wait about # minutes before trying again.}}",
     "devNotConfigured": "Email delivery is not configured in this local environment yet. Set RESEND_API_KEY and CONTACT_RECEIVER_EMAIL in .env.local.",
     "serviceUnavailable": "The CV request service is temporarily unavailable. Please reach out through the Contact form.",
-    "sendFailed": "Unable to send your request right now. Please try again shortly.",
+    "sendFailed": "Unable to send your request right now. Please try again shortly, or reach out directly via Direct Email or WhatsApp.",
     "errors": {
       "nameMin": "Please enter at least 2 characters.",
       "nameMax": "Name must be 100 characters or fewer.",

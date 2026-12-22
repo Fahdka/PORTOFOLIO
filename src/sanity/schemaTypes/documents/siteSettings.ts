@@ -202,6 +202,8 @@ export const siteSettings = defineType({
       title: "CV PDF — Bahasa Indonesia",
       type: "file",
       group: "cv",
+      description:
+        "Public Sanity CDN asset — upload ONLY a redacted CV (no personal phone number or home address), or leave empty so visitors use the verified Request Full CV flow.",
       options: { accept: ".pdf" },
     }),
     defineField({
@@ -209,6 +211,8 @@ export const siteSettings = defineType({
       title: "CV PDF — English",
       type: "file",
       group: "cv",
+      description:
+        "Public Sanity CDN asset — upload ONLY a redacted CV (no personal phone number or home address), or leave empty so visitors use the verified Request Full CV flow.",
       options: { accept: ".pdf" },
     }),
     defineField({

@@ -16,7 +16,11 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
-import { parseVideoEmbed } from "@/lib/media-embed";
+import {
+  buildFigmaEmbedUrl,
+  parseVideoEmbed,
+  sanitizeHttpUrl,
+} from "@/lib/media-embed";
 import { motionSprings } from "@/lib/motion";
 import {
   localize,
@@ -83,6 +87,8 @@ function VideoFacadeCard({
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
               className="h-full w-full border-0"
             />
           )
@@ -155,6 +161,9 @@ function AudioPlayerCard({
 
   const title = localize(item.title, locale);
   const caption = item.caption ? localize(item.caption, locale) : undefined;
+  const safeAudioUrl = sanitizeHttpUrl(item.audioUrl);
+
+  if (!safeAudioUrl) return null;
 
   const togglePlay = async () => {
     const audio = audioRef.current;
@@ -195,7 +204,7 @@ function AudioPlayerCard({
     <div className="border-border-subtle bg-surface/85 flex flex-col gap-4 rounded-2xl border p-5 backdrop-blur-sm md:col-span-2">
       <audio
         ref={audioRef}
-        src={item.audioUrl}
+        src={safeAudioUrl}
         preload="metadata"
         onLoadedMetadata={(event) => {
           setDuration(event.currentTarget.duration || 0);
@@ -297,16 +306,22 @@ function FigmaFacadeCard({
 
   const title = localize(item.title, locale);
   const caption = item.caption ? localize(item.caption, locale) : undefined;
+  const safeFigma =
+    buildFigmaEmbedUrl(item.shareUrl) ?? buildFigmaEmbedUrl(item.embedUrl);
+
+  if (!safeFigma) return null;
 
   return (
     <figure className="border-border-subtle bg-surface/85 overflow-hidden rounded-2xl border backdrop-blur-sm md:col-span-2">
       {loaded ? (
         <div className="bg-canvas relative aspect-[16/10] w-full">
           <iframe
-            src={item.embedUrl}
+            src={safeFigma.embedUrl}
             title={title}
             allowFullScreen
             loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"
             className="h-full w-full border-0"
           />
         </div>
@@ -337,7 +352,7 @@ function FigmaFacadeCard({
               <span>{t("figmaLoad")}</span>
             </button>
             <a
-              href={item.shareUrl}
+              href={safeFigma.shareUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="pointer"
@@ -369,7 +384,7 @@ function FigmaFacadeCard({
             </button>
           )}
           <a
-            href={item.shareUrl}
+            href={safeFigma.shareUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-gold-text inline-flex items-center gap-1 font-sans text-xs font-medium hover:underline"

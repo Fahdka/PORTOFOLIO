@@ -9,6 +9,7 @@ import {
   buildHeadingIdMap,
   extractBlockPlainText,
 } from "@/lib/blog-utils";
+import { escapeHtml, sanitizeLinkHref } from "@/lib/sanitize";
 import type {
   BlogPortableTextNode,
   PortableTextCodeBlock,
@@ -131,7 +132,7 @@ export function PortableTextRenderer({
       ),
       link: ({ children, value }) => {
         const def = value as PortableTextMarkDef | undefined;
-        const href = def?.href ?? "#";
+        const href = sanitizeLinkHref(def?.href);
         const isExternal =
           Boolean(def?.openInNewTab) ||
           href.startsWith("http://") ||
@@ -152,10 +153,9 @@ export function PortableTextRenderer({
     types: {
       codeBlock: ({ value }) => {
         const block = value as PortableTextCodeBlock;
-        const html = highlightedCodeMap[block._key] ?? `<pre class="shiki"><code>${block.code
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;")}</code></pre>`;
+        const html =
+          highlightedCodeMap[block._key] ??
+          `<pre class="shiki"><code>${escapeHtml(block.code)}</code></pre>`;
         return (
           <CodeBlock
             code={block.code}

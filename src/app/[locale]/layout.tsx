@@ -17,6 +17,8 @@ import { CustomCursor } from "@/components/motion/custom-cursor";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { TapBloom } from "@/components/motion/tap-bloom";
 import { getBlogPosts, getProjects, getSiteSettings } from "@/lib/content";
+import { sanitizeHttpUrl } from "@/lib/media-embed";
+import { safeJsonLd } from "@/lib/sanitize";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import {
@@ -139,15 +141,17 @@ export default async function LocaleLayout({
     locale === "id"
       ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
       : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
-  const publicCvUrl =
-    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
+  const publicCvUrl = sanitizeHttpUrl(rawCvUrl);
 
-  const emailAt = siteSettings.publicEmail?.indexOf("@") ?? -1;
+  const emailAt = siteSettings.showPublicEmail
+    ? (siteSettings.publicEmail?.indexOf("@") ?? -1)
+    : -1;
   const emailLocal =
-    siteSettings.publicEmail && emailAt > 0
+    siteSettings.showPublicEmail && siteSettings.publicEmail && emailAt > 0
       ? siteSettings.publicEmail.slice(0, emailAt)
       : undefined;
   const emailDomain =
+    siteSettings.showPublicEmail &&
     siteSettings.publicEmail &&
     emailAt > 0 &&
     emailAt < siteSettings.publicEmail.length - 1
@@ -191,7 +195,7 @@ export default async function LocaleLayout({
       <body className="antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
         <NextIntlClientProvider>
           <ThemeProvider
@@ -207,6 +211,7 @@ export default async function LocaleLayout({
                     projects={commandProjects}
                     posts={commandPosts}
                     showWhatsapp={showWhatsapp}
+                    showPublicEmail={siteSettings.showPublicEmail}
                     showCvButton={siteSettings.showCvButton}
                     publicCvUrl={publicCvUrl}
                     emailLocal={emailLocal}

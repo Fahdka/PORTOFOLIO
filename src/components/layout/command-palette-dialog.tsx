@@ -41,6 +41,7 @@ type CommandPaletteDialogProps = {
   projects: readonly CommandProjectItem[];
   posts: readonly CommandPostItem[];
   showWhatsapp: boolean;
+  showPublicEmail: boolean;
   showCvButton: boolean;
   publicCvUrl: string | null;
   emailLocal?: string;
@@ -65,6 +66,7 @@ export function CommandPaletteDialog({
   projects,
   posts,
   showWhatsapp,
+  showPublicEmail,
   showCvButton,
   publicCvUrl,
   emailLocal,
@@ -535,32 +537,34 @@ export function CommandPaletteDialog({
                 </span>
               </Command.Item>
 
-              <Command.Item
-                value={`${t("actions.copyEmail")} copy salin email mail`}
-                onSelect={() => {
-                  void handleCopyEmail();
-                }}
-                className={ITEM_CLASS}
-              >
-                <span className="flex items-center gap-2.5">
-                  {copiedEmail ? (
-                    <Check
-                      className="h-4 w-4 text-emerald-500"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Copy className="text-muted h-4 w-4" aria-hidden="true" />
-                  )}
-                  <span>
-                    {copiedEmail
-                      ? t("actions.emailCopied")
-                      : t("actions.copyEmail")}
+              {showPublicEmail && (
+                <Command.Item
+                  value={`${t("actions.copyEmail")} copy salin email mail`}
+                  onSelect={() => {
+                    void handleCopyEmail();
+                  }}
+                  className={ITEM_CLASS}
+                >
+                  <span className="flex items-center gap-2.5">
+                    {copiedEmail ? (
+                      <Check
+                        className="h-4 w-4 text-emerald-500"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Copy className="text-muted h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>
+                      {copiedEmail
+                        ? t("actions.emailCopied")
+                        : t("actions.copyEmail")}
+                    </span>
                   </span>
-                </span>
-                <span className="text-muted font-sans text-[11px]">
-                  {t("badges.clipboard")}
-                </span>
-              </Command.Item>
+                  <span className="text-muted font-sans text-[11px]">
+                    {t("badges.clipboard")}
+                  </span>
+                </Command.Item>
+              )}
 
               {showWhatsapp && (
                 <Command.Item

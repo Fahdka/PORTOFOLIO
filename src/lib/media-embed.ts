@@ -1,18 +1,56 @@
-export function sanitizeHttpUrl(
+const YOUTUBE_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com",
+]);
+
+const VIMEO_HOSTS = new Set(["vimeo.com", "www.vimeo.com"]);
+const LOOM_HOSTS = new Set(["loom.com", "www.loom.com"]);
+const FIGMA_HOSTS = new Set(["figma.com", "www.figma.com", "embed.figma.com"]);
+
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+const VIMEO_ID_RE = /^\d+$/;
+const LOOM_ID_RE = /^[a-f0-9]+$/i;
+
+/**
+ * Strictly parse an HTTP/HTTPS URL while rejecting `javascript:`, `data:`, `vbscript:`,
+ * control characters, and embedded credentials (`user:pass@host`).
+ */
+export function parseSafeHttpUrl(
   raw: string | null | undefined
-): string | null {
+): URL | null {
   const trimmed = raw?.trim();
   if (!trimmed) return null;
+
+  // Reject ASCII control characters that can confuse URL parsers or headers
+  if (/[\u0000-\u001F\u007F]/.test(trimmed)) {
+    return null;
+  }
 
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
       return null;
     }
-    return parsed.toString();
+    if (parsed.username || parsed.password) {
+      return null;
+    }
+    if (!parsed.hostname) {
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
+}
+
+export function sanitizeHttpUrl(
+  raw: string | null | undefined
+): string | null {
+  const parsed = parseSafeHttpUrl(raw);
+  return parsed ? parsed.toString() : null;
 }
 
 export type ParsedVideoEmbed = {
@@ -20,20 +58,9 @@ export type ParsedVideoEmbed = {
   embedUrl: string;
 };
 
-const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
-const VIMEO_ID_RE = /^\d+$/;
-const LOOM_ID_RE = /^[a-f0-9]+$/i;
-
 export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
-  const safeUrl = sanitizeHttpUrl(rawUrl);
-  if (!safeUrl) return null;
-
-  let parsed: URL;
-  try {
-    parsed = new URL(safeUrl);
-  } catch {
-    return null;
-  }
+  const parsed = parseSafeHttpUrl(rawUrl);
+  if (!parsed) return null;
 
   const host = parsed.hostname.toLowerCase();
   const segments = parsed.pathname.split("/").filter(Boolean);
@@ -49,13 +76,7 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
     return null;
   }
 
-  if (
-    host === "youtube.com" ||
-    host === "www.youtube.com" ||
-    host === "m.youtube.com" ||
-    host === "youtube-nocookie.com" ||
-    host === "www.youtube-nocookie.com"
-  ) {
+  if (YOUTUBE_HOSTS.has(host)) {
     let id = "";
     if (parsed.pathname === "/watch") {
       id = parsed.searchParams.get("v") ?? "";
@@ -77,7 +98,7 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
     return null;
   }
 
-  if (host === "vimeo.com" || host === "www.vimeo.com") {
+  if (VIMEO_HOSTS.has(host)) {
     const candidate = segments[segments.length - 1] ?? "";
     if (VIMEO_ID_RE.test(candidate)) {
       return {
@@ -99,7 +120,7 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
     return null;
   }
 
-  if (host === "loom.com" || host === "www.loom.com") {
+  if (LOOM_HOSTS.has(host)) {
     if (
       (segments[0] === "share" || segments[0] === "embed") &&
       segments[1] &&
@@ -115,14 +136,15 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
 
   const lowerPath = parsed.pathname.toLowerCase();
   if (
-    lowerPath.endsWith(".mp4") ||
-    lowerPath.endsWith(".webm") ||
-    lowerPath.endsWith(".ogg") ||
-    host === "cdn.sanity.io"
+    parsed.protocol === "https:" &&
+    (lowerPath.endsWith(".mp4") ||
+      lowerPath.endsWith(".webm") ||
+      lowerPath.endsWith(".ogg") ||
+      host === "cdn.sanity.io")
   ) {
     return {
       provider: "direct",
-      embedUrl: safeUrl,
+      embedUrl: parsed.toString(),
     };
   }
 
@@ -132,30 +154,36 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed | null {
 export function buildFigmaEmbedUrl(
   rawUrl: string | null | undefined
 ): { shareUrl: string; embedUrl: string } | null {
-  const safeUrl = sanitizeHttpUrl(rawUrl);
-  if (!safeUrl) return null;
-
-  let parsed: URL;
-  try {
-    parsed = new URL(safeUrl);
-  } catch {
-    return null;
-  }
+  const parsed = parseSafeHttpUrl(rawUrl);
+  if (!parsed) return null;
 
   const host = parsed.hostname.toLowerCase();
-  if (host !== "figma.com" && host !== "www.figma.com") {
+  if (!FIGMA_HOSTS.has(host)) {
     return null;
   }
 
-  if (parsed.pathname.startsWith("/embed")) {
+  if (host === "embed.figma.com") {
+    if (!parsed.pathname || parsed.pathname === "/") {
+      return null;
+    }
+    const embedUrl = `https://embed.figma.com${parsed.pathname}${parsed.search}`;
     return {
-      shareUrl: safeUrl,
-      embedUrl: safeUrl,
+      shareUrl: `${embedUrl}${parsed.hash}`,
+      embedUrl,
+    };
+  }
+
+  const canonicalShareUrl = `https://www.figma.com${parsed.pathname}${parsed.search}${parsed.hash}`;
+
+  if (parsed.pathname === "/embed" || parsed.pathname.startsWith("/embed/")) {
+    return {
+      shareUrl: canonicalShareUrl,
+      embedUrl: `https://www.figma.com${parsed.pathname}${parsed.search}`,
     };
   }
 
   return {
-    shareUrl: safeUrl,
-    embedUrl: `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(safeUrl)}`,
+    shareUrl: canonicalShareUrl,
+    embedUrl: `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(canonicalShareUrl)}`,
   };
 }

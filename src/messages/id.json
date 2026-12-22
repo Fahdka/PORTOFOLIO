@@ -256,9 +256,10 @@
       "successSent": "Pesan diterima. Terima kasih telah menghubungi—saya akan segera membalas.",
       "validationError": "Mohon periksa kembali kolom yang ditandai lalu coba lagi.",
       "turnstileFailed": "Verifikasi keamanan gagal. Silakan selesaikan tantangan dan coba lagi.",
+      "rateLimited": "Terlalu banyak pengiriman pesan dari koneksi Anda. Mohon tunggu sekitar {minutes} menit sebelum mencoba lagi.",
       "devNotConfigured": "Layanan email kontak belum dikonfigurasi di environment lokal ini. Isi RESEND_API_KEY dan CONTACT_RECEIVER_EMAIL pada .env.local untuk mengaktifkan pengiriman.",
       "serviceUnavailable": "Layanan email sementara tidak tersedia. Silakan gunakan tombol Salin Email atau WhatsApp.",
-      "sendFailed": "Pesan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi.",
+      "sendFailed": "Pesan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi, atau hubungi langsung melalui Salin Email atau WhatsApp.",
       "errors": {
         "nameMin": "Masukkan minimal 2 karakter.",
         "emailInvalid": "Masukkan alamat email yang valid.",
@@ -503,9 +504,10 @@
     "done": "Tutup",
     "validationError": "Mohon periksa kembali kolom yang ditandai lalu coba lagi.",
     "turnstileFailed": "Verifikasi keamanan gagal. Silakan selesaikan tantangan dan coba lagi.",
+    "rateLimited": "Terlalu banyak permintaan akses CV dari koneksi Anda. Mohon tunggu sekitar {minutes} menit sebelum mencoba lagi.",
     "devNotConfigured": "Layanan email belum dikonfigurasi di environment lokal ini. Isi RESEND_API_KEY dan CONTACT_RECEIVER_EMAIL pada .env.local.",
     "serviceUnavailable": "Layanan permintaan CV sementara tidak tersedia. Silakan hubungi melalui formulir Kontak.",
-    "sendFailed": "Permintaan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi.",
+    "sendFailed": "Permintaan belum dapat dikirim saat ini. Silakan coba beberapa saat lagi, atau hubungi langsung melalui Email Langsung atau WhatsApp.",
     "errors": {
       "nameMin": "Masukkan minimal 2 karakter.",
       "nameMax": "Nama maksimal 100 karakter.",

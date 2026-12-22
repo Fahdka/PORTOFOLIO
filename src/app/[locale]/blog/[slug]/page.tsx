@@ -18,6 +18,7 @@ import {
   getRelatedBlogPosts,
 } from "@/lib/content";
 import { highlightBlocksCodeMap } from "@/lib/shiki";
+import { safeJsonLd } from "@/lib/sanitize";
 import { localize } from "@/types/portfolio";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fahdka.my.id";
@@ -139,7 +140,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
     <article className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       <SmartLink

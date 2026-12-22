@@ -356,7 +356,16 @@ export function ContactForm() {
                 aria-hidden="true"
               />
             )}
-            <span>{t(state.messageKey)}</span>
+            <span>
+              {state.messageKey === "rateLimited"
+                ? t("rateLimited", {
+                    minutes: Math.max(
+                      1,
+                      Math.ceil((state.retryAfterSeconds ?? 900) / 60)
+                    ),
+                  })
+                : t(state.messageKey)}
+            </span>
           </div>
         )}
 

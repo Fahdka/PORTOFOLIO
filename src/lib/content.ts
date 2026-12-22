@@ -538,7 +538,7 @@ function mapSocialLinks(
   const mapped: SocialLink[] = [];
 
   for (const raw of rawLinks) {
-    const url = nonEmptyString(raw?.url);
+    const url = sanitizeHttpUrl(raw?.url);
     const label = nonEmptyString(raw?.label);
     const handle = nonEmptyString(raw?.handle);
     if (!url || !label || !handle) continue;
@@ -936,8 +936,14 @@ function mapProject(raw: NonNullable<RawProject>): ProjectCaseStudy | null {
     deploymentNote:
       resolveOptionalLocalized(raw.deploymentNote) ??
       localFallback?.deploymentNote,
-    liveUrl: nonEmptyString(raw.liveUrl) ?? localFallback?.liveUrl,
-    repoUrl: nonEmptyString(raw.repoUrl) ?? localFallback?.repoUrl,
+    liveUrl:
+      sanitizeHttpUrl(raw.liveUrl) ??
+      sanitizeHttpUrl(localFallback?.liveUrl) ??
+      undefined,
+    repoUrl:
+      sanitizeHttpUrl(raw.repoUrl) ??
+      sanitizeHttpUrl(localFallback?.repoUrl) ??
+      undefined,
     isPrivateRepo:
       typeof raw.isPrivateRepo === "boolean"
         ? raw.isPrivateRepo
@@ -1050,7 +1056,7 @@ function mapCertification(
         }
       : undefined,
     certificateImage,
-    credentialUrl: nonEmptyString(raw.credentialUrl),
+    credentialUrl: sanitizeHttpUrl(raw.credentialUrl) ?? undefined,
     credentialId: nonEmptyString(raw.credentialId),
     summary: resolveLocalized(raw.summary, {
       en: "",

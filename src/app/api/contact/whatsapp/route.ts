@@ -6,19 +6,38 @@ import {
 } from "@/data/services";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
+import { buildRateLimitHeaders, checkRateLimit } from "@/lib/rate-limit";
+import { stripControlChars } from "@/lib/sanitize";
 import { localize } from "@/types/portfolio";
 
 const MAX_TOPICS = 4;
 const MAX_NOTE_LENGTH = 140;
 const MAX_MESSAGE_LENGTH = 600;
+const VALID_PHONE_RE = /^\d{7,15}$/;
+const ALLOWED_QUERY_PARAMS = new Set([
+  "context",
+  "topics",
+  "stage",
+  "timeline",
+  "note",
+  "locale",
+]);
+
+function extractAllowedParams(source: URLSearchParams): URLSearchParams {
+  const filtered = new URLSearchParams();
+  for (const key of ALLOWED_QUERY_PARAMS) {
+    const value = source.get(key);
+    if (value !== null) {
+      filtered.set(key, value);
+    }
+  }
+  return filtered;
+}
 
 function sanitizeNote(raw: string | null): string {
   if (!raw) return "";
-  return raw
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
+  return stripControlChars(raw)
     .replace(/[<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
     .slice(0, MAX_NOTE_LENGTH);
 }
 
@@ -27,10 +46,20 @@ function buildContextualMessage(
   locale: AppLocale,
   fallbackMessage: string
 ): string {
-  const contextParam = searchParams.get("context")?.trim().toLowerCase();
-  const rawTopics = searchParams.get("topics") ?? "";
-  const rawStage = searchParams.get("stage")?.trim() ?? "";
-  const rawTimeline = searchParams.get("timeline")?.trim() ?? "";
+  const safeFallback = stripControlChars(fallbackMessage, {
+    preserveNewlines: true,
+  }).slice(0, MAX_MESSAGE_LENGTH);
+
+  const contextParam = stripControlChars(
+    searchParams.get("context") ?? ""
+  ).toLowerCase();
+  const rawTopics = stripControlChars(searchParams.get("topics") ?? "");
+  const rawStage = stripControlChars(
+    searchParams.get("stage") ?? ""
+  ).toLowerCase();
+  const rawTimeline = stripControlChars(
+    searchParams.get("timeline") ?? ""
+  ).toLowerCase();
   const cleanNote = sanitizeNote(searchParams.get("note"));
 
   const topicLabels: string[] = [];
@@ -42,12 +71,12 @@ function buildContextualMessage(
     const service = findServiceById(id);
     if (!service) continue;
     seenIds.add(id);
-    topicLabels.push(localize(service.title, locale));
+    topicLabels.push(stripControlChars(localize(service.title, locale)));
     if (topicLabels.length >= MAX_TOPICS) break;
   }
 
-  const stage = findStageById(rawStage.toLowerCase());
-  const timeline = findTimelineById(rawTimeline.toLowerCase());
+  const stage = findStageById(rawStage);
+  const timeline = findTimelineById(rawTimeline);
 
   const hasContextualData =
     contextParam === "services" ||
@@ -56,7 +85,7 @@ function buildContextualMessage(
     Boolean(timeline);
 
   if (!hasContextualData) {
-    return fallbackMessage;
+    return safeFallback;
   }
 
   const lines: string[] = [
@@ -72,12 +101,12 @@ function buildContextualMessage(
   }
   if (stage) {
     lines.push(
-      `${locale === "id" ? "Tahap" : "Stage"}: ${localize(stage.label, locale)}`
+      `${locale === "id" ? "Tahap" : "Stage"}: ${stripControlChars(localize(stage.label, locale))}`
     );
   }
   if (timeline) {
     lines.push(
-      `${locale === "id" ? "Timeline" : "Timeline"}: ${localize(timeline.label, locale)}`
+      `${locale === "id" ? "Timeline" : "Timeline"}: ${stripControlChars(localize(timeline.label, locale))}`
     );
   }
   if (cleanNote) {
@@ -88,6 +117,25 @@ function buildContextualMessage(
 }
 
 export async function GET(request: NextRequest) {
+  const rateLimit = await checkRateLimit("whatsapp", request.headers);
+  const responseHeaders = {
+    "Cache-Control": "no-store",
+    ...buildRateLimitHeaders(rateLimit),
+  };
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      {
+        error: "Too many WhatsApp redirect requests. Please try again later.",
+        retryAfterSeconds: rateLimit.retryAfterSeconds,
+      },
+      {
+        status: 429,
+        headers: responseHeaders,
+      }
+    );
+  }
+
   const siteSettings = await getSiteSettings();
   const isEnabled =
     siteSettings.showWhatsappButton &&
@@ -95,31 +143,48 @@ export async function GET(request: NextRequest) {
   const rawNumber = process.env.WHATSAPP_NUMBER ?? "";
   const sanitizedNumber = rawNumber.replace(/\D/g, "");
 
-  if (!isEnabled || !sanitizedNumber) {
+  if (!isEnabled || !VALID_PHONE_RE.test(sanitizedNumber)) {
     return NextResponse.json(
       {
         error: "WhatsApp direct link is currently unavailable.",
       },
       {
         status: 503,
-        headers: { "Cache-Control": "no-store" },
+        headers: responseHeaders,
       }
     );
   }
 
-  const localeParam = request.nextUrl.searchParams.get("locale");
+  const allowedParams = extractAllowedParams(request.nextUrl.searchParams);
+  const localeParam = allowedParams.get("locale");
   const locale: AppLocale = localeParam === "id" ? "id" : "en";
   const prefilledMessage = buildContextualMessage(
-    request.nextUrl.searchParams,
+    allowedParams,
     locale,
     siteSettings.whatsappDefaultMessage[locale]
   );
 
+  // Target redirect is strictly pinned to https://wa.me/<sanitizedServerPhone>
   const destination = new URL(`https://wa.me/${sanitizedNumber}`);
   destination.searchParams.set("text", prefilledMessage);
 
+  if (
+    destination.origin !== "https://wa.me" ||
+    destination.pathname !== `/${sanitizedNumber}`
+  ) {
+    return NextResponse.json(
+      {
+        error: "Unable to construct verified WhatsApp redirect.",
+      },
+      {
+        status: 500,
+        headers: responseHeaders,
+      }
+    );
+  }
+
   return NextResponse.redirect(destination, {
     status: 302,
-    headers: { "Cache-Control": "no-store" },
+    headers: responseHeaders,
   });
 }

@@ -25,6 +25,8 @@ export const post = defineType({
       name: "status",
       title: "Status",
       type: "string",
+      description:
+        "Note: Setting status to 'Draft' while published only hides this article in the Next.js UI—the document remains readable via Sanity's public API. Use Sanity Studio's native Unpublish / Draft state for private drafts.",
       options: {
         list: [
           { title: "Draft", value: "draft" },

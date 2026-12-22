@@ -6,6 +6,7 @@ import { RequestCvButton } from "@/components/cv/request-cv-button";
 import { EditorialHeading, SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
+import { sanitizeHttpUrl } from "@/lib/media-embed";
 
 type ContactProps = {
   locale: AppLocale;
@@ -36,18 +37,13 @@ export async function Contact({ locale }: ContactProps) {
 
   const emailParts = splitEmailParts(siteSettings.publicEmail);
 
-  const rawCvUrl =
-    locale === "id"
-      ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
-      : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
+  const safeCvIdUrl = sanitizeHttpUrl(siteSettings.cvFileIdUrl);
+  const safeCvEnUrl = sanitizeHttpUrl(siteSettings.cvFileEnUrl);
   const primaryCvUrl =
-    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
-  const hasBothCvs = Boolean(
-    siteSettings.cvFileIdUrl &&
-      siteSettings.cvFileEnUrl &&
-      /^https?:\/\//i.test(siteSettings.cvFileIdUrl) &&
-      /^https?:\/\//i.test(siteSettings.cvFileEnUrl)
-  );
+    locale === "id"
+      ? (safeCvIdUrl ?? safeCvEnUrl)
+      : (safeCvEnUrl ?? safeCvIdUrl);
+  const hasBothCvs = Boolean(safeCvIdUrl && safeCvEnUrl);
 
   return (
     <section
@@ -123,8 +119,8 @@ export async function Contact({ locale }: ContactProps) {
                       <a
                         href={
                           locale === "id"
-                            ? (siteSettings.cvFileEnUrl ?? "#")
-                            : (siteSettings.cvFileIdUrl ?? "#")
+                            ? (safeCvEnUrl ?? "#")
+                            : (safeCvIdUrl ?? "#")
                         }
                         target="_blank"
                         rel="noopener noreferrer"

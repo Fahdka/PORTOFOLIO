@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { codeToHtml, type BundledLanguage } from "shiki";
+import { escapeHtml } from "@/lib/sanitize";
 import type { BlogPortableTextNode } from "@/types/portfolio";
 
 const ALLOWED_LANGUAGES: Readonly<Record<string, BundledLanguage>> = {
@@ -23,15 +24,6 @@ const ALLOWED_LANGUAGES: Readonly<Record<string, BundledLanguage>> = {
   python: "python",
   py: "python",
 };
-
-function escapeHtml(raw: string): string {
-  return raw
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 function resolveLanguage(language?: string): BundledLanguage | "text" {
   if (!language) return "text";
