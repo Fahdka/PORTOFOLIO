@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
+const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
+
 type SectionRevealProps = {
   children: ReactNode;
   className?: string;
@@ -22,13 +24,47 @@ export function SectionReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px -30px 0px" }}
+      initial={{ opacity: 0, y: 28, scale: 0.975 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -36px 0px" }}
       transition={{
-        duration: 0.38,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.55,
+        ease: REVEAL_EASE,
         delay,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+type StaggerItemProps = {
+  children: ReactNode;
+  index?: number;
+  className?: string;
+};
+
+export function StaggerItem({
+  children,
+  index = 0,
+  className,
+}: StaggerItemProps) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 28, scale: 0.975 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -24px 0px" }}
+      transition={{
+        duration: 0.55,
+        ease: REVEAL_EASE,
+        delay: index * 0.075,
       }}
       className={className}
     >
@@ -55,15 +91,15 @@ export function MaskedHeading({
   }
 
   return (
-    <h2 className={`overflow-hidden ${className ?? ""}`}>
+    <h2 className={`overflow-hidden pb-1 ${className ?? ""}`}>
       <motion.span
         className="block will-change-transform"
         initial={{ y: "105%" }}
         whileInView={{ y: "0%" }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{
-          duration: 0.42,
-          ease: [0.22, 1, 0.36, 1],
+          duration: 0.55,
+          ease: REVEAL_EASE,
           delay,
         }}
       >

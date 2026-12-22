@@ -13,6 +13,7 @@ import {
   Database,
   Download,
   FlaskConical,
+  Gamepad2,
   Home,
   Languages,
   Layers,
@@ -31,6 +32,7 @@ import { useCvModal } from "@/components/cv/cv-modal-context";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useSmartNavigation } from "@/lib/navigation";
+import { useIsMacOs } from "@/lib/use-os-shortcut";
 import { useIsCompactViewport } from "@/lib/use-pointer-capability";
 import type { CommandPostItem, CommandProjectItem } from "@/types/portfolio";
 
@@ -79,12 +81,14 @@ export function CommandPaletteDialog({
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
   const isCompactViewport = useIsCompactViewport();
+  const isMacOs = useIsMacOs();
   const inputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const isDark = hydrated ? resolvedTheme !== "light" : true;
   const nextLocale: AppLocale = locale === "en" ? "id" : "en";
+  const toggleShortcutLabel = isMacOs ? "⌘K" : "Ctrl+K";
 
   // Dedicated scroll-lock effect including Lenis stop/start
   useEffect(() => {
@@ -180,6 +184,18 @@ export function CommandPaletteDialog({
     });
   };
 
+  const handleOpenSignalCatch = () => {
+    lenis?.start();
+    onClose();
+    if (pathname === "/lab") {
+      window.dispatchEvent(
+        new CustomEvent("fahdka:lab-tab", { detail: "game" })
+      );
+      return;
+    }
+    smartNavigate("/lab?tab=game");
+  };
+
   const handleOpenStudio = () => {
     lenis?.start();
     onClose();
@@ -256,7 +272,9 @@ export function CommandPaletteDialog({
                   <Home className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.home")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">/</span>
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
+                </span>
               </Command.Item>
 
               <Command.Item
@@ -268,8 +286,8 @@ export function CommandPaletteDialog({
                   <User className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.about")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /#about
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.section")}
                 </span>
               </Command.Item>
 
@@ -282,8 +300,8 @@ export function CommandPaletteDialog({
                   <Layers className="text-gold-text h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.services")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /services
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
                 </span>
               </Command.Item>
 
@@ -296,8 +314,8 @@ export function CommandPaletteDialog({
                   <Briefcase className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.projects")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /projects
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
                 </span>
               </Command.Item>
 
@@ -310,7 +328,9 @@ export function CommandPaletteDialog({
                   <BookOpen className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.blog")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">/blog</span>
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
+                </span>
               </Command.Item>
 
               <Command.Item
@@ -325,7 +345,26 @@ export function CommandPaletteDialog({
                   />
                   <span>{t("pages.lab")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">/lab</span>
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.signalCatch")} game mini-game signal catch play main lab refleks`}
+                onSelect={handleOpenSignalCatch}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Gamepad2
+                    className="text-gold-text h-4 w-4"
+                    aria-hidden="true"
+                  />
+                  <span>{t("pages.signalCatch")}</span>
+                </span>
+                <span className="text-gold-text font-sans text-[11px] font-medium">
+                  {t("badges.game")}
+                </span>
               </Command.Item>
 
               <Command.Item
@@ -337,8 +376,8 @@ export function CommandPaletteDialog({
                   <Award className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.certifications")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /certifications
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.page")}
                 </span>
               </Command.Item>
 
@@ -351,8 +390,8 @@ export function CommandPaletteDialog({
                   <Mail className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("pages.contact")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /#contact
+                <span className="text-muted font-sans text-[11px]">
+                  {t("badges.section")}
                 </span>
               </Command.Item>
             </Command.Group>
@@ -410,7 +449,7 @@ export function CommandPaletteDialog({
                         />
                         <span className="truncate">{post.title}</span>
                       </span>
-                      <span className="text-muted hidden shrink-0 font-mono text-[10px] sm:inline">
+                      <span className="text-muted font-display hidden shrink-0 text-[11px] font-semibold tabular-nums tracking-tight sm:inline">
                         {post.readingTime}m
                       </span>
                     </Command.Item>
@@ -467,7 +506,7 @@ export function CommandPaletteDialog({
                   />
                   <span>{t("actions.switchLanguage")}</span>
                 </span>
-                <span className="border-border-subtle bg-canvas/80 text-gold-text rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                <span className="border-border-subtle bg-canvas/80 text-gold-text rounded border px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase">
                   {locale} → {nextLocale}
                 </span>
               </Command.Item>
@@ -536,7 +575,7 @@ export function CommandPaletteDialog({
                     />
                     <span>{t("actions.whatsapp")}</span>
                   </span>
-                  <span className="text-muted font-mono text-[10px]">
+                  <span className="text-muted font-sans text-[11px]">
                     WhatsApp
                   </span>
                 </Command.Item>
@@ -551,8 +590,8 @@ export function CommandPaletteDialog({
                   <Database className="text-muted h-4 w-4" aria-hidden="true" />
                   <span>{t("actions.studio")}</span>
                 </span>
-                <span className="text-muted font-mono text-[10px]">
-                  /studio
+                <span className="text-muted font-sans text-[11px]">
+                  CMS
                 </span>
               </Command.Item>
             </Command.Group>
@@ -562,19 +601,31 @@ export function CommandPaletteDialog({
           <div className="border-border-subtle bg-canvas/70 text-muted hidden flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-sans text-[11px] md:can-hover:flex">
             <div className="flex items-center gap-3">
               <span>
-                <kbd className="font-mono text-[10px]">↑↓</kbd>{" "}
+                <kbd className="border-border-subtle bg-surface/80 rounded border px-1.5 py-0.5 font-sans text-[10px] font-semibold">
+                  {toggleShortcutLabel}
+                </kbd>{" "}
+                {t("hints.toggle")}
+              </span>
+              <span>
+                <kbd className="border-border-subtle bg-surface/80 rounded border px-1.5 py-0.5 font-sans text-[10px] font-semibold">
+                  ↑↓
+                </kbd>{" "}
                 {t("hints.navigate")}
               </span>
               <span>
-                <kbd className="font-mono text-[10px]">↵</kbd>{" "}
+                <kbd className="border-border-subtle bg-surface/80 rounded border px-1.5 py-0.5 font-sans text-[10px] font-semibold">
+                  ↵
+                </kbd>{" "}
                 {t("hints.select")}
               </span>
               <span>
-                <kbd className="font-mono text-[10px]">ESC</kbd>{" "}
+                <kbd className="border-border-subtle bg-surface/80 rounded border px-1.5 py-0.5 font-sans text-[10px] font-semibold">
+                  ESC
+                </kbd>{" "}
                 {t("hints.close")}
               </span>
             </div>
-            <span className="text-gold-text hidden font-medium sm:inline">
+            <span className="text-gold-text font-display hidden font-bold tracking-tight sm:inline">
               fahdka.
             </span>
           </div>

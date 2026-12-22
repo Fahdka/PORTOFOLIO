@@ -173,7 +173,7 @@ export function CertificateLightbox({
                   <dt className="text-muted font-sans text-[11px] font-medium">
                     {t("issued")}
                   </dt>
-                  <dd className="text-foreground mt-1 font-mono text-sm font-medium">
+                  <dd className="text-foreground font-display mt-1 text-sm font-semibold tabular-nums tracking-tight">
                     {localize(certification.issueDate, locale)}
                   </dd>
                 </div>

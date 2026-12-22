@@ -57,7 +57,7 @@ function PointerSpotlight() {
       const goldDots = goldDotsRef.current;
 
       if (orb) {
-        orb.style.transform = `translate3d(${nextX - 340}px, ${nextY - 340}px, 0)`;
+        orb.style.transform = `translate3d(${nextX - 410}px, ${nextY - 410}px, 0)`;
         orb.style.opacity = isVisible ? "1" : "0";
       }
 
@@ -114,10 +114,10 @@ function PointerSpotlight() {
     <>
       <div
         ref={orbRef}
-        className="pointer-events-none fixed top-0 left-0 h-[680px] w-[680px] rounded-full opacity-0 transition-opacity duration-300 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 h-[820px] w-[820px] rounded-full opacity-0 transition-opacity duration-300 will-change-transform"
         style={{
           background: "var(--spotlight-wash)",
-          transform: "translate3d(-760px, -760px, 0)",
+          transform: "translate3d(-900px, -900px, 0)",
         }}
       />
       {/* Crisp Sapphire Blue illuminated micro-dots */}
@@ -126,9 +126,9 @@ function PointerSpotlight() {
         className="bg-micro-dot-matrix-lit-blue absolute inset-0 opacity-0 transition-opacity duration-200"
         style={{
           maskImage:
-            "radial-gradient(250px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.45) 48%, transparent 100%)",
+            "radial-gradient(320px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.62) 52%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(250px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.45) 48%, transparent 100%)",
+            "radial-gradient(320px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.62) 52%, transparent 100%)",
         }}
       />
       {/* Tight Champagne Gold center glint */}
@@ -137,9 +137,9 @@ function PointerSpotlight() {
         className="bg-micro-dot-matrix-lit-gold absolute inset-0 opacity-0 transition-opacity duration-200"
         style={{
           maskImage:
-            "radial-gradient(115px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, transparent 100%)",
+            "radial-gradient(150px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(115px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, transparent 100%)",
+            "radial-gradient(150px circle at var(--spot-x, -480px) var(--spot-y, -480px), #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%)",
         }}
       />
     </>

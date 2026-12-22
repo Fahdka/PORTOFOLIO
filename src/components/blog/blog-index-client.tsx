@@ -186,7 +186,7 @@ export function BlogIndexClient({
                   </div>
 
                   <div className="border-border-subtle flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-                    <div className="text-muted flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                    <div className="text-muted font-display flex flex-wrap items-center gap-3 text-[11px] font-medium tabular-nums tracking-tight">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                         <time dateTime={post.publishedAt}>

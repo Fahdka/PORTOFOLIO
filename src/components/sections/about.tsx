@@ -37,19 +37,20 @@ export async function About({ locale }: AboutProps) {
   const coreGroups = skillGroups.filter((g) => g.tier === "core");
   const exploringGroups = skillGroups.filter((g) => g.tier === "exploring");
   const bioParagraphs = localize(siteSettings.aboutBio, locale);
-  const bioSummary = bioParagraphs.join(" ");
+  const bioSummary =
+    bioParagraphs.length > 1 ? bioParagraphs[1] : (bioParagraphs[0] ?? "");
 
   return (
     <section
       id="about"
-      className="mx-auto max-w-6xl scroll-mt-7 px-4 py-20 sm:scroll-mt-3 sm:px-6 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
     >
       <SectionReveal>
-        <div className="mb-10 space-y-2.5">
+        <div className="mb-8 space-y-2.5 sm:mb-10">
           <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
             {t("heading")}
           </MaskedHeading>
         </div>

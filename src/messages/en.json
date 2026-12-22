@@ -21,6 +21,12 @@
     },
     "commandPalette": "Quick search & commands",
     "searchShortcut": "⌘K",
+    "searchPrompts": {
+      "works": "Search works...",
+      "cv": "Request CV...",
+      "lab": "Try Lab & Game...",
+      "notes": "Search notes..."
+    },
     "cta": "Let's Build",
     "toggleTheme": "Toggle color theme",
     "switchLanguage": "Switch to Indonesian",
@@ -288,7 +294,33 @@
       "all": "All Experiments",
       "physics": "Physics",
       "shader": "Spotlight Grid",
-      "tokens": "Tokens & A11y"
+      "tokens": "Tokens & A11y",
+      "game": "Signal Catch"
+    },
+    "game": {
+      "eyebrow": "Mini-Game · 20s Reflex",
+      "title": "Signal Catch",
+      "description": "Catch Sapphire signals and bonus Champagne Gold nodes to build your combo multiplier while dodging red error spikes.",
+      "score": "Score",
+      "combo": "Combo",
+      "time": "Time",
+      "best": "Best",
+      "startCta": "Start 20s Run",
+      "playAgain": "Play Again",
+      "resetBest": "Reset Best",
+      "newBest": "New Personal Best!",
+      "hits": "Signals Caught",
+      "accuracy": "Precision",
+      "maxCombo": "Max Combo",
+      "idleTitle": "Ready to test your reflexes?",
+      "idleHint": "Tap or click nodes as they appear. Build streaks up to 4x multiplier.",
+      "legendSignal": "Signal +10",
+      "legendBonus": "Bonus +25",
+      "legendError": "Error -15",
+      "timeUpTitle": "Run Complete",
+      "timeUpSub": "Solid throughput. Beat your best score with a cleaner combo streak.",
+      "reducedMotionHint": "Reduced motion active — instant node placement",
+      "arenaAriaLabel": "Signal Catch interactive reflex mini-game arena"
     },
     "reducedMotionToggle": "Reduced Motion",
     "osReducedMotionActive": "OS prefers-reduced-motion active",
@@ -378,6 +410,7 @@
       "projects": "Projects Archive",
       "blog": "Technical Blog",
       "lab": "Craftsmanship Lab",
+      "signalCatch": "Play Signal Catch (Lab Mini-Game)",
       "certifications": "Certifications",
       "contact": "Contact"
     },
@@ -394,9 +427,13 @@
     "badges": {
       "caseStudy": "Case Study",
       "clipboard": "Clipboard",
-      "verified": "Verified"
+      "verified": "Verified",
+      "game": "Mini-Game",
+      "section": "Section",
+      "page": "Page"
     },
     "hints": {
+      "toggle": "Toggle",
       "navigate": "Navigate",
       "select": "Select",
       "close": "Close"

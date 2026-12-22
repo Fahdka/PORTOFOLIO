@@ -218,7 +218,7 @@ export function ExperienceTimeline({
                   </div>
 
                   <div className="flex flex-col items-start gap-1 sm:items-end sm:text-right">
-                    <span className="text-gold-text font-mono text-xs font-medium whitespace-nowrap">
+                    <span className="text-gold-text font-display text-xs font-semibold whitespace-nowrap tabular-nums tracking-tight">
                       {localize(item.period, locale)}
                     </span>
                     <span className="text-muted inline-flex items-center gap-1 font-sans text-xs">

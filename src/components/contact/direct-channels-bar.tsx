@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Magnetic } from "@/components/ui/magnetic";
 import type { AppLocale } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 import type { SocialLink } from "@/types/portfolio";
 
 type DirectChannelsBarProps = {
@@ -14,6 +16,8 @@ type DirectChannelsBarProps = {
   emailDomain?: string;
   socialLinks: readonly SocialLink[];
 };
+
+type ChannelKey = "whatsapp" | "email" | "copy" | "github" | "linkedin" | "other";
 
 // Assembled only inside click handlers to avoid exposing raw mailto: in static HTML
 function assemblePublicEmail(local?: string, domain?: string): string {
@@ -67,7 +71,28 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 const TOOLTIP_CLASS =
-  "pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-[11px] font-medium whitespace-nowrap text-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 can-hover:block";
+  "pointer-events-none absolute -top-10 left-1/2 hidden -translate-x-1/2 rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-[11px] font-medium whitespace-nowrap text-foreground opacity-0 shadow-md transition-all duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 can-hover:block";
+
+const CHANNEL_BASE_CLASS =
+  "group border-border-strong bg-canvas/85 focus-visible:ring-gold-bright relative flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border px-3.5 font-sans text-xs font-medium ring-2 ring-transparent transition-[transform,box-shadow,border-color,background-color,color,ring-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 focus-visible:ring-2 focus-visible:outline-none can-hover:h-12 can-hover:w-12 can-hover:gap-0 can-hover:px-0 can-hover:hover:-translate-y-1";
+
+const CHANNEL_HALO_CLASS: Record<ChannelKey, string> = {
+  whatsapp:
+    "text-emerald-600 dark:text-emerald-400 hover:border-emerald-500/65 hover:bg-emerald-500/12 hover:ring-emerald-500/25 hover:shadow-[0_10px_28px_-4px_rgba(16,185,129,0.45)] active:ring-emerald-500/45",
+  email:
+    "text-blue-600 dark:text-blue-400 hover:border-blue-500/65 hover:bg-blue-500/12 hover:ring-blue-500/25 hover:shadow-[0_10px_28px_-4px_rgba(59,130,246,0.45)] active:ring-blue-500/45",
+  copy:
+    "text-gold-text hover:border-[#D4A64A]/70 hover:bg-[#D4A64A]/14 hover:ring-[#D4A64A]/25 hover:shadow-[0_10px_28px_-4px_rgba(212,166,74,0.45)] active:ring-[#D4A64A]/50",
+  github:
+    "text-foreground hover:border-slate-500/60 hover:bg-slate-900/[0.06] hover:ring-slate-400/25 hover:shadow-[0_10px_28px_-4px_rgba(15,23,42,0.28)] dark:hover:border-slate-200/60 dark:hover:bg-slate-200/12 dark:hover:ring-slate-200/25 dark:hover:shadow-[0_10px_28px_-4px_rgba(241,245,249,0.32)] active:ring-slate-400/45",
+  linkedin:
+    "text-sky-700 dark:text-sky-400 hover:border-[#0A66C2]/65 hover:bg-[#0A66C2]/12 hover:ring-[#0A66C2]/25 hover:shadow-[0_10px_28px_-4px_rgba(14,165,233,0.45)] active:ring-[#0A66C2]/45",
+  other:
+    "text-foreground hover:border-gold-core/60 hover:text-gold-text hover:ring-gold-core/25 hover:shadow-[0_10px_28px_-4px_rgba(212,166,74,0.35)]",
+};
+
+const ICON_SCALE_CLASS =
+  "transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110";
 
 export function DirectChannelsBar({
   locale,
@@ -81,6 +106,26 @@ export function DirectChannelsBar({
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
     "idle"
   );
+  const [pulsingKey, setPulsingKey] = useState<string | null>(null);
+  const pulseTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current !== null) {
+        window.clearTimeout(pulseTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerPulse = (key: string) => {
+    setPulsingKey(key);
+    if (pulseTimerRef.current !== null) {
+      window.clearTimeout(pulseTimerRef.current);
+    }
+    pulseTimerRef.current = window.setTimeout(() => {
+      setPulsingKey(null);
+    }, 360);
+  };
 
   const primarySocials = socialLinks.filter(
     (social) => social.priority === "primary"
@@ -90,6 +135,7 @@ export function DirectChannelsBar({
   );
 
   const handleComposeEmail = () => {
+    triggerPulse("email");
     const address = assemblePublicEmail(emailLocal, emailDomain);
     const scheme = ["mail", "to:"].join("");
     const anchor = document.createElement("a");
@@ -98,6 +144,7 @@ export function DirectChannelsBar({
   };
 
   const handleCopyEmail = async () => {
+    triggerPulse("copy");
     try {
       const address = assemblePublicEmail(emailLocal, emailDomain);
       await navigator.clipboard.writeText(address);
@@ -120,114 +167,166 @@ export function DirectChannelsBar({
         </p>
       </div>
 
-      {/* Circular Icon Action Bar */}
+      {/* Interactive Circular Icon Action Bar (Magnetic + Lift + Brand Halo) */}
       <div className="flex flex-wrap items-center gap-3">
         {showWhatsapp && (
-          <a
-            href={`/api/contact/whatsapp?locale=${locale}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("whatsappCta")}
-            data-cursor="pointer"
-            className="group border-border-strong bg-canvas/85 text-emerald-600 hover:border-emerald-500/55 hover:bg-emerald-500/10 focus-visible:ring-gold-bright tactile-press relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-12 can-hover:w-12 can-hover:gap-0 can-hover:px-0 dark:text-emerald-400"
-          >
-            <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
-            <span className="can-hover:hidden">{t("whatsappLabel")}</span>
-            <span className={TOOLTIP_CLASS}>{t("whatsappLabel")}</span>
-          </a>
+          <Magnetic strength={0.28} maxPull={6}>
+            <a
+              href={`/api/contact/whatsapp?locale=${locale}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => triggerPulse("whatsapp")}
+              aria-label={t("whatsappCta")}
+              data-cursor="pointer"
+              className={cn(
+                CHANNEL_BASE_CLASS,
+                CHANNEL_HALO_CLASS.whatsapp,
+                pulsingKey === "whatsapp" && "ring-emerald-500/50 scale-95"
+              )}
+            >
+              <WhatsAppIcon
+                className={cn(
+                  "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                  ICON_SCALE_CLASS
+                )}
+              />
+              <span className="can-hover:hidden">{t("whatsappLabel")}</span>
+              <span className={TOOLTIP_CLASS}>{t("whatsappLabel")}</span>
+            </a>
+          </Magnetic>
         )}
 
         {showPublicEmail && (
-          <div className="border-border-strong bg-canvas/85 flex items-center gap-1 rounded-full border p-1">
-            <button
-              type="button"
-              onClick={handleComposeEmail}
-              aria-label={t("emailCompose")}
-              data-cursor="pointer"
-              className="group text-gold-text hover:bg-gold-core/15 focus-visible:ring-gold-bright tactile-press relative flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-10 can-hover:w-10 can-hover:gap-0 can-hover:px-0"
-            >
-              <Mail
-                className="h-4 w-4 shrink-0 can-hover:h-5 can-hover:w-5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span className="can-hover:hidden">{t("emailCompose")}</span>
-              <span className={TOOLTIP_CLASS}>{t("emailCompose")}</span>
-            </button>
-
-            <span
-              aria-hidden="true"
-              className="bg-border-subtle h-5 w-px shrink-0"
-            />
-
-            <button
-              type="button"
-              onClick={() => {
-                void handleCopyEmail();
-              }}
-              aria-label={
-                copyStatus === "copied"
-                  ? t("emailCopied")
-                  : t("copyEmail")
-              }
-              data-cursor="pointer"
-              className="group text-muted hover:bg-surface hover:text-foreground focus-visible:ring-gold-bright tactile-press relative flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-10 can-hover:w-10 can-hover:gap-0 can-hover:px-0"
-            >
-              {copyStatus === "copied" ? (
-                <Check
-                  className="h-4 w-4 shrink-0 text-emerald-500"
+          <>
+            <Magnetic strength={0.28} maxPull={6}>
+              <button
+                type="button"
+                onClick={handleComposeEmail}
+                aria-label={t("emailCompose")}
+                data-cursor="pointer"
+                className={cn(
+                  CHANNEL_BASE_CLASS,
+                  CHANNEL_HALO_CLASS.email,
+                  pulsingKey === "email" && "ring-blue-500/50 scale-95"
+                )}
+              >
+                <Mail
+                  className={cn(
+                    "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                    ICON_SCALE_CLASS
+                  )}
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              ) : (
-                <Copy
-                  className="h-4 w-4 shrink-0"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              )}
-              <span className="can-hover:hidden">
-                {copyStatus === "copied"
-                  ? t("copiedShort")
-                  : t("copyEmailShort")}
-              </span>
-              <span className={TOOLTIP_CLASS}>
-                {copyStatus === "copied"
-                  ? t("copiedShort")
-                  : t("copyEmailShort")}
-              </span>
-            </button>
-          </div>
+                <span className="can-hover:hidden">{t("emailCompose")}</span>
+                <span className={TOOLTIP_CLASS}>{t("emailCompose")}</span>
+              </button>
+            </Magnetic>
+
+            <Magnetic strength={0.28} maxPull={6}>
+              <button
+                type="button"
+                onClick={() => {
+                  void handleCopyEmail();
+                }}
+                aria-label={
+                  copyStatus === "copied" ? t("emailCopied") : t("copyEmail")
+                }
+                data-cursor="pointer"
+                className={cn(
+                  CHANNEL_BASE_CLASS,
+                  copyStatus === "copied"
+                    ? "border-emerald-500/65 bg-emerald-500/12 text-emerald-600 ring-emerald-500/30 shadow-[0_10px_28px_-4px_rgba(16,185,129,0.4)] dark:text-emerald-400"
+                    : CHANNEL_HALO_CLASS.copy,
+                  pulsingKey === "copy" && "ring-[#D4A64A]/55 scale-95"
+                )}
+              >
+                {copyStatus === "copied" ? (
+                  <Check
+                    className={cn(
+                      "h-4.5 w-4.5 shrink-0 text-emerald-500 can-hover:h-5 can-hover:w-5",
+                      ICON_SCALE_CLASS
+                    )}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy
+                    className={cn(
+                      "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                      ICON_SCALE_CLASS
+                    )}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="can-hover:hidden">
+                  {copyStatus === "copied"
+                    ? t("copiedShort")
+                    : t("copyEmailShort")}
+                </span>
+                <span className={TOOLTIP_CLASS}>
+                  {copyStatus === "copied"
+                    ? t("copiedShort")
+                    : t("copyEmailShort")}
+                </span>
+              </button>
+            </Magnetic>
+          </>
         )}
 
         {primarySocials.map((social) => {
           const isGitHub = social.platform === "github";
           const isLinkedIn = social.platform === "linkedin";
+          const channelKey: ChannelKey = isGitHub
+            ? "github"
+            : isLinkedIn
+              ? "linkedin"
+              : "other";
 
           return (
-            <a
-              key={social.platform}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${social.label} (${social.handle})`}
-              data-cursor="pointer"
-              className="group border-border-strong bg-canvas/85 text-foreground hover:border-gold-core/55 hover:text-gold-text focus-visible:ring-gold-bright tactile-press relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-12 can-hover:w-12 can-hover:gap-0 can-hover:px-0"
-            >
-              {isGitHub ? (
-                <GitHubIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
-              ) : isLinkedIn ? (
-                <LinkedInIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
-              ) : (
-                <ArrowUpRight
-                  className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              )}
-              <span className="can-hover:hidden">{social.label}</span>
-              <span className={TOOLTIP_CLASS}>{social.label}</span>
-            </a>
+            <Magnetic key={social.platform} strength={0.28} maxPull={6}>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => triggerPulse(social.platform)}
+                aria-label={`${social.label} (${social.handle})`}
+                data-cursor="pointer"
+                className={cn(
+                  CHANNEL_BASE_CLASS,
+                  CHANNEL_HALO_CLASS[channelKey],
+                  pulsingKey === social.platform && "scale-95 ring-current/45"
+                )}
+              >
+                {isGitHub ? (
+                  <GitHubIcon
+                    className={cn(
+                      "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                      ICON_SCALE_CLASS
+                    )}
+                  />
+                ) : isLinkedIn ? (
+                  <LinkedInIcon
+                    className={cn(
+                      "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                      ICON_SCALE_CLASS
+                    )}
+                  />
+                ) : (
+                  <ArrowUpRight
+                    className={cn(
+                      "h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5",
+                      ICON_SCALE_CLASS
+                    )}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="can-hover:hidden">{social.label}</span>
+                <span className={TOOLTIP_CLASS}>{social.label}</span>
+              </a>
+            </Magnetic>
           );
         })}
       </div>

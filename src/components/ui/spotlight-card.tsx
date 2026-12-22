@@ -12,7 +12,7 @@ type SpotlightCardProps = {
   style?: CSSProperties;
 };
 
-const MAX_TILT_DEG = 3.5;
+const MAX_TILT_DEG = 4.5;
 
 export function SpotlightCard({
   children,
@@ -53,7 +53,7 @@ export function SpotlightCard({
         const ny = Math.min(1, Math.max(0, coordsRef.current.y / h));
         const rx = (0.5 - ny) * (MAX_TILT_DEG * 2);
         const ry = (nx - 0.5) * (MAX_TILT_DEG * 2);
-        el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -2px, 0)`;
+        el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -3px, 0)`;
       }
     });
   };

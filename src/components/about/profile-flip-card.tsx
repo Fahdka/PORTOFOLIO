@@ -80,10 +80,10 @@ export function ProfileFlipCard({
 
   const frontFace = (
     <div
-      className="border-border-strong bg-surface/95 flex h-full flex-col justify-between gap-5 rounded-3xl border p-5 text-left backdrop-blur-md sm:p-6"
+      className="border-border-strong bg-surface/95 flex h-full flex-col justify-between gap-4 rounded-3xl border p-5 text-left backdrop-blur-md sm:p-6"
       style={{ boxShadow: "var(--shadow-pill)" }}
     >
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Header: Left-aligned avatar + identity */}
         <div className="flex items-center gap-4">
           {profileImage ? (
@@ -142,7 +142,7 @@ export function ProfileFlipCard({
                 aria-hidden="true"
               />
               <span className="text-ink truncate font-sans text-xs sm:text-[13px]">
-                <strong className="font-semibold">
+                <strong className="font-display font-semibold tabular-nums tracking-tight">
                   {t("proofTestsLabel")}
                 </strong>
                 <span className="text-muted"> · {t("proofTestsSub")}</span>
@@ -237,28 +237,32 @@ export function ProfileFlipCard({
 
   const backFace = (
     <div
-      className="border-border-strong bg-surface/95 flex h-full flex-col justify-between gap-5 rounded-3xl border p-5 text-left backdrop-blur-md sm:p-6"
+      className="border-border-strong bg-surface/95 flex h-full flex-col justify-between gap-4 rounded-3xl border p-5 text-left backdrop-blur-md sm:p-6"
       style={{ boxShadow: "var(--shadow-pill)" }}
     >
-      <div className="space-y-4">
-        <div className="space-y-2.5">
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="border-gold-core/35 bg-gold-core/10 text-gold-text inline-flex items-center rounded-full border px-3 py-1 font-sans text-[11px] font-semibold tracking-wide uppercase">
             {t("backEyebrow")}
           </span>
-          <p className="text-muted flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide uppercase">
-            <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <p className="text-muted flex items-center gap-1.5 font-sans text-[11px] font-semibold tracking-wide uppercase">
+            <FileText
+              className="h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>{t("summaryLabel")}</span>
           </p>
         </div>
 
         {/* Verified Bio Paragraph */}
-        <p className="text-ink/90 text-left font-sans text-sm leading-relaxed sm:text-[15px]">
+        <p className="text-ink/90 text-left font-sans text-[13px] leading-relaxed sm:text-sm">
           {bioSummary}
         </p>
 
         {/* 3 Verified Background Rows */}
         <div className="border-border-subtle divide-border-subtle divide-y border-y">
-          <div className="flex items-start gap-3 py-3">
+          <div className="flex items-start gap-3 py-2">
             <GraduationCap
               className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
               strokeWidth={1.75}
@@ -268,11 +272,13 @@ export function ProfileFlipCard({
               <p className="text-ink font-sans text-xs font-semibold sm:text-[13px]">
                 {t("eduSmkTitle")}
               </p>
-              <p className="text-muted font-sans text-xs">{t("eduSmkSub")}</p>
+              <p className="text-muted font-display text-xs font-medium tabular-nums tracking-tight">
+                {t("eduSmkSub")}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 py-3">
+          <div className="flex items-start gap-3 py-2">
             <Landmark
               className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
               strokeWidth={1.75}
@@ -286,7 +292,7 @@ export function ProfileFlipCard({
             </div>
           </div>
 
-          <div className="flex items-start gap-3 py-3">
+          <div className="flex items-start gap-3 py-2">
             <Briefcase
               className="text-gold-text mt-0.5 h-4 w-4 shrink-0"
               strokeWidth={1.75}
@@ -296,7 +302,7 @@ export function ProfileFlipCard({
               <p className="text-ink font-sans text-xs font-semibold sm:text-[13px]">
                 {t("workKiensTitle")}
               </p>
-              <p className="text-muted font-sans text-xs">
+              <p className="text-muted font-display text-xs font-medium tabular-nums tracking-tight">
                 {t("workKiensSub")}
               </p>
             </div>
@@ -357,7 +363,7 @@ export function ProfileFlipCard({
       <motion.div
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={FLIP_SPRING}
-        className="grid w-full grid-cols-1 will-change-transform [transform-style:preserve-3d]"
+        className="grid w-full grid-cols-1 grid-rows-1 will-change-transform [transform-style:preserve-3d]"
       >
         {/* Front Face */}
         <div

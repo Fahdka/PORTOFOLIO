@@ -77,7 +77,7 @@ export async function Hero({ locale }: HeroProps) {
         </SmartLink>
 
         {/* Headline stays opacity:1 on initial paint for optimal LCP */}
-        <h1 className="font-display from-foreground via-foreground to-gold-text dark:to-gold-bright bg-gradient-to-r bg-clip-text text-4xl font-extrabold tracking-[-0.03em] text-transparent sm:text-6xl lg:text-[4.5rem] lg:leading-[1.06]">
+        <h1 className="font-display from-foreground via-foreground to-gold-text dark:to-gold-bright bg-gradient-to-r bg-clip-text text-[2.65rem] leading-[1.06] font-extrabold tracking-[-0.035em] text-transparent sm:text-6xl lg:text-[4.75rem]">
           {headline}
         </h1>
 

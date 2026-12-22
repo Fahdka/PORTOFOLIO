@@ -46,7 +46,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
                     : localize(project.title, locale)
                 }
                 fill
-                sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 520px"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 560px"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
@@ -55,7 +55,9 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
           {/* Header Row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <DeploymentBadge status={project.deploymentStatus} compact />
-            <span className="text-muted font-mono text-xs">{project.year}</span>
+            <span className="text-muted font-display text-xs font-semibold tabular-nums tracking-tight">
+              {project.year}
+            </span>
           </div>
 
           {/* Title & Full Tagline (no truncation) */}
@@ -88,7 +90,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
                 key={metric.value}
                 className="border-border-subtle bg-canvas/70 rounded-xl border px-3 py-2.5"
               >
-                <div className="text-foreground font-mono text-sm font-medium">
+                <div className="text-foreground font-display text-sm font-semibold tabular-nums tracking-tight">
                   {normalizeMetricValue(metric.value)}
                 </div>
                 <div className="text-muted mt-0.5 font-sans text-[11px] leading-tight">

@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+  <rect width="64" height="64" rx="15" fill="#0B0F17" />
+  <g transform="translate(13.67 10) scale(0.3667)">
+    <path d="M0 0H100L75.4 22.7H25V53.8L13.7 64.2L0 51.8Z" fill="#F8FAFC" />
+    <path d="M57.3 39.8H77.6L100 60L77.6 80.2H30.2L43.3 67.9H73.1L81.8 60L75 53.8L68.6 59.8H35.7Z" fill="#F8FAFC" />
+    <path d="M12.4 81.3L25 92.9V120H0V92.8Z" fill="#F8FAFC" />
+    <path d="M18.6 75.6L25 81.4V92.9L12.4 81.3Z" fill="#3B82F6" />
+    <path d="M40.2 39.8H57.3L0 92.8V77Z" fill="#D4A64A" />
+  </g>
+</svg>

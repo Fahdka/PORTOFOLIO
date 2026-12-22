@@ -52,14 +52,14 @@ export async function Contact({ locale }: ContactProps) {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl scroll-mt-7 px-4 py-20 sm:scroll-mt-3 sm:px-6 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-12 px-4 py-14 sm:scroll-mt-7 sm:px-6 sm:py-20 lg:scroll-mt-3 lg:py-24"
     >
       <SectionReveal>
-        <div className="mb-10 space-y-2.5">
+        <div className="mb-8 space-y-2.5 sm:mb-10">
           <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
             {t("heading")}
           </MaskedHeading>
           <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">

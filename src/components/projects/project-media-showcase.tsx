@@ -131,7 +131,7 @@ function VideoFacadeCard({
             {title}
           </span>
           {caption && (
-            <span className="text-muted font-mono text-[11px]">{caption}</span>
+            <span className="text-muted font-sans text-[11px]">{caption}</span>
           )}
         </figcaption>
       )}
@@ -264,7 +264,7 @@ function AudioPlayerCard({
           />
         </div>
 
-        <span className="text-muted shrink-0 font-mono text-[11px] tabular-nums">
+        <span className="text-muted font-display shrink-0 text-[11px] font-medium tabular-nums tracking-tight">
           {formatTime(currentTime)} / {formatTime(duration)}
         </span>
 
@@ -446,7 +446,7 @@ export function ProjectMediaShowcase({
       <section className="mt-14 space-y-5" aria-labelledby="showcase-heading">
         <h2
           id="showcase-heading"
-          className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase"
+          className="text-gold-text font-sans text-xs font-semibold tracking-wider uppercase"
         >
           {showcaseItems && showcaseItems.length > 0
             ? t("showcaseHeading")
@@ -492,7 +492,7 @@ export function ProjectMediaShowcase({
                     </span>
                   </button>
                   {caption && (
-                    <figcaption className="text-muted px-4 py-3 font-mono text-[11px]">
+                    <figcaption className="text-muted px-4 py-3 font-sans text-[11px]">
                       {caption}
                     </figcaption>
                   )}

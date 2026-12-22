@@ -136,7 +136,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
   };
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-32">
+    <article className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -158,13 +158,13 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
             label={localize(post.category.title, typedLocale)}
             accentColor={post.category.accentColor}
           />
-          <span className="text-muted inline-flex items-center gap-1.5 font-mono text-xs">
+          <span className="text-muted font-display inline-flex items-center gap-1.5 text-xs font-medium tabular-nums tracking-tight">
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             <time dateTime={post.publishedAt}>
               {formatPublishedDate(post.publishedAt, typedLocale)}
             </time>
           </span>
-          <span className="text-muted inline-flex items-center gap-1.5 font-mono text-xs">
+          <span className="text-muted font-display inline-flex items-center gap-1.5 text-xs font-medium tabular-nums tracking-tight">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("minRead", { minutes: readingTime })}</span>
           </span>
@@ -183,7 +183,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="border-border-subtle bg-surface/80 text-muted rounded-md border px-2.5 py-1 font-mono text-[11px]"
+                className="border-border-subtle bg-surface/80 text-muted rounded-md border px-2.5 py-1 font-sans text-[11px] font-medium"
               >
                 #{tag}
               </span>
@@ -270,7 +270,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                     </p>
                   </div>
 
-                  <div className="text-muted flex items-center justify-between font-mono text-[11px]">
+                  <div className="text-muted font-display flex items-center justify-between text-[11px] font-medium tabular-nums tracking-tight">
                     <span>
                       {t("minRead", {
                         minutes: localize(

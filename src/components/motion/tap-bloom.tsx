@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const POOL_SIZE = 4;
-const BLOOM_HALF = 46;
+const BLOOM_HALF = 68;
 
 function subscribeReducedMotion(onStoreChange: () => void) {
   const mq = window.matchMedia(REDUCED_MOTION_QUERY);

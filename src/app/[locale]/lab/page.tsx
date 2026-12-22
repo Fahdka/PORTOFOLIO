@@ -41,7 +41,7 @@ export default async function LabPage({ params }: LabPageProps) {
   const t = await getTranslations("Lab");
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-32">
+    <div className="mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       <SmartLink
         href="/"
         data-cursor="pointer"

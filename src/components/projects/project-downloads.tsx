@@ -66,7 +66,7 @@ export function ProjectDownloads({ downloads, locale }: ProjectDownloadsProps) {
     <section className="mt-14 space-y-5" aria-labelledby="downloads-heading">
       <h2
         id="downloads-heading"
-        className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase"
+        className="text-gold-text font-sans text-xs font-semibold tracking-wider uppercase"
       >
         {t("downloadsHeading")}
       </h2>
@@ -105,12 +105,12 @@ export function ProjectDownloads({ downloads, locale }: ProjectDownloadsProps) {
                       </span>
                     )}
                     {item.version && (
-                      <span className="border-amber-500/20 bg-amber-500/10 rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-amber-300">
+                      <span className="border-amber-500/20 bg-amber-500/10 font-display rounded-md border px-2 py-0.5 text-[11px] font-semibold text-amber-800 tabular-nums tracking-tight dark:text-amber-300">
                         {item.version}
                       </span>
                     )}
                     {item.fileSize && (
-                      <span className="text-muted font-mono text-[11px]">
+                      <span className="text-muted font-display text-[11px] font-medium tabular-nums tracking-tight">
                         {item.fileSize}
                       </span>
                     )}

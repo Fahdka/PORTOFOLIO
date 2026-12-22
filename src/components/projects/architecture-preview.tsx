@@ -22,7 +22,7 @@ export function ArchitecturePreview({
           <span>{localize(preview.eyebrow, locale)}</span>
         </span>
 
-        <span className="text-muted font-mono text-[11px]">
+        <span className="text-muted font-display text-[11px] font-medium tabular-nums tracking-tight">
           {localize(preview.footerMeta, locale)}
         </span>
       </div>
@@ -37,7 +37,7 @@ export function ArchitecturePreview({
           {preview.layers.map((layer, idx) => (
             <div key={layer.id} className="space-y-3">
               <div className="border-border-strong bg-surface/95 flex flex-col gap-1.5 rounded-xl border px-4 py-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
-                <span className="text-gold-text shrink-0 font-mono text-[11px] font-medium tracking-wide">
+                <span className="text-gold-text shrink-0 font-sans text-[11px] font-semibold tracking-wide">
                   {layer.label}
                 </span>
                 <span className="text-foreground/90 font-sans text-xs sm:text-right sm:text-sm">

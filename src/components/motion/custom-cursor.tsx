@@ -167,7 +167,7 @@ function CustomCursorOverlay() {
               className={
                 variant === "case"
                   ? "cursor-pill-case absolute top-3.5 left-3.5 inline-flex items-center rounded-full border border-white/25 px-4 py-1.5 font-sans text-xs font-semibold whitespace-nowrap text-white"
-                  : "border-gold-core/50 bg-glass gold-glow text-foreground absolute top-3.5 left-3.5 inline-flex items-center rounded-full border px-4 py-1.5 font-mono text-xs font-medium whitespace-nowrap backdrop-blur-md"
+                  : "border-gold-core/50 bg-glass gold-glow text-foreground absolute top-3.5 left-3.5 inline-flex items-center rounded-full border px-4 py-1.5 font-sans text-xs font-semibold whitespace-nowrap backdrop-blur-md"
               }
             >
               {variant === "case" ? t("case") : t("view")}

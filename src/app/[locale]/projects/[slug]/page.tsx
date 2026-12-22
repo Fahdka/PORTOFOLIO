@@ -95,7 +95,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
   const showPublicRepo = !project.isPrivateRepo && Boolean(project.repoUrl);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-28 pb-24 sm:px-6 md:pt-32">
+    <article className="mx-auto max-w-5xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       {/* Back Link */}
       <SmartLink
         href="/#works"
@@ -127,7 +127,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
         {/* Meta Grid */}
         <dl className="border-border-subtle bg-surface/80 grid gap-4 rounded-2xl border p-5 backdrop-blur-sm sm:grid-cols-3 sm:p-6">
           <div>
-            <dt className="text-muted font-mono text-[11px] tracking-wider uppercase">
+            <dt className="text-muted font-sans text-[11px] font-medium tracking-wider uppercase">
               {t("roleLabel")}
             </dt>
             <dd className="text-foreground mt-1 text-sm font-semibold">
@@ -135,7 +135,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-muted font-mono text-[11px] tracking-wider uppercase">
+            <dt className="text-muted font-sans text-[11px] font-medium tracking-wider uppercase">
               {t("teamLabel")}
             </dt>
             <dd className="text-foreground mt-1 text-sm font-semibold">
@@ -143,10 +143,10 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-muted font-mono text-[11px] tracking-wider uppercase">
+            <dt className="text-muted font-sans text-[11px] font-medium tracking-wider uppercase">
               {t("yearLabel")}
             </dt>
-            <dd className="text-foreground mt-1 font-mono text-sm font-semibold">
+            <dd className="text-foreground font-display mt-1 text-sm font-semibold tabular-nums tracking-tight">
               {project.year}
             </dd>
           </div>
@@ -179,7 +179,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
           )}
 
           {project.isPrivateRepo && (
-            <span className="border-border-strong bg-surface/80 text-muted inline-flex h-11 items-center gap-2 rounded-full border px-4 font-mono text-xs">
+            <span className="border-border-strong bg-surface/80 text-muted inline-flex h-11 items-center gap-2 rounded-full border px-4 font-sans text-xs font-medium">
               <Lock className="text-gold-text h-3.5 w-3.5" aria-hidden="true" />
               <span>{t("privateRepoBadge")}</span>
             </span>
@@ -191,7 +191,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="pointer"
-              className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 focus-visible:ring-gold-bright inline-flex h-11 items-center gap-2 rounded-full border px-5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="border-border-strong bg-surface/80 text-foreground hover:border-gold-core/50 focus-visible:ring-gold-bright inline-flex h-11 items-center gap-2 rounded-full border px-5 font-sans text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <span>{t("viewSource")}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -219,7 +219,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
       <section className="mt-12" aria-labelledby="metrics-heading">
         <h2
           id="metrics-heading"
-          className="text-gold-text mb-4 font-mono text-xs tracking-[0.12em] uppercase"
+          className="text-gold-text mb-4 font-sans text-xs font-semibold tracking-wider uppercase"
         >
           {t("metricsHeading")}
         </h2>
@@ -229,14 +229,14 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
               key={metric.value}
               className="border-border-subtle bg-surface/85 rounded-2xl border p-5 backdrop-blur-sm"
             >
-              <div className="font-display text-foreground text-2xl font-extrabold tracking-tight">
+              <div className="font-display text-foreground text-2xl font-semibold tabular-nums tracking-tight">
                 {metric.value}
               </div>
               <div className="text-foreground/90 mt-1 text-xs font-semibold">
                 {localize(metric.label, typedLocale)}
               </div>
               {metric.detail && (
-                <div className="text-muted mt-1 font-mono text-[11px]">
+                <div className="text-muted font-display mt-1 text-[11px] font-medium tabular-nums tracking-tight">
                   {localize(metric.detail, typedLocale)}
                 </div>
               )}
@@ -318,7 +318,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
                 key={surface.id}
                 className="border-border-subtle bg-surface/85 flex flex-col gap-4 rounded-2xl border p-6 backdrop-blur-sm"
               >
-                <span className="text-gold-text font-mono text-[11px] font-medium tracking-wider">
+                <span className="text-gold-text font-sans text-[11px] font-semibold tracking-wider">
                   {localize(surface.badge, typedLocale)}
                 </span>
                 <div className="space-y-1.5">
@@ -396,14 +396,14 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
           </ul>
 
           <div className="space-y-3">
-            <h3 className="text-muted font-mono text-xs tracking-wider uppercase">
+            <h3 className="text-muted font-sans text-xs font-semibold tracking-wider uppercase">
               {t("sections.techStack")}
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="border-border-strong bg-surface/85 text-foreground rounded-lg border px-3 py-1.5 font-mono text-xs"
+                  className="border-border-strong bg-surface/85 text-foreground rounded-lg border px-3 py-1.5 font-sans text-xs font-medium"
                 >
                   {tech}
                 </span>

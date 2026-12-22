@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { SmartLink } from "@/components/layout/smart-link";
 
 const FOOTER_LINKS = [
@@ -29,15 +30,10 @@ export async function Footer({
             <SmartLink
               href="/"
               data-cursor="pointer"
-              className="font-display text-foreground focus-visible:ring-gold-bright tactile-press inline-flex items-baseline rounded-sm text-xl font-extrabold tracking-[-0.035em] focus-visible:ring-2 focus-visible:outline-none"
+              aria-label="fahdka. home"
+              className="focus-visible:ring-gold-bright tactile-press inline-flex items-center rounded-md py-0.5 focus-visible:ring-2 focus-visible:outline-none"
             >
-              <span>fahdka</span>
-              <span
-                aria-hidden="true"
-                className="text-gold-core dark:text-gold-bright"
-              >
-                .
-              </span>
+              <BrandLogo size="md" showWordmark />
             </SmartLink>
             <span className="text-muted font-sans text-xs">{t("role")}</span>
           </div>

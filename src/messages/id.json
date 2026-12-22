@@ -21,6 +21,12 @@
     },
     "commandPalette": "Pencarian cepat & perintah",
     "searchShortcut": "⌘K",
+    "searchPrompts": {
+      "works": "Cari proyek...",
+      "cv": "Minta akses CV...",
+      "lab": "Coba Lab & Game...",
+      "notes": "Cari artikel..."
+    },
     "cta": "Mulai Proyek",
     "toggleTheme": "Ganti tema warna",
     "switchLanguage": "Ganti ke English",
@@ -288,7 +294,33 @@
       "all": "Semua Eksperimen",
       "physics": "Fisika",
       "shader": "Grid Spotlight",
-      "tokens": "Token & A11y"
+      "tokens": "Token & A11y",
+      "game": "Signal Catch"
+    },
+    "game": {
+      "eyebrow": "Mini-Game · Refleks 20 Detik",
+      "title": "Signal Catch",
+      "description": "Tangkap node sinyal Sapphire Blue dan bonus Champagne Gold untuk membangun multiplier combo sambil menghindari node Error merah.",
+      "score": "Skor",
+      "combo": "Combo",
+      "time": "Waktu",
+      "best": "Terbaik",
+      "startCta": "Mulai 20 Detik",
+      "playAgain": "Main Lagi",
+      "resetBest": "Reset Skor",
+      "newBest": "Rekor Pribadi Baru!",
+      "hits": "Sinyal Tertangkap",
+      "accuracy": "Akurasi",
+      "maxCombo": "Combo Maks",
+      "idleTitle": "Siap menguji refleks Anda?",
+      "idleHint": "Ketuk atau klik node yang muncul. Bangun streak hingga multiplier 4x.",
+      "legendSignal": "Sinyal +10",
+      "legendBonus": "Bonus +25",
+      "legendError": "Error -15",
+      "timeUpTitle": "Sesi Selesai",
+      "timeUpSub": "Throughput mantap. Pecahkan skor terbaik Anda dengan streak lebih bersih.",
+      "reducedMotionHint": "Reduced motion aktif — kemunculan node instan",
+      "arenaAriaLabel": "Arena mini-game refleks interaktif Signal Catch"
     },
     "reducedMotionToggle": "Reduced Motion",
     "osReducedMotionActive": "OS prefers-reduced-motion aktif",
@@ -378,6 +410,7 @@
       "projects": "Arsip Proyek",
       "blog": "Blog Teknis",
       "lab": "Craftsmanship Lab",
+      "signalCatch": "Main Signal Catch (Mini-Game Lab)",
       "certifications": "Sertifikasi",
       "contact": "Kontak"
     },
@@ -394,9 +427,13 @@
     "badges": {
       "caseStudy": "Studi Kasus",
       "clipboard": "Clipboard",
-      "verified": "Terverifikasi"
+      "verified": "Terverifikasi",
+      "game": "Mini-Game",
+      "section": "Bagian",
+      "page": "Halaman"
     },
     "hints": {
+      "toggle": "Buka / Tutup",
       "navigate": "Navigasi",
       "select": "Pilih",
       "close": "Tutup"

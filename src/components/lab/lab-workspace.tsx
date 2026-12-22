@@ -1,16 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Accessibility, Layers, Radio, Sliders } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Accessibility, Gamepad2, Layers, Radio, Sliders } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
+import { SignalCatchGame } from "@/components/lab/signal-catch-game";
 import { SpringPhysicsSandbox } from "@/components/lab/spring-physics-sandbox";
 import { SpotlightShaderCanvas } from "@/components/lab/spotlight-shader-canvas";
 import { TokenInspector } from "@/components/lab/token-inspector";
 import { motionSprings } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-type LabTab = "all" | "physics" | "shader" | "tokens";
+type LabTab = "all" | "physics" | "shader" | "tokens" | "game";
 
 const LAB_TABS: ReadonlyArray<{
   id: LabTab;
@@ -20,18 +21,45 @@ const LAB_TABS: ReadonlyArray<{
   { id: "physics", icon: Sliders },
   { id: "shader", icon: Radio },
   { id: "tokens", icon: Accessibility },
+  { id: "game", icon: Gamepad2 },
 ];
+
+const VALID_TABS = new Set<LabTab>(LAB_TABS.map((tab) => tab.id));
+
+function readInitialTab(): LabTab {
+  if (typeof window === "undefined") return "all";
+  const tabParam = new URLSearchParams(window.location.search).get("tab");
+  if (tabParam && VALID_TABS.has(tabParam as LabTab)) {
+    return tabParam as LabTab;
+  }
+  return "all";
+}
 
 export function LabWorkspace() {
   const t = useTranslations("Lab");
   const osReducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<LabTab>("all");
+  const [activeTab, setActiveTab] = useState<LabTab>(() => readInitialTab());
   const [layoutArmed, setLayoutArmed] = useState(false);
   const [simulateReducedMotion, setSimulateReducedMotion] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const armLayout = () => {
     if (!layoutArmed) setLayoutArmed(true);
   };
+
+  useEffect(() => {
+    const handleLabTabEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const nextTab = customEvent.detail;
+      if (nextTab && VALID_TABS.has(nextTab as LabTab)) {
+        setActiveTab(nextTab as LabTab);
+      }
+    };
+
+    window.addEventListener("fahdka:lab-tab", handleLabTabEvent);
+    return () => {
+      window.removeEventListener("fahdka:lab-tab", handleLabTabEvent);
+    };
+  }, []);
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const currentIndex = LAB_TABS.findIndex((tab) => tab.id === activeTab);
@@ -61,6 +89,7 @@ export function LabWorkspace() {
   const showPhysics = activeTab === "all" || activeTab === "physics";
   const showShader = activeTab === "all" || activeTab === "shader";
   const showTokens = activeTab === "all" || activeTab === "tokens";
+  const showGame = activeTab === "all" || activeTab === "game";
 
   return (
     <div className="space-y-8">
@@ -170,6 +199,12 @@ export function LabWorkspace() {
         aria-labelledby={`lab-tab-${activeTab}`}
         className="grid gap-6 lg:grid-cols-2"
       >
+        {showGame && (
+          <div className="min-w-0 lg:col-span-2">
+            <SignalCatchGame reducedMotion={effectiveReducedMotion} />
+          </div>
+        )}
+
         {showPhysics && (
           <div className="min-w-0 lg:col-span-2">
             <SpringPhysicsSandbox reducedMotion={effectiveReducedMotion} />

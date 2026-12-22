@@ -61,7 +61,7 @@ export function CertificationsGrid({
   const renderCard = (cert: CertificationItem) => (
     <SpotlightCard
       key={cert.id}
-      tilt
+      tilt={false}
       className="group border-border-subtle bg-surface/85 hover:border-gold-core/45 h-full min-w-0 rounded-2xl border backdrop-blur-sm"
     >
       <button
@@ -99,7 +99,7 @@ export function CertificationsGrid({
         </div>
 
         <div className="border-border-subtle flex w-full items-center justify-between border-t pt-4">
-          <span className="text-gold-text font-mono text-[11px] font-medium">
+          <span className="text-gold-text font-display text-xs font-semibold tabular-nums tracking-tight">
             {localize(cert.issueDate, locale)}
           </span>
           <span className="text-muted group-hover:text-foreground inline-flex items-center gap-1.5 font-sans text-xs font-medium transition-colors">

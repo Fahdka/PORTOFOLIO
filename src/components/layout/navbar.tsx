@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useHydrated, useTheme } from "@wrksz/themes/client";
 import { ArrowRight, Globe, Moon, Search, Sun } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { useCommandPalette } from "@/components/layout/command-palette-context";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -11,6 +13,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { motionSprings } from "@/lib/motion";
 import { useSmartNavigation } from "@/lib/navigation";
 import { useActiveSection, type ActiveNavSection } from "@/lib/use-active-section";
+import { useIsMacOs } from "@/lib/use-os-shortcut";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS: ReadonlyArray<{
@@ -25,6 +28,8 @@ const NAV_ITEMS: ReadonlyArray<{
   { key: "contact", href: "/#contact", section: "contact" },
 ];
 
+const SEARCH_PROMPT_KEYS = ["works", "cv", "lab", "notes"] as const;
+
 export function Navbar() {
   const t = useTranslations("Nav");
   const locale = useLocale() as AppLocale;
@@ -32,12 +37,29 @@ export function Navbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
+  const reducedMotion = Boolean(useReducedMotion());
+  const isMacOs = useIsMacOs();
   const { toggle: toggleCommandPalette } = useCommandPalette();
   const { handleLinkClick } = useSmartNavigation();
   const activeSection = useActiveSection();
 
+  const [promptIndex, setPromptIndex] = useState(0);
+  const [searchPaused, setSearchPaused] = useState(false);
+
   const isDark = hydrated ? resolvedTheme !== "light" : true;
   const nextLocale: AppLocale = locale === "en" ? "id" : "en";
+  const shortcutLabel = isMacOs ? "⌘K" : "Ctrl K";
+
+  useEffect(() => {
+    if (reducedMotion || searchPaused) return;
+    const intervalId = window.setInterval(() => {
+      setPromptIndex((prev) => (prev + 1) % SEARCH_PROMPT_KEYS.length);
+    }, 4000);
+    return () => window.clearInterval(intervalId);
+  }, [reducedMotion, searchPaused]);
+
+  const activePromptKey = SEARCH_PROMPT_KEYS[promptIndex];
+  const activePromptText = t(`searchPrompts.${activePromptKey}`);
 
   const handleToggleTheme = () => {
     setTheme(isDark ? "light" : "dark");
@@ -52,27 +74,22 @@ export function Navbar() {
       <div className="pointer-events-auto mx-auto max-w-6xl">
         <nav
           aria-label="Primary navigation"
-          className="border-border-subtle bg-glass flex items-center justify-between gap-2 rounded-full border px-3.5 py-2 backdrop-blur-md transition-colors sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center"
+          className="border-border-subtle bg-glass flex items-center justify-between gap-2 rounded-full border px-3.5 py-2 backdrop-blur-md transition-colors sm:px-4"
           style={{ boxShadow: "var(--shadow-pill)" }}
         >
-          {/* Left: Clean lowercase wordmark */}
+          {/* Left: Adaptive Brand Logo (F Prism + fahdka.) */}
           <Link
             href="/"
             onClick={handleLinkClick("/")}
             data-cursor="pointer"
-            className="font-display text-foreground focus-visible:ring-gold-bright tactile-press inline-flex shrink-0 items-baseline rounded-full px-1 py-1 text-lg font-extrabold tracking-[-0.035em] focus-visible:ring-2 focus-visible:outline-none md:justify-self-start"
+            aria-label="fahdka. home"
+            className="focus-visible:ring-gold-bright tactile-press inline-flex shrink-0 items-center rounded-full px-1 py-0.5 focus-visible:ring-2 focus-visible:outline-none"
           >
-            <span>fahdka</span>
-            <span
-              aria-hidden="true"
-              className="text-gold-core dark:text-gold-bright"
-            >
-              .
-            </span>
+            <BrandLogo size="sm" showWordmark />
           </Link>
 
           {/* Center: Clean Inter Links (Desktop md+) */}
-          <div className="hidden items-center gap-0.5 md:flex md:justify-self-center lg:gap-1">
+          <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.section;
 
@@ -84,7 +101,7 @@ export function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                   data-cursor="pointer"
                   className={cn(
-                    "focus-visible:ring-gold-bright tactile-press relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-sans text-[13px] whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:outline-none",
+                    "focus-visible:ring-gold-bright tactile-press relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-sans text-[13px] whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:outline-none lg:px-3",
                     isActive
                       ? "bg-foreground/[0.07] text-foreground font-semibold dark:bg-white/[0.09]"
                       : "text-muted hover:text-foreground font-medium"
@@ -102,23 +119,51 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Search + Globe EN/ID + Theme Toggle + Desktop CTA */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:justify-self-end">
+          {/* Right: Interactive Search Pill + Globe EN/ID + Theme Toggle + Desktop CTA */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleCommandPalette}
+              onMouseEnter={() => setSearchPaused(true)}
+              onMouseLeave={() => setSearchPaused(false)}
+              onFocus={() => setSearchPaused(true)}
+              onBlur={() => setSearchPaused(false)}
               data-cursor="pointer"
               aria-label={t("commandPalette")}
               title={t("commandPalette")}
-              className="border-border-subtle bg-surface/70 text-muted hover:border-border-strong hover:text-foreground focus-visible:ring-gold-bright tactile-press inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border focus-visible:ring-2 focus-visible:outline-none lg:w-auto lg:px-3"
+              className="border-border-subtle bg-surface/75 text-muted hover:border-gold-core/55 hover:text-foreground hover:shadow-[0_0_16px_rgba(212,175,55,0.22)] focus-visible:border-gold-core/60 focus-visible:ring-gold-bright tactile-press group inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border transition-[border-color,box-shadow,color,background-color] duration-200 focus-visible:ring-2 focus-visible:outline-none md:w-[152px] md:justify-between md:px-3 lg:w-[196px] xl:w-[238px] dark:hover:border-gold-bright/50 dark:hover:shadow-[0_0_20px_rgba(245,208,97,0.18)]"
             >
-              <Search
-                className="h-3.5 w-3.5 shrink-0"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <kbd className="border-border-subtle bg-canvas/70 hidden items-center rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none font-medium lg:can-hover:inline-flex">
-                {t("searchShortcut")}
+              <span className="flex min-w-0 items-center gap-2">
+                <Search
+                  className="group-hover:text-gold-text h-3.5 w-3.5 shrink-0 transition-colors"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="relative hidden h-4 min-w-0 flex-1 overflow-hidden text-left font-sans text-xs font-medium md:flex md:items-center">
+                  {reducedMotion ? (
+                    <span className="truncate">{t("searchPrompts.works")}</span>
+                  ) : (
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={`${locale}-${activePromptKey}`}
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -5 }}
+                        transition={{
+                          duration: 0.24,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="block truncate"
+                      >
+                        {activePromptText}
+                      </motion.span>
+                    </AnimatePresence>
+                  )}
+                </span>
+              </span>
+
+              <kbd className="border-border-subtle bg-canvas/80 text-muted hidden shrink-0 items-center rounded border px-1.5 py-0.5 font-sans text-[10px] leading-none font-semibold tracking-tight whitespace-nowrap xl:inline-flex">
+                {shortcutLabel}
               </kbd>
             </button>
 
@@ -130,7 +175,10 @@ export function Navbar() {
               title={t("switchLanguage")}
               className="border-border-subtle bg-surface/70 text-foreground hover:border-border-strong focus-visible:ring-gold-bright tactile-press inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
             >
-              <Globe className="text-muted h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Globe
+                className="text-muted h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span className="uppercase">{locale}</span>
             </button>
 
