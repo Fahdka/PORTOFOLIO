@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact/contact-form";
 import { DirectChannelsBar } from "@/components/contact/direct-channels-bar";
 import { RequestCvButton } from "@/components/cv/request-cv-button";
-import { SectionReveal } from "@/components/motion/reveal";
+import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
 
@@ -59,9 +59,9 @@ export async function Contact({ locale }: ContactProps) {
           <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <h2 className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
             {t("heading")}
-          </h2>
+          </MaskedHeading>
           <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
             {t("subtitle")}
           </p>

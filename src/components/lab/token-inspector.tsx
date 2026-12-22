@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Accessibility, Sparkles } from "lucide-react";
+import { Accessibility, Layers } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useTranslations } from "next-intl";
 import { motionSprings } from "@/lib/motion";
@@ -205,11 +205,20 @@ export function TokenInspector({
             <div className="relative z-10 flex items-center justify-between gap-4">
               <div className="space-y-1">
                 <span className="text-gold-text inline-flex items-center gap-1.5 font-sans text-xs font-semibold">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Layers
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   <span>{t("tiltCardLabel")}</span>
                 </span>
                 <p className="font-display text-foreground text-base font-bold tracking-[-0.02em]">
-                  {t("tiltCardTitle")}
+                  <span className="hidden can-hover:inline">
+                    {t("tiltCardTitleDesktop")}
+                  </span>
+                  <span className="inline can-hover:hidden">
+                    {t("tiltCardTitleTouch")}
+                  </span>
                 </p>
                 <p className="text-muted font-sans text-xs">
                   {t("tiltCardSub")}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Calendar, Clock, Sparkles } from "lucide-react";
+import { ArrowUpRight, Bookmark, Calendar, Clock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { CategoryBadge } from "@/components/blog/category-badge";
@@ -66,15 +66,17 @@ export function BlogIndexClient({
             className={cn(
               "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
               activeCategory === "all"
-                ? "text-gold-ink font-semibold"
-                : "text-muted hover:text-foreground"
+                ? canAnimateLayout
+                  ? "text-gold-ink font-semibold"
+                  : "bg-gold-core text-gold-ink font-semibold shadow-sm"
+                : "text-muted hover:text-ink hover:bg-surface-elevated/70"
             )}
           >
             {activeCategory === "all" && (
               <motion.span
                 layoutId={canAnimateLayout ? "blog-category-pill" : undefined}
                 transition={motionSprings.snappy}
-                className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
+                className="bg-gold-core gold-glow pointer-events-none absolute inset-0 rounded-full shadow-sm"
               />
             )}
             <span className="relative z-10">{t("allCategories")}</span>
@@ -93,15 +95,17 @@ export function BlogIndexClient({
                 className={cn(
                   "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-gold-ink font-semibold"
-                    : "text-muted hover:text-foreground"
+                    ? canAnimateLayout
+                      ? "text-gold-ink font-semibold"
+                      : "bg-gold-core text-gold-ink font-semibold shadow-sm"
+                    : "text-muted hover:text-ink hover:bg-surface-elevated/70"
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId={canAnimateLayout ? "blog-category-pill" : undefined}
                     transition={motionSprings.snappy}
-                    className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
+                    className="bg-gold-core gold-glow pointer-events-none absolute inset-0 rounded-full shadow-sm"
                   />
                 )}
                 <span className="relative z-10">
@@ -148,7 +152,11 @@ export function BlogIndexClient({
                       />
                       {post.featured && (
                         <span className="text-gold-text inline-flex items-center gap-1 font-sans text-[11px] font-semibold">
-                          <Sparkles className="h-3 w-3" aria-hidden="true" />
+                          <Bookmark
+                            className="h-3 w-3"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
                           <span>{t("featuredBadge")}</span>
                         </span>
                       )}

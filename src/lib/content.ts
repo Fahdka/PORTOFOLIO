@@ -7,6 +7,7 @@ import { SITE_SETTINGS, SKILL_GROUPS } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { sanityClient } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
+import { buildFigmaEmbedUrl, sanitizeHttpUrl } from "@/lib/media-embed";
 import {
   BLOG_CATEGORIES_QUERY,
   CERTIFICATIONS_QUERY,
@@ -36,8 +37,11 @@ import type {
   ProjectArchitectureLayer,
   ProjectArchitecturePreview,
   ProjectCaseStudy,
+  ProjectDownloadItem,
+  ProjectDownloadKind,
   ProjectGalleryImage,
   ProjectMetric,
+  ProjectShowcaseItem,
   SiteSettingsData,
   SkillDomain,
   SkillGroup,
@@ -144,6 +148,33 @@ type RawPreviewDiagram = {
   footerMeta?: RawLocalizedString;
 } | null;
 
+type RawProjectDownload = {
+  _key?: string;
+  label?: RawLocalizedString;
+  kind?: string | null;
+  platform?: string | null;
+  version?: string | null;
+  fileSize?: string | null;
+  externalUrl?: string | null;
+  fileUrl?: string | null;
+  sha256?: string | null;
+};
+
+type RawProjectShowcaseItem = {
+  _key?: string;
+  _type?: string | null;
+  title?: RawLocalizedString;
+  alt?: RawLocalizedString;
+  caption?: RawLocalizedString;
+  image?: RawImageWithAlt;
+  videoUrl?: string | null;
+  videoFileUrl?: string | null;
+  poster?: RawImageWithAlt;
+  audioUrl?: string | null;
+  audioFileUrl?: string | null;
+  figmaUrl?: string | null;
+};
+
 type RawProject = {
   _id?: string;
   indexNumber?: string | null;
@@ -163,6 +194,8 @@ type RawProject = {
   isPrivateRepo?: boolean | null;
   coverImage?: RawImageWithAlt;
   gallery?: RawImageWithAlt[] | null;
+  downloads?: RawProjectDownload[] | null;
+  showcaseItems?: RawProjectShowcaseItem[] | null;
   techStack?: (string | null)[] | null;
   metrics?: RawProjectMetric[] | null;
   problem?: RawLocalizedBlockContent;
@@ -278,6 +311,14 @@ const VALID_DEPLOYMENT_STATUSES = new Set<DeploymentStatus>([
   "maintenance",
   "demo_on_request",
   "internal",
+]);
+
+const VALID_DOWNLOAD_KINDS = new Set<ProjectDownloadKind>([
+  "apk",
+  "desktop",
+  "web",
+  "archive",
+  "document",
 ]);
 
 const VALID_EXPERIENCE_CATEGORIES = new Set<ExperienceCategory>([
@@ -741,6 +782,118 @@ function mapProject(raw: NonNullable<RawProject>): ProjectCaseStudy | null {
         .filter((item): item is ProjectGalleryImage => item !== null)
     : [];
 
+  const downloads: ProjectDownloadItem[] = Array.isArray(raw.downloads)
+    ? raw.downloads
+        .map((item, index): ProjectDownloadItem | null => {
+          const url =
+            sanitizeHttpUrl(item.externalUrl) ?? sanitizeHttpUrl(item.fileUrl);
+          if (!url) return null;
+          const kindRaw = item.kind ?? "archive";
+          const kind: ProjectDownloadKind = VALID_DOWNLOAD_KINDS.has(
+            kindRaw as ProjectDownloadKind
+          )
+            ? (kindRaw as ProjectDownloadKind)
+            : "archive";
+          return {
+            id: nonEmptyString(item._key) ?? `download-${index + 1}`,
+            label: resolveLocalized(item.label, {
+              en: "Release Download",
+              id: "Unduhan Rilis",
+            }),
+            kind,
+            platform: nonEmptyString(item.platform),
+            version: nonEmptyString(item.version),
+            fileSize: nonEmptyString(item.fileSize),
+            url,
+            sha256: nonEmptyString(item.sha256),
+          };
+        })
+        .filter((item): item is ProjectDownloadItem => item !== null)
+    : [];
+
+  const showcaseItems: ProjectShowcaseItem[] = Array.isArray(raw.showcaseItems)
+    ? raw.showcaseItems
+        .map((item, index): ProjectShowcaseItem | null => {
+          const id = nonEmptyString(item._key) ?? `showcase-${index + 1}`;
+
+          if (item._type === "galleryImage") {
+            if (!item.image?.asset) return null;
+            const url = urlForImage(item.image as SanityImageSource, {
+              width: 1600,
+              quality: 85,
+            });
+            if (!url) return null;
+            return {
+              id,
+              type: "galleryImage",
+              url,
+              alt: resolveOptionalLocalized(item.alt),
+              caption: resolveOptionalLocalized(item.caption),
+            };
+          }
+
+          if (item._type === "videoShowcase") {
+            const videoUrl =
+              sanitizeHttpUrl(item.videoUrl) ??
+              sanitizeHttpUrl(item.videoFileUrl);
+            if (!videoUrl) return null;
+            const posterUrl = item.poster?.asset
+              ? urlForImage(item.poster as SanityImageSource, {
+                  width: 1400,
+                  quality: 82,
+                })
+              : null;
+            return {
+              id,
+              type: "videoShowcase",
+              title: resolveLocalized(item.title, {
+                en: "Video Walkthrough",
+                id: "Video Demo",
+              }),
+              caption: resolveOptionalLocalized(item.caption),
+              videoUrl,
+              posterUrl,
+            };
+          }
+
+          if (item._type === "audioShowcase") {
+            const audioUrl =
+              sanitizeHttpUrl(item.audioFileUrl) ??
+              sanitizeHttpUrl(item.audioUrl);
+            if (!audioUrl) return null;
+            return {
+              id,
+              type: "audioShowcase",
+              title: resolveLocalized(item.title, {
+                en: "Audio Walkthrough",
+                id: "Penjelasan Audio",
+              }),
+              caption: resolveOptionalLocalized(item.caption),
+              audioUrl,
+            };
+          }
+
+          if (item._type === "figmaEmbed") {
+            const figma = buildFigmaEmbedUrl(item.figmaUrl);
+            if (!figma) return null;
+            return {
+              id,
+              type: "figmaEmbed",
+              title: resolveLocalized(item.title, {
+                en: "Interactive Prototype",
+                id: "Prototipe Interaktif",
+              }),
+              caption: resolveOptionalLocalized(item.caption),
+              shareUrl: figma.shareUrl,
+              embedUrl: figma.embedUrl,
+            };
+          }
+
+          return null;
+        })
+        .filter((item): item is ProjectShowcaseItem => item !== null)
+    : [];
+
   const techStack = Array.isArray(raw.techStack)
     ? raw.techStack
         .map((item) => nonEmptyString(item))
@@ -792,6 +945,8 @@ function mapProject(raw: NonNullable<RawProject>): ProjectCaseStudy | null {
     coverImage,
     coverImageAlt: resolveOptionalLocalized(raw.coverImage?.alt),
     gallery: gallery.length > 0 ? gallery : undefined,
+    downloads: downloads.length > 0 ? downloads : undefined,
+    showcaseItems: showcaseItems.length > 0 ? showcaseItems : undefined,
     techStack: techStack.length > 0 ? techStack : (localFallback?.techStack ?? []),
     metrics,
     problem: resolveLocalizedParagraphs(

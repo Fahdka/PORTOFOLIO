@@ -49,12 +49,15 @@
   "Hero": {
     "headline": "Fahd Khalaf Raissa",
     "roleBadge": "Full-Stack Product Engineer",
+    "identityLocation": "Batam, Indonesia",
     "subheadline": "Building end-to-end web products—from resilient backend architecture and database design to tactile, high-performance interfaces.",
-    "ctaPrimary": "Explore Selected Works",
+    "ctaPrimary": "Explore Works",
     "ctaSecondary": "Let's Build",
     "requestCv": "Request Full CV",
     "downloadCv": "Download CV (PDF)",
-    "dragHint": "Interactive stack · drag or hover",
+    "dragHint": "Interactive playground · drag pills freely",
+    "dragHintDesktop": "Interactive playground · drag pills freely",
+    "dragHintMobile": "Drag pills freely in this area",
     "featuredLabel": "Featured Case Studies"
   },
   "Projects": {
@@ -63,11 +66,16 @@
     "subtitle": "Production systems and architecture case studies documented with verified engineering decisions, constraints, and outcomes.",
     "viewAll": "View All Projects",
     "blogQuickLink": "Engineering Blog",
+    "labQuickLink": "Lab",
     "archiveTitle": "Projects Archive",
     "archiveSubtitle": "Complete index of verified production systems and architectural builds.",
     "backHome": "Back to Home",
     "readCaseStudy": "Read Case Study",
     "swipeHint": "Swipe to explore",
+    "railPrev": "Previous project",
+    "railNext": "Next project",
+    "railHintDesktop": "Drag, swipe, or use arrows to explore",
+    "railHintMobile": "Swipe to explore",
     "moreStack": "+{count}",
     "status": {
       "live": "Live",
@@ -97,7 +105,32 @@
     },
     "nextCaseStudy": "Next Case Study",
     "galleryHeading": "Production Gallery",
-    "diagramNote": "System Architecture Overview"
+    "diagramNote": "System Architecture Overview",
+    "downloadsHeading": "App Releases & Downloads",
+    "downloadAction": "Download",
+    "openLinkAction": "Open",
+    "copySha": "Copy SHA-256",
+    "copiedSha": "SHA-256 Copied",
+    "downloadKinds": {
+      "apk": "Android APK",
+      "desktop": "Desktop App",
+      "web": "Web App",
+      "archive": "Archive",
+      "document": "Document"
+    },
+    "showcaseHeading": "Multimedia Showcase",
+    "playVideo": "Play Video",
+    "videoFacadeNote": "Click to load video player",
+    "audioPlay": "Play audio",
+    "audioPause": "Pause audio",
+    "audioMute": "Mute",
+    "audioUnmute": "Unmute",
+    "figmaLoad": "Load Interactive Prototype",
+    "figmaOpen": "Open in Figma",
+    "figmaUnload": "Close Embed",
+    "figmaFacadeNote": "Interactive Figma canvas loads on demand to keep page lightweight.",
+    "zoomImage": "Inspect full image",
+    "closeLightbox": "Close preview"
   },
   "About": {
     "eyebrow": "About & Stack",
@@ -107,7 +140,27 @@
     "coreHeading": "Core Stack",
     "coreBadge": "Production Ready",
     "exploringHeading": "Familiar / Exploring",
-    "exploringBadge": "Active Growth"
+    "exploringBadge": "Active Growth",
+    "flipCard": {
+      "leadPrefix": "Building end-to-end web products—from resilient backend architecture to",
+      "leadAccent": "tactile, high-performance interfaces.",
+      "proofTestsLabel": "225/225 Tests",
+      "proofTestsSub": "YNG Apparel",
+      "proofEduLabel": "IT Student",
+      "proofEduSub": "Universitas Internasional Batam",
+      "proofWorkLabel": "Full-Time Operations",
+      "proofWorkSub": "PT Kiens Kapupon Internasional",
+      "flipToBack": "Flip for Bio & Background",
+      "flipToFront": "Flip to Front",
+      "backEyebrow": "Bio & Background",
+      "summaryLabel": "Profile Summary",
+      "eduSmkTitle": "SMK Negeri 7 Batam",
+      "eduSmkSub": "Software Engineering (89.15 Avg)",
+      "eduUibTitle": "Universitas Internasional Batam",
+      "eduUibSub": "B.Sc. Information Technology (Evening Class)",
+      "workKiensTitle": "PT Kiens Kapupon Internasional",
+      "workKiensSub": "Full-Time Admin Warehouse (May 2026–Present)"
+    }
   },
   "Experience": {
     "eyebrow": "Timeline",
@@ -132,6 +185,10 @@
     "upcomingNote": "Currently completing additional coursework in AI Engineering (Dicoding/IDCamp) and Cloud Computing (AWS Academy).",
     "openPreview": "Inspect Certificate",
     "emptyCategory": "No credentials listed in this category yet.",
+    "railPrev": "Previous credential",
+    "railNext": "Next credential",
+    "railHintDesktop": "Drag or use arrows to browse credentials",
+    "railHintMobile": "Swipe to browse credentials",
     "filters": {
       "all": "All",
       "web_engineering": "Web Engineering",
@@ -255,9 +312,13 @@
       "impulseLabel": "Spring impulse track",
       "triggerImpulse": "Trigger Impulse",
       "magneticButton": "Magnetic Action",
-      "magneticHint": "Move pointer or tap near button to feel spring pull",
+      "magneticHint": "Move cursor near button to feel spring pull",
+      "magneticHintDesktop": "Move cursor near button to feel spring pull",
+      "magneticHintTouch": "Tap and hold button to feel spring response",
       "reducedActiveHint": "Reduced motion enabled — instant transitions",
-      "dragHint": "Drag any pill and release to snap back"
+      "dragHint": "Drag any pill and release to snap back",
+      "dragHintDesktop": "Drag any pill and release to snap back",
+      "dragHintTouch": "Touch & drag any pill, then release"
     },
     "shader": {
       "eyebrow": "60fps Canvas & Ripple",
@@ -274,7 +335,9 @@
         "airy": "Airy"
       },
       "canvasAriaLabel": "Interactive micro-dot matrix canvas with blue and gold spotlight and ripple waves",
-      "clickHint": "Move cursor or tap anywhere for ripple",
+      "clickHint": "Move cursor or click anywhere for ripple",
+      "clickHintDesktop": "Move cursor or click anywhere for ripple",
+      "clickHintTouch": "Tap or drag anywhere for ripple",
       "staticMode": "Reduced motion · static render mode",
       "pulsesLabel": "{count} pulse waves triggered",
       "emitPulse": "Emit Pulse"
@@ -286,7 +349,9 @@
       "a11yReduced": "Reduced",
       "a11yFull": "Full Motion",
       "tiltCardLabel": "3D Perspective Card",
-      "tiltCardTitle": "Hover or touch to inspect surface tilt",
+      "tiltCardTitle": "Move cursor to inspect surface tilt",
+      "tiltCardTitleDesktop": "Move cursor to inspect surface tilt",
+      "tiltCardTitleTouch": "Touch & drag to inspect surface tilt",
       "tiltCardSub": "Automatically locks to 0° under prefers-reduced-motion.",
       "magneticCta": "Gold Glow CTA",
       "magneticLabel": "Magnetic button",
@@ -297,6 +362,7 @@
   "CommandPalette": {
     "ariaLabel": "Command palette",
     "placeholder": "Search pages, case studies, blog posts, or quick actions...",
+    "placeholderMobile": "Search pages & works...",
     "close": "Close command palette",
     "empty": "No matching commands or pages found.",
     "groups": {
@@ -307,6 +373,7 @@
     },
     "pages": {
       "home": "Home",
+      "about": "About & Background",
       "services": "Let's Build / Services",
       "projects": "Projects Archive",
       "blog": "Technical Blog",

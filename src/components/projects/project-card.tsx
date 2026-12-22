@@ -27,6 +27,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
   return (
     <SpotlightCard
       as="article"
+      tilt
       className="group border-border-subtle bg-surface/90 hover:border-gold-core/45 flex h-full min-w-0 flex-col rounded-2xl border backdrop-blur-sm"
     >
       <SmartLink
@@ -120,6 +121,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
             <span>{t("readCaseStudy")}</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
           </div>

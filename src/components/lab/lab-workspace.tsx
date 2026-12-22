@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Accessibility, Layers, Sliders, Sparkles } from "lucide-react";
+import { Accessibility, Layers, Radio, Sliders } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { SpringPhysicsSandbox } from "@/components/lab/spring-physics-sandbox";
@@ -18,7 +18,7 @@ const LAB_TABS: ReadonlyArray<{
 }> = [
   { id: "all", icon: Layers },
   { id: "physics", icon: Sliders },
-  { id: "shader", icon: Sparkles },
+  { id: "shader", icon: Radio },
   { id: "tokens", icon: Accessibility },
 ];
 
@@ -94,18 +94,24 @@ export function LabWorkspace() {
                 className={cn(
                   "focus-visible:ring-gold-bright tactile-press relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
                   isActive
-                    ? "text-gold-ink font-semibold"
-                    : "text-muted hover:text-foreground"
+                    ? canAnimateLayout
+                      ? "text-gold-ink font-semibold"
+                      : "bg-gold-core text-gold-ink font-semibold shadow-sm"
+                    : "text-muted hover:text-ink hover:bg-surface-elevated/70"
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId={canAnimateLayout ? "lab-tab-pill" : undefined}
                     transition={motionSprings.snappy}
-                    className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
+                    className="bg-gold-core gold-glow pointer-events-none absolute inset-0 rounded-full shadow-sm"
                   />
                 )}
-                <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                <Icon
+                  className="relative z-10 h-3.5 w-3.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <span className="relative z-10">{t(`tabs.${id}`)}</span>
               </button>
             );

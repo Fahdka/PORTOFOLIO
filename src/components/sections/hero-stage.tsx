@@ -1,192 +1,189 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { Link } from "@/i18n/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { motionSprings } from "@/lib/motion";
-import { useSmartNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import type { DeploymentStatus } from "@/types/portfolio";
-
-export type HeroFeaturedCard = {
-  slug: string;
-  title: string;
-  tagline: string;
-  year: string;
-  deploymentStatus: DeploymentStatus;
-  statusLabel: string;
-  previewHighlights: string[];
-};
 
 const STACK_PILLS = [
   {
     label: "React",
-    className:
-      "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    tone: "sapphire",
   },
   {
     label: "TypeScript",
-    className:
-      "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    tone: "sapphire",
   },
   {
     label: "Node.js",
-    className:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    tone: "sapphire",
   },
   {
     label: "GraphQL",
-    className:
-      "border-pink-500/30 bg-pink-500/10 text-pink-700 dark:text-pink-300",
+    tone: "gold",
   },
   {
     label: "PostgreSQL",
-    className:
-      "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+    tone: "gold",
   },
   {
     label: "DevOps & Nginx",
-    className: "border-gold-core/40 bg-gold-core/10 text-gold-text",
+    tone: "gold",
   },
   {
     label: "Motion",
-    className:
-      "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    tone: "sapphire",
   },
 ] as const;
 
+const PILL_TONE_CLASSES = {
+  sapphire:
+    "border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+  gold: "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+} as const;
+
+type DraggableStackPillProps = {
+  label: string;
+  tone: "sapphire" | "gold";
+  constraintsRef: React.RefObject<HTMLElement | null>;
+  resetEpoch: number;
+  reducedMotion: boolean;
+};
+
+function DraggableStackPill({
+  label,
+  tone,
+  constraintsRef,
+  resetEpoch,
+  reducedMotion,
+}: DraggableStackPillProps) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  useEffect(() => {
+    if (resetEpoch === 0) return;
+    x.set(0);
+    y.set(0);
+  }, [resetEpoch, x, y]);
+
+  return (
+    <motion.span
+      drag={!reducedMotion}
+      dragConstraints={constraintsRef}
+      dragSnapToOrigin={false}
+      dragElastic={0.14}
+      dragMomentum={true}
+      style={{ x, y }}
+      initial={false}
+      whileHover={reducedMotion ? undefined : { scale: 1.05, y: -1 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+      whileDrag={reducedMotion ? undefined : { scale: 1.06, zIndex: 30 }}
+      transition={motionSprings.snappy}
+      data-cursor="pointer"
+      className={cn(
+        "relative z-10 inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium shadow-xs backdrop-blur-sm transition-shadow select-none hover:shadow-md",
+        !reducedMotion && "cursor-grab touch-none active:cursor-grabbing",
+        PILL_TONE_CLASSES[tone]
+      )}
+    >
+      {label}
+    </motion.span>
+  );
+}
+
 type HeroStageProps = {
-  cards: HeroFeaturedCard[];
-  dragHint: string;
-  featuredLabel: string;
+  children: ReactNode;
+  dragHintDesktop: string;
+  dragHintMobile: string;
 };
 
 export function HeroStage({
-  cards,
-  dragHint,
-  featuredLabel,
+  children,
+  dragHintDesktop,
+  dragHintMobile,
 }: HeroStageProps) {
-  const trayRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-  const { handleLinkClick } = useSmartNavigation();
-  const [dragArmed, setDragArmed] = useState(false);
-  const canDrag = !reducedMotion && dragArmed;
+  const playgroundRef = useRef<HTMLElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+  const [resetEpoch, setResetEpoch] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: playgroundRef,
+    offset: ["start start", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+
+  useEffect(() => {
+    const target = playgroundRef.current;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+
+    let wasVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (!entry.isIntersecting && wasVisible) {
+          wasVisible = false;
+          setResetEpoch((prev) => prev + 1);
+        } else if (entry.isIntersecting) {
+          wasVisible = true;
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="mt-12 space-y-12 sm:mt-14">
-      {/* Clean Tech Stack Pills */}
-      <div className="space-y-2.5">
+    <section
+      ref={playgroundRef}
+      className="relative mx-auto max-w-6xl overflow-x-clip px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-14"
+    >
+      {/* Subtle scroll-parallax ambient wash behind hero (never delays h1 LCP) */}
+      <motion.div
+        aria-hidden="true"
+        style={reducedMotion ? undefined : { y: parallaxY }}
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full overflow-hidden will-change-transform"
+      >
         <div
-          ref={trayRef}
-          onPointerEnter={(event) => {
-            if (event.pointerType !== "touch" && !reducedMotion) {
-              setDragArmed(true);
-            }
+          className="absolute inset-x-0 -top-12 mx-auto h-[340px] max-w-4xl rounded-full opacity-70 blur-3xl sm:h-[420px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 55% at 38% 40%, rgba(59,130,246,0.22), transparent 72%), radial-gradient(ellipse 46% 45% at 68% 48%, rgba(212,175,55,0.16), transparent 74%)",
           }}
-          className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 px-1 py-1 sm:gap-2.5"
-        >
+        />
+      </motion.div>
+
+      {/* Main Hero Copy & Single CTA */}
+      {children}
+
+      {/* Free-Drag Stack Pills Playground */}
+      <div className="mt-10 space-y-3 sm:mt-12">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 px-1 py-1 sm:gap-2.5">
           {STACK_PILLS.map((pill) => (
-            <motion.span
+            <DraggableStackPill
               key={pill.label}
-              drag={canDrag}
-              dragConstraints={canDrag ? trayRef : undefined}
-              dragElastic={0.18}
-              dragSnapToOrigin
-              initial={false}
-              whileHover={reducedMotion ? undefined : { scale: 1.07, y: -2 }}
-              whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-              transition={motionSprings.snappy}
-              data-cursor="pointer"
-              className={cn(
-                "inline-flex items-center rounded-full border px-3 py-1.5 font-sans text-xs font-medium shadow-xs backdrop-blur-sm transition-shadow select-none hover:shadow-md",
-                !reducedMotion && "cursor-grab active:cursor-grabbing",
-                pill.className
-              )}
-            >
-              {pill.label}
-            </motion.span>
+              label={pill.label}
+              tone={pill.tone}
+              constraintsRef={playgroundRef}
+              resetEpoch={resetEpoch}
+              reducedMotion={reducedMotion}
+            />
           ))}
         </div>
 
-        <p className="text-muted hidden text-center font-sans text-[11px] sm:block">
-          {dragHint}
+        <p className="text-muted text-center font-sans text-[11px]">
+          <span className="hidden can-hover:inline">{dragHintDesktop}</span>
+          <span className="inline can-hover:hidden">{dragHintMobile}</span>
         </p>
       </div>
-
-      {/* Featured Case Study Preview Cards (No tilt badges, no traffic-light dots, no truncation) */}
-      <div className="space-y-4">
-        <p className="text-muted text-center font-sans text-xs font-semibold tracking-wide">
-          {featuredLabel}
-        </p>
-
-        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2 md:gap-6">
-          {cards.map((card) => {
-            const dotClass =
-              card.deploymentStatus === "live"
-                ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
-                : "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]";
-
-            return (
-              <SpotlightCard
-                key={card.slug}
-                className="group border-border-strong bg-surface/90 h-full rounded-2xl border backdrop-blur-md hover:border-gold-core/45"
-                style={{ boxShadow: "var(--shadow-pill)" }}
-              >
-                <Link
-                  href={`/projects/${card.slug}`}
-                  onClick={handleLinkClick(`/projects/${card.slug}`)}
-                  data-cursor="case"
-                  className="focus-visible:ring-gold-bright relative z-10 flex h-full flex-col justify-between gap-5 rounded-2xl p-5 outline-none focus-visible:ring-2 focus-visible:outline-none sm:p-6"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-muted inline-flex items-center gap-1.5 font-sans text-xs font-medium">
-                        <span
-                          aria-hidden="true"
-                          className={cn("h-1.5 w-1.5 rounded-full", dotClass)}
-                        />
-                        <span>{card.statusLabel}</span>
-                      </span>
-                      <span className="text-muted font-mono text-[11px]">
-                        {card.year}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-foreground group-hover:text-gold-text text-lg font-bold tracking-[-0.025em] transition-colors sm:text-xl">
-                      {card.title}
-                    </h3>
-
-                    <p className="text-muted font-sans text-sm leading-relaxed">
-                      {card.tagline}
-                    </p>
-                  </div>
-
-                  {/* Micro-Dot Metric Strip */}
-                  <div className="border-border-subtle bg-canvas/85 bg-micro-dot-matrix flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {card.previewHighlights.map((highlight) => (
-                        <span
-                          key={highlight}
-                          className="border-border-subtle bg-surface/95 text-foreground rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap"
-                        >
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
-
-                    <ArrowUpRight
-                      className="text-muted group-hover:text-gold-text h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              </SpotlightCard>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -49,6 +49,64 @@ export interface ProjectGalleryImage {
   caption?: Localized<string>;
 }
 
+export type ProjectDownloadKind =
+  | "apk"
+  | "desktop"
+  | "web"
+  | "archive"
+  | "document";
+
+export interface ProjectDownloadItem {
+  id: string;
+  label: Localized<string>;
+  kind: ProjectDownloadKind;
+  platform?: string;
+  version?: string;
+  fileSize?: string;
+  url: string;
+  sha256?: string;
+}
+
+export interface ProjectShowcaseGalleryImage {
+  id: string;
+  type: "galleryImage";
+  url: string;
+  alt?: Localized<string>;
+  caption?: Localized<string>;
+}
+
+export interface ProjectShowcaseVideo {
+  id: string;
+  type: "videoShowcase";
+  title: Localized<string>;
+  caption?: Localized<string>;
+  videoUrl: string;
+  posterUrl?: string | null;
+}
+
+export interface ProjectShowcaseAudio {
+  id: string;
+  type: "audioShowcase";
+  title: Localized<string>;
+  caption?: Localized<string>;
+  audioUrl: string;
+}
+
+export interface ProjectShowcaseFigma {
+  id: string;
+  type: "figmaEmbed";
+  title: Localized<string>;
+  caption?: Localized<string>;
+  shareUrl: string;
+  embedUrl: string;
+}
+
+export type ProjectShowcaseItem =
+  | ProjectShowcaseGalleryImage
+  | ProjectShowcaseVideo
+  | ProjectShowcaseAudio
+  | ProjectShowcaseFigma;
+
 export interface ProjectCaseStudy {
   id: string;
   indexNumber: string;
@@ -69,6 +127,8 @@ export interface ProjectCaseStudy {
   coverImage?: string | null;
   coverImageAlt?: Localized<string>;
   gallery?: ProjectGalleryImage[];
+  downloads?: ProjectDownloadItem[];
+  showcaseItems?: ProjectShowcaseItem[];
   techStack: string[];
   metrics: ProjectMetric[];
   problem: Localized<string[]>;

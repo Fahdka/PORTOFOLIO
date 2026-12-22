@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   Loader2,
   Send,
-  Sparkles,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -191,7 +191,11 @@ export function ContactForm() {
 
         {prefillBadge && (
           <div className="border-gold-core/45 bg-gold-core/10 text-gold-text inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-[11px] font-semibold">
-            <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <SlidersHorizontal
+              className="h-3 w-3 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span className="truncate">{t("prefillBadge")}</span>
             <button
               type="button"

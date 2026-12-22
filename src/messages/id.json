@@ -49,12 +49,15 @@
   "Hero": {
     "headline": "Fahd Khalaf Raissa",
     "roleBadge": "Full-Stack Product Engineer",
+    "identityLocation": "Batam, Indonesia",
     "subheadline": "Merancang dan membangun produk web end-to-end—dari arsitektur backend dan pemodelan database yang tangguh hingga antarmuka interaktif berperforma tinggi.",
-    "ctaPrimary": "Lihat Karya Pilihan",
+    "ctaPrimary": "Jelajahi Karya",
     "ctaSecondary": "Mulai Proyek",
     "requestCv": "Minta Akses CV",
     "downloadCv": "Unduh CV (PDF)",
-    "dragHint": "Stack interaktif · geser atau arahkan",
+    "dragHint": "Area interaktif · geser pill bebas",
+    "dragHintDesktop": "Area interaktif · geser pill bebas",
+    "dragHintMobile": "Geser pill bebas di area ini",
     "featuredLabel": "Studi Kasus Unggulan"
   },
   "Projects": {
@@ -63,11 +66,16 @@
     "subtitle": "Sistem produksi dan studi kasus arsitektur yang didokumentasikan lengkap dengan keputusan rekayasa, batasan teknis, serta metrik terverifikasi.",
     "viewAll": "Lihat Semua Proyek",
     "blogQuickLink": "Blog Rekayasa",
+    "labQuickLink": "Lab",
     "archiveTitle": "Arsip Proyek",
     "archiveSubtitle": "Indeks lengkap sistem produksi dan karya arsitektur terverifikasi.",
     "backHome": "Kembali ke Beranda",
     "readCaseStudy": "Baca Studi Kasus",
     "swipeHint": "Geser untuk melihat",
+    "railPrev": "Proyek sebelumnya",
+    "railNext": "Proyek berikutnya",
+    "railHintDesktop": "Geser atau gunakan panah untuk menjelajah",
+    "railHintMobile": "Geser untuk melihat",
     "moreStack": "+{count}",
     "status": {
       "live": "Live",
@@ -97,7 +105,32 @@
     },
     "nextCaseStudy": "Studi Kasus Berikutnya",
     "galleryHeading": "Galeri Produksi",
-    "diagramNote": "Ringkasan Arsitektur Sistem"
+    "diagramNote": "Ringkasan Arsitektur Sistem",
+    "downloadsHeading": "Rilis Aplikasi & Unduhan",
+    "downloadAction": "Unduh",
+    "openLinkAction": "Buka",
+    "copySha": "Salin SHA-256",
+    "copiedSha": "SHA-256 Tersalin",
+    "downloadKinds": {
+      "apk": "Android APK",
+      "desktop": "Aplikasi Desktop",
+      "web": "Aplikasi Web",
+      "archive": "Arsip",
+      "document": "Dokumen"
+    },
+    "showcaseHeading": "Showcase Multimedia",
+    "playVideo": "Putar Video",
+    "videoFacadeNote": "Pilih untuk memuat pemutar video",
+    "audioPlay": "Putar audio",
+    "audioPause": "Jeda audio",
+    "audioMute": "Bisukan",
+    "audioUnmute": "Aktifkan suara",
+    "figmaLoad": "Muat Prototipe Interaktif",
+    "figmaOpen": "Buka di Figma",
+    "figmaUnload": "Tutup Pratinjau",
+    "figmaFacadeNote": "Kanvas Figma interaktif hanya dimuat saat diminta agar halaman tetap ringan.",
+    "zoomImage": "Perbesar gambar",
+    "closeLightbox": "Tutup pratinjau"
   },
   "About": {
     "eyebrow": "Tentang & Stack",
@@ -107,7 +140,27 @@
     "coreHeading": "Core Stack",
     "coreBadge": "Siap Produksi",
     "exploringHeading": "Familiar / Exploring",
-    "exploringBadge": "Sedang Didalami"
+    "exploringBadge": "Sedang Didalami",
+    "flipCard": {
+      "leadPrefix": "Membangun produk web end-to-end—dari arsitektur backend yang tangguh hingga",
+      "leadAccent": "antarmuka taktil berperforma tinggi.",
+      "proofTestsLabel": "225/225 Tes Lulus",
+      "proofTestsSub": "YNG Apparel",
+      "proofEduLabel": "Mahasiswa S1 TI",
+      "proofEduSub": "Universitas Internasional Batam",
+      "proofWorkLabel": "Operasional Full-Time",
+      "proofWorkSub": "PT Kiens Kapupon Internasional",
+      "flipToBack": "Balik untuk Bio & Latar Belakang",
+      "flipToFront": "Kembali ke Depan",
+      "backEyebrow": "Bio & Latar Belakang",
+      "summaryLabel": "Ringkasan Profil",
+      "eduSmkTitle": "SMK Negeri 7 Batam",
+      "eduSmkSub": "Rekayasa Perangkat Lunak (Rata-Rata 89,15)",
+      "eduUibTitle": "Universitas Internasional Batam",
+      "eduUibSub": "S1 Teknologi Informasi (Kelas Malam)",
+      "workKiensTitle": "PT Kiens Kapupon Internasional",
+      "workKiensSub": "Admin Warehouse Full-Time (Mei 2026–Sekarang)"
+    }
   },
   "Experience": {
     "eyebrow": "Linimasa",
@@ -127,11 +180,15 @@
     "subtitle": "Pilihan skor ujian, uji kompetensi keahlian, dan sertifikasi teknis.",
     "viewAll": "Lihat Arsip Lengkap",
     "archiveTitle": "Arsip Sertifikasi",
-    "archiveSubtitle": "Filter kredensial berdasarkan bidang dan klik kartu untuk meninjau detail sertifikat.",
+    "archiveSubtitle": "Filter kredensial berdasarkan bidang dan pilih kartu untuk meninjau detail sertifikat.",
     "backHome": "Kembali ke Beranda",
     "upcomingNote": "Saat ini sedang menyelesaikan jalur pembelajaran lanjutan di bidang AI Engineering (Dicoding/IDCamp) dan Cloud Computing (AWS Academy).",
     "openPreview": "Tinjau Sertifikat",
     "emptyCategory": "Belum ada kredensial pada kategori ini.",
+    "railPrev": "Sertifikat sebelumnya",
+    "railNext": "Sertifikat berikutnya",
+    "railHintDesktop": "Geser atau gunakan panah untuk melihat kredensial",
+    "railHintMobile": "Geser untuk melihat kredensial",
     "filters": {
       "all": "Semua",
       "web_engineering": "Web Engineering",
@@ -255,9 +312,13 @@
       "impulseLabel": "Lintasan impulse spring",
       "triggerImpulse": "Uji Impulse",
       "magneticButton": "Tombol Magnetik",
-      "magneticHint": "Dekatkan kursor atau sentuh untuk tarikan spring",
+      "magneticHint": "Dekatkan kursor ke tombol untuk tarikan spring",
+      "magneticHintDesktop": "Dekatkan kursor ke tombol untuk tarikan spring",
+      "magneticHintTouch": "Ketuk dan tahan tombol untuk merasakan respons spring",
       "reducedActiveHint": "Reduced motion aktif — transisi instan",
-      "dragHint": "Geser pill lalu lepas untuk memantul kembali"
+      "dragHint": "Geser pill lalu lepas untuk memantul kembali",
+      "dragHintDesktop": "Geser pill lalu lepas untuk memantul kembali",
+      "dragHintTouch": "Sentuh & geser pill lalu lepas"
     },
     "shader": {
       "eyebrow": "Kanvas 60fps & Ripple",
@@ -274,7 +335,9 @@
         "airy": "Lega"
       },
       "canvasAriaLabel": "Kanvas matriks micro-dot interaktif dengan spotlight biru dan emas serta gelombang ripple",
-      "clickHint": "Gerakkan kursor atau ketuk area mana saja untuk ripple",
+      "clickHint": "Gerakkan kursor atau klik area mana saja untuk ripple",
+      "clickHintDesktop": "Gerakkan kursor atau klik area mana saja untuk ripple",
+      "clickHintTouch": "Ketuk atau geser di area mana saja untuk ripple",
       "staticMode": "Reduced motion · mode render statis",
       "pulsesLabel": "{count} gelombang pulse dipicu",
       "emitPulse": "Picu Pulse"
@@ -286,7 +349,9 @@
       "a11yReduced": "Reduced",
       "a11yFull": "Motion Penuh",
       "tiltCardLabel": "Kartu Perspektif 3D",
-      "tiltCardTitle": "Arahkan kursor atau sentuh untuk menguji kemiringan",
+      "tiltCardTitle": "Gerakkan kursor untuk menguji kemiringan",
+      "tiltCardTitleDesktop": "Gerakkan kursor untuk menguji kemiringan",
+      "tiltCardTitleTouch": "Sentuh & geser untuk menguji kemiringan",
       "tiltCardSub": "Otomatis terkunci di 0° saat mode prefers-reduced-motion aktif.",
       "magneticCta": "CTA Gold Glow",
       "magneticLabel": "Tombol magnetik",
@@ -297,6 +362,7 @@
   "CommandPalette": {
     "ariaLabel": "Palet perintah cepat",
     "placeholder": "Cari halaman, studi kasus, artikel blog, atau aksi cepat...",
+    "placeholderMobile": "Cari halaman & karya...",
     "close": "Tutup palet perintah",
     "empty": "Tidak ada perintah atau halaman yang cocok.",
     "groups": {
@@ -307,6 +373,7 @@
     },
     "pages": {
       "home": "Beranda",
+      "about": "Tentang & Latar Belakang",
       "services": "Mulai Proyek / Layanan",
       "projects": "Arsip Proyek",
       "blog": "Blog Teknis",

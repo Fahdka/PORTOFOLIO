@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CertificationsGrid } from "@/components/certifications/certifications-grid";
 import { SmartLink } from "@/components/layout/smart-link";
-import { SectionReveal } from "@/components/motion/reveal";
+import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
 import type { AppLocale } from "@/i18n/routing";
 import { getFeaturedCertifications } from "@/lib/content";
 
@@ -19,7 +19,7 @@ export async function Certifications({ locale }: CertificationsProps) {
   return (
     <section
       id="certifications"
-      className="mx-auto max-w-6xl scroll-mt-7 px-4 py-20 sm:scroll-mt-3 sm:px-6 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-7 overflow-x-clip px-4 py-20 sm:scroll-mt-3 sm:px-6 sm:py-24"
     >
       <SectionReveal>
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -27,9 +27,9 @@ export async function Certifications({ locale }: CertificationsProps) {
             <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
               {t("eyebrow")}
             </span>
-            <h2 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+            <MaskedHeading className="font-display text-foreground text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
               {t("heading")}
-            </h2>
+            </MaskedHeading>
             <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
               {t("subtitle")}
             </p>
@@ -48,7 +48,12 @@ export async function Certifications({ locale }: CertificationsProps) {
           </SmartLink>
         </div>
 
-        <CertificationsGrid items={featured} locale={locale} />
+        <CertificationsGrid
+          items={featured}
+          locale={locale}
+          layout="rail"
+          railDirection="right"
+        />
 
         <p className="text-muted mt-6 font-sans text-xs leading-relaxed">
           {t("upcomingNote")}

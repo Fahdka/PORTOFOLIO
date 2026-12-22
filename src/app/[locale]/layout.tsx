@@ -9,6 +9,7 @@ import { AmbientBackground } from "@/components/layout/ambient-background";
 import { CvModalProvider } from "@/components/cv/cv-modal-context";
 import { CommandPaletteProvider } from "@/components/layout/command-palette-context";
 import { Footer } from "@/components/layout/footer";
+import { IconProvider } from "@/components/layout/icon-provider";
 import { MobileBottomDock } from "@/components/layout/mobile-bottom-dock";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
@@ -199,33 +200,35 @@ export default async function LocaleLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            <SmoothScroll>
-              <CvModalProvider>
-                <CommandPaletteProvider
-                  projects={commandProjects}
-                  posts={commandPosts}
-                  showWhatsapp={showWhatsapp}
-                  showCvButton={siteSettings.showCvButton}
-                  publicCvUrl={publicCvUrl}
-                  emailLocal={emailLocal}
-                  emailDomain={emailDomain}
-                >
-                  <AmbientBackground />
-                  <ScrollProgressBar />
-                  <CustomCursor />
-                  <TapBloom />
-                  <Navbar />
-                  <div className="flex min-h-screen flex-col pb-24 md:pb-0">
-                    <main className="flex-1">{children}</main>
-                    <Footer
-                      ownerName={siteSettings.ownerName}
-                      location={localize(siteSettings.location, locale)}
-                    />
-                  </div>
-                  <MobileBottomDock />
-                </CommandPaletteProvider>
-              </CvModalProvider>
-            </SmoothScroll>
+            <IconProvider>
+              <SmoothScroll>
+                <CvModalProvider>
+                  <CommandPaletteProvider
+                    projects={commandProjects}
+                    posts={commandPosts}
+                    showWhatsapp={showWhatsapp}
+                    showCvButton={siteSettings.showCvButton}
+                    publicCvUrl={publicCvUrl}
+                    emailLocal={emailLocal}
+                    emailDomain={emailDomain}
+                  >
+                    <AmbientBackground />
+                    <ScrollProgressBar />
+                    <CustomCursor />
+                    <TapBloom />
+                    <Navbar />
+                    <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+                      <main className="flex-1">{children}</main>
+                      <Footer
+                        ownerName={siteSettings.ownerName}
+                        location={localize(siteSettings.location, locale)}
+                      />
+                    </div>
+                    <MobileBottomDock />
+                  </CommandPaletteProvider>
+                </CvModalProvider>
+              </SmoothScroll>
+            </IconProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

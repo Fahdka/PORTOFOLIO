@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, Copy, Play, RotateCcw, Sparkles } from "lucide-react";
+import { Activity, Check, Copy, Play, RotateCcw } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -349,7 +349,11 @@ export function SpringPhysicsSandbox({
                 }
                 className="cta-luminous-gold gold-glow flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <Activity
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </motion.span>
             </button>
           </div>
@@ -379,7 +383,18 @@ export function SpringPhysicsSandbox({
               {t("magneticButton")}
             </motion.button>
             <span className="text-muted text-center font-sans text-xs">
-              {reducedMotion ? t("reducedActiveHint") : t("magneticHint")}
+              {reducedMotion ? (
+                t("reducedActiveHint")
+              ) : (
+                <>
+                  <span className="hidden can-hover:inline">
+                    {t("magneticHintDesktop")}
+                  </span>
+                  <span className="inline can-hover:hidden">
+                    {t("magneticHintTouch")}
+                  </span>
+                </>
+              )}
             </span>
           </div>
 
@@ -412,7 +427,12 @@ export function SpringPhysicsSandbox({
               ))}
             </div>
             <span className="text-muted font-sans text-xs">
-              {t("dragHint")}
+              <span className="hidden can-hover:inline">
+                {t("dragHintDesktop")}
+              </span>
+              <span className="inline can-hover:hidden">
+                {t("dragHintTouch")}
+              </span>
             </span>
           </div>
         </div>

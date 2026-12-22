@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, FlaskConical, Home, Layers, Mail } from "lucide-react";
+import { Briefcase, Home, Layers, Mail, User } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -14,15 +14,15 @@ import {
 import { cn } from "@/lib/utils";
 
 const DOCK_ITEMS: ReadonlyArray<{
-  key: "home" | "works" | "build" | "lab" | "contact";
+  key: "home" | "works" | "about" | "build" | "contact";
   href: string;
   section: ActiveNavSection;
   icon: typeof Home;
 }> = [
   { key: "home", href: "/", section: "home", icon: Home },
   { key: "works", href: "/#works", section: "works", icon: Briefcase },
+  { key: "about", href: "/#about", section: "about", icon: User },
   { key: "build", href: "/services", section: "services", icon: Layers },
-  { key: "lab", href: "/lab", section: "lab", icon: FlaskConical },
   { key: "contact", href: "/#contact", section: "contact", icon: Mail },
 ];
 
@@ -75,6 +75,7 @@ export function MobileBottomDock() {
               )}
               <Icon
                 className="relative z-10 h-[18px] w-[18px] shrink-0"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
               <span className="relative z-10 mt-0.5 truncate">{t(key)}</span>

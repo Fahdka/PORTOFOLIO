@@ -36,3 +36,39 @@ export function SectionReveal({
     </motion.div>
   );
 }
+
+type MaskedHeadingProps = {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+};
+
+export function MaskedHeading({
+  children,
+  className,
+  delay = 0,
+}: MaskedHeadingProps) {
+  const reducedMotion = useReducedMotion();
+
+  if (reducedMotion) {
+    return <h2 className={className}>{children}</h2>;
+  }
+
+  return (
+    <h2 className={`overflow-hidden ${className ?? ""}`}>
+      <motion.span
+        className="block will-change-transform"
+        initial={{ y: "105%" }}
+        whileInView={{ y: "0%" }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 0.42,
+          ease: [0.22, 1, 0.36, 1],
+          delay,
+        }}
+      >
+        {children}
+      </motion.span>
+    </h2>
+  );
+}

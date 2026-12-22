@@ -28,7 +28,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -67,7 +67,7 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 const TOOLTIP_CLASS =
-  "pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-[11px] font-medium whitespace-nowrap text-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:block";
+  "pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 rounded-md border border-border-strong bg-surface px-2 py-1 font-sans text-[11px] font-medium whitespace-nowrap text-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 can-hover:block";
 
 export function DirectChannelsBar({
   locale,
@@ -129,9 +129,10 @@ export function DirectChannelsBar({
             rel="noopener noreferrer"
             aria-label={t("whatsappCta")}
             data-cursor="pointer"
-            className="group border-border-strong bg-canvas/85 text-emerald-600 hover:border-emerald-500/55 hover:bg-emerald-500/10 focus-visible:ring-gold-bright tactile-press relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border focus-visible:ring-2 focus-visible:outline-none dark:text-emerald-400"
+            className="group border-border-strong bg-canvas/85 text-emerald-600 hover:border-emerald-500/55 hover:bg-emerald-500/10 focus-visible:ring-gold-bright tactile-press relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-12 can-hover:w-12 can-hover:gap-0 can-hover:px-0 dark:text-emerald-400"
           >
-            <WhatsAppIcon className="h-5 w-5" />
+            <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
+            <span className="can-hover:hidden">{t("whatsappLabel")}</span>
             <span className={TOOLTIP_CLASS}>{t("whatsappLabel")}</span>
           </a>
         )}
@@ -143,9 +144,14 @@ export function DirectChannelsBar({
               onClick={handleComposeEmail}
               aria-label={t("emailCompose")}
               data-cursor="pointer"
-              className="group text-gold-text hover:bg-gold-core/15 focus-visible:ring-gold-bright tactile-press relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+              className="group text-gold-text hover:bg-gold-core/15 focus-visible:ring-gold-bright tactile-press relative flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-10 can-hover:w-10 can-hover:gap-0 can-hover:px-0"
             >
-              <Mail className="h-5 w-5" aria-hidden="true" />
+              <Mail
+                className="h-4 w-4 shrink-0 can-hover:h-5 can-hover:w-5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="can-hover:hidden">{t("emailCompose")}</span>
               <span className={TOOLTIP_CLASS}>{t("emailCompose")}</span>
             </button>
 
@@ -165,16 +171,26 @@ export function DirectChannelsBar({
                   : t("copyEmail")
               }
               data-cursor="pointer"
-              className="group text-muted hover:bg-surface hover:text-foreground focus-visible:ring-gold-bright tactile-press relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+              className="group text-muted hover:bg-surface hover:text-foreground focus-visible:ring-gold-bright tactile-press relative flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-10 can-hover:w-10 can-hover:gap-0 can-hover:px-0"
             >
               {copyStatus === "copied" ? (
                 <Check
-                  className="h-4 w-4 text-emerald-500"
+                  className="h-4 w-4 shrink-0 text-emerald-500"
+                  strokeWidth={1.75}
                   aria-hidden="true"
                 />
               ) : (
-                <Copy className="h-4 w-4" aria-hidden="true" />
+                <Copy
+                  className="h-4 w-4 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               )}
+              <span className="can-hover:hidden">
+                {copyStatus === "copied"
+                  ? t("copiedShort")
+                  : t("copyEmailShort")}
+              </span>
               <span className={TOOLTIP_CLASS}>
                 {copyStatus === "copied"
                   ? t("copiedShort")
@@ -196,15 +212,20 @@ export function DirectChannelsBar({
               rel="noopener noreferrer"
               aria-label={`${social.label} (${social.handle})`}
               data-cursor="pointer"
-              className="group border-border-strong bg-canvas/85 text-foreground hover:border-gold-core/55 hover:text-gold-text focus-visible:ring-gold-bright tactile-press relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border focus-visible:ring-2 focus-visible:outline-none"
+              className="group border-border-strong bg-canvas/85 text-foreground hover:border-gold-core/55 hover:text-gold-text focus-visible:ring-gold-bright tactile-press relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none can-hover:h-12 can-hover:w-12 can-hover:gap-0 can-hover:px-0"
             >
               {isGitHub ? (
-                <GitHubIcon className="h-5 w-5" />
+                <GitHubIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
               ) : isLinkedIn ? (
-                <LinkedInIcon className="h-5 w-5" />
+                <LinkedInIcon className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5" />
               ) : (
-                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-4.5 w-4.5 shrink-0 can-hover:h-5 can-hover:w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               )}
+              <span className="can-hover:hidden">{social.label}</span>
               <span className={TOOLTIP_CLASS}>{social.label}</span>
             </a>
           );

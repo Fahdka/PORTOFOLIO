@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { Briefcase, GraduationCap, MapPin, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Briefcase, GraduationCap, Layers, MapPin, Users } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  EXPERIENCE_TAB_EVENT,
+  consumePendingExperienceTab,
+  type ExperienceFilterValue,
+} from "@/lib/experience-tab";
 import { motionSprings } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import {
@@ -13,14 +18,22 @@ import {
   type ExperienceItem,
 } from "@/types/portfolio";
 
-type FilterValue = "all" | ExperienceCategory;
+const FILTER_OPTIONS: ReadonlyArray<{
+  value: ExperienceFilterValue;
+  icon: typeof Layers;
+}> = [
+  { value: "all", icon: Layers },
+  { value: "work", icon: Briefcase },
+  { value: "organization", icon: Users },
+  { value: "education", icon: GraduationCap },
+];
 
-const FILTER_OPTIONS: readonly FilterValue[] = [
+const VALID_FILTERS = new Set<ExperienceFilterValue>([
   "all",
   "work",
   "organization",
   "education",
-];
+]);
 
 const CATEGORY_META: Record<
   ExperienceCategory,
@@ -53,12 +66,37 @@ export function ExperienceTimeline({
 }: ExperienceTimelineProps) {
   const t = useTranslations("Experience");
   const reducedMotion = useReducedMotion();
-  const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
+  const [activeFilter, setActiveFilter] =
+    useState<ExperienceFilterValue>("all");
   const [layoutArmed, setLayoutArmed] = useState(false);
   const armLayout = () => {
     if (!layoutArmed) setLayoutArmed(true);
   };
   const canAnimateLayout = !reducedMotion && layoutArmed;
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      const pending = consumePendingExperienceTab();
+      if (pending && VALID_FILTERS.has(pending)) {
+        setActiveFilter(pending);
+      }
+    });
+
+    const handleTabEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<ExperienceFilterValue>;
+      const nextTab = customEvent.detail;
+      if (nextTab && VALID_FILTERS.has(nextTab)) {
+        consumePendingExperienceTab();
+        setActiveFilter(nextTab);
+      }
+    };
+
+    window.addEventListener(EXPERIENCE_TAB_EVENT, handleTabEvent);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener(EXPERIENCE_TAB_EVENT, handleTabEvent);
+    };
+  }, []);
 
   const filteredItems =
     activeFilter === "all"
@@ -74,9 +112,9 @@ export function ExperienceTimeline({
         onPointerEnter={armLayout}
         onFocusCapture={armLayout}
         onPointerDown={armLayout}
-        className="border-border-subtle bg-surface/80 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm sm:rounded-full"
+        className="border-border-subtle bg-surface/85 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm sm:rounded-full"
       >
-        {FILTER_OPTIONS.map((filter) => {
+        {FILTER_OPTIONS.map(({ value: filter, icon: Icon }) => {
           const isActive = activeFilter === filter;
 
           return (
@@ -88,17 +126,26 @@ export function ExperienceTimeline({
               onClick={() => setActiveFilter(filter)}
               data-cursor="pointer"
               className={cn(
-                "focus-visible:ring-gold-bright tactile-press relative cursor-pointer rounded-full px-4 py-1.5 font-sans text-xs font-medium focus-visible:ring-2 focus-visible:outline-none",
-                isActive ? "text-gold-ink font-semibold" : "text-muted hover:text-foreground"
+                "focus-visible:ring-gold-bright tactile-press relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 font-sans text-xs font-medium outline-none focus-visible:ring-2 focus-visible:outline-none",
+                isActive
+                  ? canAnimateLayout
+                    ? "text-gold-ink font-semibold"
+                    : "bg-gold-core text-gold-ink font-semibold shadow-sm"
+                  : "text-muted hover:text-ink hover:bg-surface-elevated/70"
               )}
             >
               {isActive && (
                 <motion.span
                   layoutId={canAnimateLayout ? "experience-tab-pill" : undefined}
                   transition={motionSprings.snappy}
-                  className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
+                  className="bg-gold-core gold-glow pointer-events-none absolute inset-0 rounded-full shadow-sm"
                 />
               )}
+              <Icon
+                className="relative z-10 h-3.5 w-3.5 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span className="relative z-10">{t(`filters.${filter}`)}</span>
             </button>
           );
@@ -142,7 +189,11 @@ export function ExperienceTimeline({
                           meta.badgeClass
                         )}
                       >
-                        <Icon className="h-3 w-3" aria-hidden="true" />
+                        <Icon
+                          className="h-3 w-3"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                         {t(`filters.${item.category}`)}
                       </span>
 
@@ -171,7 +222,11 @@ export function ExperienceTimeline({
                       {localize(item.period, locale)}
                     </span>
                     <span className="text-muted inline-flex items-center gap-1 font-sans text-xs">
-                      <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <MapPin
+                        className="h-3 w-3 shrink-0"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
                       <span>{item.location}</span>
                     </span>
                   </div>

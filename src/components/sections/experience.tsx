@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { SectionReveal } from "@/components/motion/reveal";
+import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 import type { AppLocale } from "@/i18n/routing";
 import { getExperiences } from "@/lib/content";
@@ -24,9 +24,9 @@ export async function Experience({ locale }: ExperienceProps) {
           <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <h2 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+          <MaskedHeading className="font-display text-foreground text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
             {t("heading")}
-          </h2>
+          </MaskedHeading>
           <p className="text-muted max-w-[60ch] font-sans text-sm leading-relaxed sm:text-base">
             {t("subtitle")}
           </p>

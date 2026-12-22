@@ -52,7 +52,7 @@ export function Navbar() {
       <div className="pointer-events-auto mx-auto max-w-6xl">
         <nav
           aria-label="Primary navigation"
-          className="border-border-subtle bg-glass flex items-center justify-between gap-2 rounded-full border px-3.5 py-2 backdrop-blur-md transition-colors sm:px-4"
+          className="border-border-subtle bg-glass flex items-center justify-between gap-2 rounded-full border px-3.5 py-2 backdrop-blur-md transition-colors sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center"
           style={{ boxShadow: "var(--shadow-pill)" }}
         >
           {/* Left: Clean lowercase wordmark */}
@@ -60,7 +60,7 @@ export function Navbar() {
             href="/"
             onClick={handleLinkClick("/")}
             data-cursor="pointer"
-            className="font-display text-foreground focus-visible:ring-gold-bright tactile-press inline-flex shrink-0 items-baseline rounded-full px-1 py-1 text-lg font-extrabold tracking-[-0.035em] focus-visible:ring-2 focus-visible:outline-none"
+            className="font-display text-foreground focus-visible:ring-gold-bright tactile-press inline-flex shrink-0 items-baseline rounded-full px-1 py-1 text-lg font-extrabold tracking-[-0.035em] focus-visible:ring-2 focus-visible:outline-none md:justify-self-start"
           >
             <span>fahdka</span>
             <span
@@ -72,7 +72,7 @@ export function Navbar() {
           </Link>
 
           {/* Center: Clean Inter Links (Desktop md+) */}
-          <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
+          <div className="hidden items-center gap-0.5 md:flex md:justify-self-center lg:gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.section;
 
@@ -103,17 +103,21 @@ export function Navbar() {
           </div>
 
           {/* Right: Search + Globe EN/ID + Theme Toggle + Desktop CTA */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:justify-self-end">
             <button
               type="button"
               onClick={toggleCommandPalette}
               data-cursor="pointer"
               aria-label={t("commandPalette")}
-              title={`${t("commandPalette")} (Ctrl/Cmd + K)`}
+              title={t("commandPalette")}
               className="border-border-subtle bg-surface/70 text-muted hover:border-border-strong hover:text-foreground focus-visible:ring-gold-bright tactile-press inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border focus-visible:ring-2 focus-visible:outline-none lg:w-auto lg:px-3"
             >
-              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <kbd className="hidden font-mono text-[10px] font-medium lg:inline">
+              <Search
+                className="h-3.5 w-3.5 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <kbd className="border-border-subtle bg-canvas/70 hidden items-center rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none font-medium lg:can-hover:inline-flex">
                 {t("searchShortcut")}
               </kbd>
             </button>

@@ -22,6 +22,7 @@ import {
   Moon,
   Search,
   Sun,
+  User,
   X,
 } from "lucide-react";
 import { useRouter as useNextRouter } from "next/navigation";
@@ -30,6 +31,7 @@ import { useCvModal } from "@/components/cv/cv-modal-context";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { useSmartNavigation } from "@/lib/navigation";
+import { useIsCompactViewport } from "@/lib/use-pointer-capability";
 import type { CommandPostItem, CommandProjectItem } from "@/types/portfolio";
 
 type CommandPaletteDialogProps = {
@@ -76,6 +78,7 @@ export function CommandPaletteDialog({
   const { navigate: smartNavigate } = useSmartNavigation();
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
+  const isCompactViewport = useIsCompactViewport();
   const inputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -215,7 +218,9 @@ export function CommandPaletteDialog({
             />
             <Command.Input
               ref={inputRef}
-              placeholder={t("placeholder")}
+              placeholder={
+                isCompactViewport ? t("placeholderMobile") : t("placeholder")
+              }
               className="text-foreground placeholder:text-muted h-14 w-full bg-transparent font-sans text-sm outline-none"
             />
             <button
@@ -252,6 +257,20 @@ export function CommandPaletteDialog({
                   <span>{t("pages.home")}</span>
                 </span>
                 <span className="text-muted font-mono text-[10px]">/</span>
+              </Command.Item>
+
+              <Command.Item
+                value={`${t("pages.about")} about tentang bio background profile profil`}
+                onSelect={() => navigate("/#about")}
+                className={ITEM_CLASS}
+              >
+                <span className="flex items-center gap-2.5">
+                  <User className="text-muted h-4 w-4" aria-hidden="true" />
+                  <span>{t("pages.about")}</span>
+                </span>
+                <span className="text-muted font-mono text-[10px]">
+                  /#about
+                </span>
               </Command.Item>
 
               <Command.Item
@@ -539,8 +558,8 @@ export function CommandPaletteDialog({
             </Command.Group>
           </Command.List>
 
-          {/* Footer Hints */}
-          <div className="border-border-subtle bg-canvas/70 text-muted flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-sans text-[11px]">
+          {/* Footer Hints (Desktop pointer-fine only) */}
+          <div className="border-border-subtle bg-canvas/70 text-muted hidden flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 font-sans text-[11px] md:can-hover:flex">
             <div className="flex items-center gap-3">
               <span>
                 <kbd className="font-mono text-[10px]">↑↓</kbd>{" "}

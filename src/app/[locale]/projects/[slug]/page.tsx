@@ -15,6 +15,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArchitecturePreview } from "@/components/projects/architecture-preview";
 import { DeploymentBadge } from "@/components/projects/deployment-badge";
 import { ProjectDetailSkeleton } from "@/components/projects/project-detail-skeleton";
+import { ProjectDownloads } from "@/components/projects/project-downloads";
+import { ProjectMediaShowcase } from "@/components/projects/project-media-showcase";
 import { SmartLink } from "@/components/layout/smart-link";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getNextProject, getProjectBySlug, getProjects } from "@/lib/content";
@@ -269,41 +271,16 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
         />
       </div>
 
-      {/* Optional Production Screenshots Gallery */}
-      {project.gallery && project.gallery.length > 0 && (
-        <section className="mt-14 space-y-5">
-          <h2 className="text-gold-text font-mono text-xs tracking-[0.12em] uppercase">
-            {t("galleryHeading")}
-          </h2>
-          <div className="grid gap-5 md:grid-cols-2">
-            {project.gallery.map((item) => (
-              <figure
-                key={item.url}
-                className="border-border-subtle bg-surface/80 overflow-hidden rounded-2xl border"
-              >
-                <div className="bg-canvas relative aspect-[16/10] w-full">
-                  <Image
-                    src={item.url}
-                    alt={
-                      item.alt
-                        ? localize(item.alt, typedLocale)
-                        : localize(project.title, typedLocale)
-                    }
-                    fill
-                    sizes="(max-width: 768px) 100vw, 480px"
-                    className="object-cover"
-                  />
-                </div>
-                {item.caption && (
-                  <figcaption className="text-muted px-4 py-3 font-mono text-[11px]">
-                    {localize(item.caption, typedLocale)}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Optional App Releases & Downloads */}
+      <ProjectDownloads downloads={project.downloads} locale={typedLocale} />
+
+      {/* Optional Rich Multimedia Showcase (falls back seamlessly to legacy gallery) */}
+      <ProjectMediaShowcase
+        showcaseItems={project.showcaseItems}
+        legacyGallery={project.gallery}
+        projectTitle={localize(project.title, typedLocale)}
+        locale={typedLocale}
+      />
 
       {/* Narrative Case Study Sections */}
       <div className="mt-16 space-y-16">

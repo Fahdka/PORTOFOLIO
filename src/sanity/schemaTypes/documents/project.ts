@@ -118,7 +118,9 @@ export const project = defineType({
     }),
     defineField({
       name: "gallery",
-      title: "Production Screenshots Gallery",
+      title: "Production Screenshots Gallery (Legacy)",
+      description:
+        "Legacy image array kept for backward compatibility. Prefer Showcase Items below for rich media.",
       type: "array",
       of: [
         defineArrayMember({
@@ -136,6 +138,269 @@ export const project = defineType({
               type: "localizedString",
             }),
           ],
+        }),
+      ],
+    }),
+    defineField({
+      name: "downloads",
+      title: "App Releases & Downloads",
+      description:
+        "Optional release links (APK, Desktop app, archive, or docs). For files >15 MB, prefer External URL (GitHub Releases, Play Store, Drive) to conserve Sanity bandwidth.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "projectDownload",
+          title: "Download / Release Item",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "kind",
+              title: "Kind",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Android APK", value: "apk" },
+                  { title: "Desktop App", value: "desktop" },
+                  { title: "Web App", value: "web" },
+                  { title: "Archive (ZIP/TAR)", value: "archive" },
+                  { title: "Document (PDF)", value: "document" },
+                ],
+              },
+              initialValue: "archive",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "platform",
+              title: "Platform (optional)",
+              type: "string",
+              description: 'Example: "Android 10+", "Windows x64", "Web"',
+            }),
+            defineField({
+              name: "version",
+              title: "Version (optional)",
+              type: "string",
+              description: 'Example: "v1.8.1"',
+            }),
+            defineField({
+              name: "fileSize",
+              title: "File Size (optional)",
+              type: "string",
+              description: 'Example: "24 MB"',
+            }),
+            defineField({
+              name: "externalUrl",
+              title: "External URL (Recommended for >15 MB)",
+              type: "url",
+              description:
+                "GitHub Releases, Google Play, or Google Drive URL (http/https only).",
+              validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+            }),
+            defineField({
+              name: "file",
+              title: "Sanity File Upload (Optional, small files only)",
+              type: "file",
+            }),
+            defineField({
+              name: "sha256",
+              title: "SHA-256 Checksum (optional)",
+              type: "string",
+            }),
+          ],
+          preview: {
+            select: {
+              title: "label.en",
+              kind: "kind",
+              version: "version",
+            },
+            prepare({ title, kind, version }) {
+              return {
+                title: title || "Download Item",
+                subtitle: [kind, version].filter(Boolean).join(" · "),
+              };
+            },
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: "showcaseItems",
+      title: "Modular Multimedia Showcase",
+      description:
+        "Add gallery images, video walkthroughs, audio explainers, or interactive Figma prototypes.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "galleryImage",
+          title: "Gallery Image",
+          fields: [
+            defineField({
+              name: "image",
+              title: "Image",
+              type: "image",
+              options: { hotspot: true },
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "alt",
+              title: "Alt Text",
+              type: "localizedString",
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption",
+              type: "localizedString",
+            }),
+          ],
+          preview: {
+            select: {
+              title: "caption.en",
+              subtitle: "alt.en",
+              media: "image",
+            },
+            prepare({ title, subtitle, media }) {
+              return {
+                title: title || subtitle || "Gallery Image",
+                subtitle: "Image",
+                media,
+              };
+            },
+          },
+        }),
+        defineArrayMember({
+          type: "object",
+          name: "videoShowcase",
+          title: "Video Showcase",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Title",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption (optional)",
+              type: "localizedString",
+            }),
+            defineField({
+              name: "videoUrl",
+              title: "Video URL (YouTube / Vimeo / Loom / MP4)",
+              type: "url",
+              validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+            }),
+            defineField({
+              name: "videoFile",
+              title: "Uploaded Video File (optional)",
+              type: "file",
+              options: { accept: "video/*" },
+            }),
+            defineField({
+              name: "poster",
+              title: "Poster Image (optional)",
+              type: "image",
+              options: { hotspot: true },
+            }),
+          ],
+          preview: {
+            select: {
+              title: "title.en",
+              subtitle: "videoUrl",
+              media: "poster",
+            },
+            prepare({ title, subtitle, media }) {
+              return {
+                title: title || "Video Showcase",
+                subtitle: subtitle || "Uploaded video",
+                media,
+              };
+            },
+          },
+        }),
+        defineArrayMember({
+          type: "object",
+          name: "audioShowcase",
+          title: "Audio Showcase",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Title",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption (optional)",
+              type: "localizedString",
+            }),
+            defineField({
+              name: "audioFile",
+              title: "Uploaded Audio File",
+              type: "file",
+              options: { accept: "audio/*" },
+            }),
+            defineField({
+              name: "audioUrl",
+              title: "External Audio URL (optional)",
+              type: "url",
+              validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "title.en",
+              subtitle: "caption.en",
+            },
+            prepare({ title, subtitle }) {
+              return {
+                title: title || "Audio Showcase",
+                subtitle: subtitle || "Audio player",
+              };
+            },
+          },
+        }),
+        defineArrayMember({
+          type: "object",
+          name: "figmaEmbed",
+          title: "Figma Interactive Prototype",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Title",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption (optional)",
+              type: "localizedString",
+            }),
+            defineField({
+              name: "figmaUrl",
+              title: "Figma Share URL",
+              type: "url",
+              validation: (rule) =>
+                rule.required().uri({ scheme: ["http", "https"] }),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "title.en",
+              subtitle: "figmaUrl",
+            },
+            prepare({ title, subtitle }) {
+              return {
+                title: title || "Figma Prototype",
+                subtitle: subtitle || "Figma Embed",
+              };
+            },
+          },
         }),
       ],
     }),

@@ -1,14 +1,30 @@
-import Image from "next/image";
-import { MapPin, Sparkles, Terminal } from "lucide-react";
+import { Compass, Terminal } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { SectionReveal } from "@/components/motion/reveal";
+import { ProfileFlipCard } from "@/components/about/profile-flip-card";
+import { MaskedHeading, SectionReveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import type { AppLocale } from "@/i18n/routing";
 import { getSiteSettings, getSkillGroups } from "@/lib/content";
-import { localize } from "@/types/portfolio";
+import { cn } from "@/lib/utils";
+import { localize, type SkillDomain } from "@/types/portfolio";
 
 type AboutProps = {
   locale: AppLocale;
+};
+
+const DOMAIN_PILL_STYLE: Record<SkillDomain, string> = {
+  frontend:
+    "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+  modern_web:
+    "border-blue-500/20 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+  backend:
+    "border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  database:
+    "border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  infra:
+    "border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  ai_cloud:
+    "border-amber-500/20 bg-amber-500/10 text-amber-800 dark:text-amber-300",
 };
 
 export async function About({ locale }: AboutProps) {
@@ -20,6 +36,8 @@ export async function About({ locale }: AboutProps) {
 
   const coreGroups = skillGroups.filter((g) => g.tier === "core");
   const exploringGroups = skillGroups.filter((g) => g.tier === "exploring");
+  const bioParagraphs = localize(siteSettings.aboutBio, locale);
+  const bioSummary = bioParagraphs.join(" ");
 
   return (
     <section
@@ -31,72 +49,23 @@ export async function About({ locale }: AboutProps) {
           <span className="text-gold-text font-sans text-xs font-semibold tracking-wide">
             {t("eyebrow")}
           </span>
-          <h2 className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
+          <MaskedHeading className="font-display text-foreground max-w-2xl text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">
             {t("heading")}
-          </h2>
+          </MaskedHeading>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left: Profile Photo or Clean Monogram Card & Bio */}
-          <SpotlightCard className="border-border-subtle bg-surface/85 flex flex-col gap-6 rounded-2xl border p-6 backdrop-blur-sm sm:p-8 lg:col-span-5">
-            <div className="border-border-strong bg-canvas/85 bg-micro-dot-matrix relative flex items-center gap-5 rounded-2xl border p-5">
-              {siteSettings.profileImage ? (
-                <div className="border-gold-core/50 bg-surface gold-glow relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border">
-                  <Image
-                    src={siteSettings.profileImage}
-                    alt={siteSettings.ownerName}
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="border-gold-core/50 bg-surface gold-glow font-display text-foreground flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border text-3xl font-extrabold tracking-tight">
-                  {siteSettings.monogram}
-                </div>
-              )}
-              <div className="min-w-0 space-y-1.5">
-                <p className="font-display text-foreground text-lg font-bold tracking-[-0.02em]">
-                  {siteSettings.ownerName}
-                </p>
-                <p className="text-gold-text font-sans text-xs font-semibold">
-                  {localize(siteSettings.heroBadge, locale)}
-                </p>
-                <p className="text-muted flex items-center gap-1.5 font-sans text-xs">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{localize(siteSettings.location, locale)}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Bio Narrative */}
-            <div className="space-y-4">
-              {localize(siteSettings.aboutBio, locale).map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-foreground/90 font-sans text-sm leading-[1.75] sm:text-base"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {/* Factual Status Highlights */}
-            <ul className="border-border-subtle space-y-2 border-t pt-5">
-              {localize(siteSettings.statusHighlights, locale).map((item) => (
-                <li
-                  key={item}
-                  className="text-muted flex items-center gap-2.5 font-sans text-xs leading-relaxed"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="bg-gold-bright h-1.5 w-1.5 shrink-0 rounded-full"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </SpotlightCard>
+          {/* Left: Interactive 3D Flip Profile Card */}
+          <div className="lg:col-span-5">
+            <ProfileFlipCard
+              ownerName={siteSettings.ownerName}
+              monogram={siteSettings.monogram}
+              profileImage={siteSettings.profileImage}
+              role={localize(siteSettings.heroBadge, locale)}
+              location={localize(siteSettings.location, locale)}
+              bioSummary={bioSummary}
+            />
+          </div>
 
           {/* Right: Honest Engineering Stack (Core vs Exploring) */}
           <div className="space-y-6 lg:col-span-7">
@@ -106,6 +75,7 @@ export async function About({ locale }: AboutProps) {
                 <h3 className="font-display text-foreground flex items-center gap-2 text-lg font-bold tracking-[-0.02em]">
                   <Terminal
                     className="text-gold-text h-4 w-4"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <span>{t("coreHeading")}</span>
@@ -125,7 +95,10 @@ export async function About({ locale }: AboutProps) {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="border-border-strong bg-canvas/85 text-foreground hover:border-gold-core/50 rounded-lg border px-2.5 py-1 font-sans text-xs font-medium transition-colors"
+                          className={cn(
+                            "rounded-lg border px-2.5 py-1 font-sans text-xs font-medium",
+                            DOMAIN_PILL_STYLE[group.domain]
+                          )}
                         >
                           {item}
                         </span>
@@ -140,8 +113,9 @@ export async function About({ locale }: AboutProps) {
             <SpotlightCard className="border-border-subtle bg-surface/65 rounded-2xl border border-dashed p-6 backdrop-blur-sm sm:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-foreground flex items-center gap-2 text-lg font-bold tracking-[-0.02em]">
-                  <Sparkles
-                    className="text-blue-mid h-4 w-4"
+                  <Compass
+                    className="h-4 w-4 text-blue-600 dark:text-blue-400"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <span>{t("exploringHeading")}</span>
@@ -161,7 +135,10 @@ export async function About({ locale }: AboutProps) {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="border-border-subtle bg-canvas/55 text-muted rounded-lg border px-2.5 py-1 font-sans text-xs"
+                          className={cn(
+                            "rounded-lg border px-2.5 py-1 font-sans text-xs",
+                            DOMAIN_PILL_STYLE[group.domain]
+                          )}
                         >
                           {item}
                         </span>

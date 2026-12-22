@@ -484,7 +484,18 @@ export function SpotlightShaderCanvas({
           className="block h-full w-full cursor-crosshair touch-pan-y"
         />
         <span className="border-border-subtle bg-glass text-muted pointer-events-none absolute right-3 bottom-3 rounded-full border px-2.5 py-1 font-sans text-[11px] backdrop-blur-md">
-          {reducedMotion ? t("staticMode") : t("clickHint")}
+          {reducedMotion ? (
+            t("staticMode")
+          ) : (
+            <>
+              <span className="hidden can-hover:inline">
+                {t("clickHintDesktop")}
+              </span>
+              <span className="inline can-hover:hidden">
+                {t("clickHintTouch")}
+              </span>
+            </>
+          )}
         </span>
       </div>
 

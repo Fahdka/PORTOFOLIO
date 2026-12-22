@@ -1,14 +1,11 @@
-import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { RequestCvButton } from "@/components/cv/request-cv-button";
 import { SmartLink } from "@/components/layout/smart-link";
+import { HeroStage } from "@/components/sections/hero-stage";
 import { Magnetic } from "@/components/ui/magnetic";
-import {
-  HeroStage,
-  type HeroFeaturedCard,
-} from "@/components/sections/hero-stage";
 import type { AppLocale } from "@/i18n/routing";
-import { getFeaturedProjects, getSiteSettings } from "@/lib/content";
+import { getSiteSettings } from "@/lib/content";
 import { localize } from "@/types/portfolio";
 
 type HeroProps = {
@@ -28,122 +25,85 @@ function normalizeHeadline(
   return candidate;
 }
 
-function normalizeMetricDisplay(value: string): string {
-  if (value === "225 / 225") return "225/225 Tests";
-  return value;
-}
-
 export async function Hero({ locale }: HeroProps) {
-  const [t, tStatus, siteSettings, featured] = await Promise.all([
+  const [t, siteSettings] = await Promise.all([
     getTranslations("Hero"),
-    getTranslations("Projects.status"),
     getSiteSettings(),
-    getFeaturedProjects(),
   ]);
-
-  const rawCvUrl =
-    locale === "id"
-      ? (siteSettings.cvFileIdUrl ?? siteSettings.cvFileEnUrl)
-      : (siteSettings.cvFileEnUrl ?? siteSettings.cvFileIdUrl);
-  const activeCvUrl =
-    rawCvUrl && /^https?:\/\//i.test(rawCvUrl) ? rawCvUrl : null;
 
   const headline = normalizeHeadline(
     siteSettings.heroHeadline,
     siteSettings.ownerName,
     t("headline")
   );
-
-  const stageCards: HeroFeaturedCard[] = featured.map((project) => ({
-    slug: project.slug,
-    title: localize(project.title, locale),
-    tagline: localize(project.tagline, locale),
-    year: project.year,
-    deploymentStatus: project.deploymentStatus,
-    statusLabel: tStatus(project.deploymentStatus),
-    previewHighlights: project.metrics
-      .slice(0, 3)
-      .map((m) => normalizeMetricDisplay(m.value)),
-  }));
+  const roleLabel =
+    localize(siteSettings.heroBadge, locale) || t("roleBadge");
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-24">
+    <HeroStage
+      dragHintDesktop={t("dragHintDesktop")}
+      dragHintMobile={t("dragHintMobile")}
+    >
       <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        {/* Human Identity Pill (links cleanly to #about, no green status dot) */}
+        <SmartLink
+          href="/#about"
+          data-cursor="pointer"
+          className="border-border-strong bg-glass text-foreground/90 hover:border-gold-core/45 focus-visible:ring-gold-bright tactile-press mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border py-1 pr-4 pl-1.5 font-sans text-xs font-medium backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:outline-none sm:text-[13px]"
+          style={{ boxShadow: "var(--shadow-pill)" }}
+        >
+          {siteSettings.profileImage ? (
+            <span className="border-border-subtle relative h-6 w-6 shrink-0 overflow-hidden rounded-full border sm:h-7 sm:w-7">
+              <Image
+                src={siteSettings.profileImage}
+                alt={siteSettings.ownerName}
+                fill
+                sizes="28px"
+                className="object-cover"
+              />
+            </span>
+          ) : (
+            <span className="border-gold-core/40 bg-gold-core/15 text-gold-text font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-extrabold tracking-tight sm:h-7 sm:w-7 sm:text-[11px]">
+              {siteSettings.monogram}
+            </span>
+          )}
+          <span className="truncate">
+            <span className="text-muted">{t("identityLocation")}</span>
+            <span aria-hidden="true" className="text-border-strong mx-1.5">
+              ·
+            </span>
+            <span className="text-foreground font-medium">{roleLabel}</span>
+          </span>
+        </SmartLink>
+
         {/* Headline stays opacity:1 on initial paint for optimal LCP */}
-        <h1 className="font-display text-foreground text-4xl font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.05]">
+        <h1 className="font-display from-foreground via-foreground to-gold-text dark:to-gold-bright bg-gradient-to-r bg-clip-text text-4xl font-extrabold tracking-[-0.03em] text-transparent sm:text-6xl lg:text-[4.5rem] lg:leading-[1.06]">
           {headline}
         </h1>
 
-        {/* Refined Role Pill */}
-        <div className="mt-5">
-          <span className="border-gold-core/40 bg-gold-core/10 text-gold-text inline-flex max-w-full items-center rounded-full border px-4 py-1.5 text-center font-sans text-xs font-semibold tracking-wide sm:px-5 sm:text-[13px]">
-            {localize(siteSettings.heroBadge, locale) || t("roleBadge")}
-          </span>
-        </div>
-
         {/* Subheadline */}
-        <p className="text-muted mt-6 max-w-2xl font-sans text-base leading-relaxed sm:text-lg">
+        <p className="text-muted mt-5 max-w-2xl font-sans text-base leading-relaxed sm:mt-6 sm:text-lg">
           {localize(siteSettings.heroSubheadline, locale) || t("subheadline")}
         </p>
 
-        {/* Mobile-Native Full-Width CTA Stack / Desktop Inline Row */}
-        <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+        {/* Single Primary CTA */}
+        <div className="mt-8 w-full sm:w-auto">
           <Magnetic className="w-full sm:w-auto">
             <SmartLink
               href="/#works"
               data-cursor="pointer"
-              className="cta-luminous-gold gold-glow tactile-press group focus-visible:ring-gold-bright inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-semibold outline-none hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-11 sm:w-auto"
+              className="cta-luminous-gold gold-glow tactile-press group focus-visible:ring-gold-bright inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-7 font-sans text-sm font-semibold outline-none hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-11 sm:w-auto"
             >
               <span className="relative z-10">{t("ctaPrimary")}</span>
-              <ArrowDownRight
-                className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              <ArrowDown
+                className="relative z-10 h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
             </SmartLink>
           </Magnetic>
-
-          <Magnetic className="w-full sm:w-auto">
-            <SmartLink
-              href="/services"
-              data-cursor="pointer"
-              className="border-border-strong bg-glass text-foreground hover:border-gold-core/50 focus-visible:ring-gold-bright tactile-press group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border px-5 font-sans text-sm font-semibold backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-auto"
-            >
-              <span>{t("ctaSecondary")}</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </SmartLink>
-          </Magnetic>
-
-          {siteSettings.showCvButton &&
-            (activeCvUrl ? (
-              <a
-                href={activeCvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download
-                data-cursor="pointer"
-                className="border-gold-core/45 bg-surface/80 text-foreground hover:border-gold-bright hover:text-gold-text focus-visible:ring-gold-bright tactile-press inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border px-4 font-sans text-xs font-medium backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-auto"
-              >
-                <Download
-                  className="text-gold-text h-3.5 w-3.5"
-                  aria-hidden="true"
-                />
-                <span>{t("downloadCv")}</span>
-              </a>
-            ) : (
-              <RequestCvButton label={t("requestCv")} variant="hero" />
-            ))}
         </div>
       </div>
-
-      {/* Interactive Stack Pills + Clean Editorial Featured Case Cards */}
-      <HeroStage
-        cards={stageCards}
-        dragHint={t("dragHint")}
-        featuredLabel={t("featuredLabel")}
-      />
-    </section>
+    </HeroStage>
   );
 }
