@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -8,6 +8,23 @@ import {
   submitContactAction,
   type ContactActionState,
 } from "@/actions/contact";
+
+interface TurnstileRenderOptions {
+  sitekey: string;
+  theme?: "auto" | "light" | "dark";
+}
+
+interface TurnstileApi {
+  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 const INITIAL_CONTACT_STATE: ContactActionState = {
   status: "idle",
@@ -17,24 +34,94 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 export function ContactForm() {
   const t = useTranslations("Contact.form");
+  const containerRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const turnstileSlotRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+  const [shouldMountTurnstile, setShouldMountTurnstile] = useState(false);
+  const [turnstileScriptReady, setTurnstileScriptReady] = useState(false);
   const [state, formAction, isPending] = useActionState(
     submitContactAction,
     INITIAL_CONTACT_STATE
   );
 
+  const handleActivateTurnstile = useCallback(() => {
+    if (TURNSTILE_SITE_KEY) {
+      setShouldMountTurnstile(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || shouldMountTurnstile) return;
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const timerId = window.setTimeout(() => {
+        setShouldMountTurnstile(true);
+      }, 0);
+      return () => window.clearTimeout(timerId);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountTurnstile(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [shouldMountTurnstile]);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !shouldMountTurnstile || !turnstileScriptReady) {
+      return;
+    }
+
+    const slot = turnstileSlotRef.current;
+    const api = window.turnstile;
+    if (!slot || !api || widgetIdRef.current) {
+      return;
+    }
+
+    const widgetId = api.render(slot, {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: "auto",
+    });
+    widgetIdRef.current = widgetId;
+
+    return () => {
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(widgetIdRef.current);
+      }
+      widgetIdRef.current = null;
+    };
+  }, [shouldMountTurnstile, turnstileScriptReady]);
+
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
     }
-  }, [state.status]);
+    if (state.status !== "idle" && widgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(widgetIdRef.current);
+    }
+  }, [state]);
 
   return (
-    <div className="border-border-subtle bg-surface/90 rounded-2xl border p-6 backdrop-blur-sm sm:p-8">
-      {TURNSTILE_SITE_KEY && (
+    <div
+      ref={containerRef}
+      className="border-border-subtle bg-surface/90 rounded-2xl border p-6 backdrop-blur-sm sm:p-8"
+    >
+      {TURNSTILE_SITE_KEY && shouldMountTurnstile && (
         <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-          strategy="lazyOnload"
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onReady={() => setTurnstileScriptReady(true)}
         />
       )}
 
@@ -42,7 +129,14 @@ export function ContactForm() {
         {t("heading")}
       </h3>
 
-      <form ref={formRef} action={formAction} className="space-y-4" noValidate>
+      <form
+        ref={formRef}
+        action={formAction}
+        onFocusCapture={handleActivateTurnstile}
+        onPointerDown={handleActivateTurnstile}
+        className="space-y-4"
+        noValidate
+      >
         {/* Honeypot anti-bot field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="companyWebsite">Company Website</label>
@@ -152,12 +246,8 @@ export function ContactForm() {
         </div>
 
         {TURNSTILE_SITE_KEY && (
-          <div className="pt-1">
-            <div
-              className="cf-turnstile"
-              data-sitekey={TURNSTILE_SITE_KEY}
-              data-theme="auto"
-            />
+          <div className="min-h-[65px] pt-1">
+            <div ref={turnstileSlotRef} className="min-h-[65px]" />
           </div>
         )}
 

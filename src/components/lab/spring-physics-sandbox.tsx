@@ -84,6 +84,8 @@ export function SpringPhysicsSandbox({
 }: SpringPhysicsSandboxProps) {
   const t = useTranslations("Lab.physics");
   const playfieldRef = useRef<HTMLDivElement>(null);
+  const magnetRectRef = useRef<DOMRect | null>(null);
+  const [dragArmed, setDragArmed] = useState(false);
   const [params, setParams] = useState<SpringParams>({
     stiffness: 420,
     damping: 30,
@@ -103,9 +105,16 @@ export function SpringPhysicsSandbox({
   const springMagnetX = useSpring(magnetX, springConfig);
   const springMagnetY = useSpring(magnetY, springConfig);
 
+  const handleMagnetEnter = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (reducedMotion) return;
+    magnetRectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
   const handleMagnetMove = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (reducedMotion) return;
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect =
+      magnetRectRef.current ?? event.currentTarget.getBoundingClientRect();
+    magnetRectRef.current = rect;
     const dx = event.clientX - (rect.left + rect.width / 2);
     const dy = event.clientY - (rect.top + rect.height / 2);
     magnetX.set(dx * 0.32);
@@ -113,6 +122,7 @@ export function SpringPhysicsSandbox({
   };
 
   const handleMagnetLeave = () => {
+    magnetRectRef.current = null;
     magnetX.set(0);
     magnetY.set(0);
   };
@@ -267,6 +277,16 @@ export function SpringPhysicsSandbox({
         {/* Interactive Playfield Column */}
         <div
           ref={playfieldRef}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch" && !reducedMotion) {
+              setDragArmed(true);
+            }
+          }}
+          onPointerDown={() => {
+            if (!reducedMotion) {
+              setDragArmed(true);
+            }
+          }}
           className="border-border-strong bg-canvas/85 bg-architectural-grid relative flex min-h-[320px] min-w-0 flex-col items-center justify-between gap-6 overflow-hidden rounded-2xl border p-6 lg:col-span-7"
         >
           {/* Impulse Orb Track */}
@@ -307,6 +327,7 @@ export function SpringPhysicsSandbox({
           <div className="flex flex-col items-center gap-2">
             <motion.button
               type="button"
+              onPointerEnter={handleMagnetEnter}
               onPointerMove={handleMagnetMove}
               onPointerLeave={handleMagnetLeave}
               style={{
@@ -335,8 +356,8 @@ export function SpringPhysicsSandbox({
               {PHYSICS_PILLS.map((pill) => (
                 <motion.span
                   key={pill.label}
-                  drag={!reducedMotion}
-                  dragConstraints={playfieldRef}
+                  drag={!reducedMotion && dragArmed}
+                  dragConstraints={!reducedMotion && dragArmed ? playfieldRef : undefined}
                   dragElastic={0.22}
                   dragSnapToOrigin
                   whileHover={reducedMotion ? undefined : { scale: 1.07 }}

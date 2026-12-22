@@ -10,8 +10,8 @@ function LabSkeleton() {
       className="space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="border-border-subtle bg-surface/70 h-11 w-80 animate-pulse rounded-full border" />
-        <div className="border-border-subtle bg-surface/70 h-10 w-48 animate-pulse rounded-full border" />
+        <div className="border-border-subtle bg-surface/70 h-11 w-80 max-w-full animate-pulse rounded-full border" />
+        <div className="border-border-subtle bg-surface/70 h-10 w-48 max-w-full animate-pulse rounded-full border" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

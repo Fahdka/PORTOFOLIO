@@ -38,6 +38,11 @@ export function CertificationsGrid({
   const t = useTranslations("Certifications");
   const reducedMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<CertFilter>("all");
+  const [layoutArmed, setLayoutArmed] = useState(false);
+  const armLayout = () => {
+    if (!layoutArmed) setLayoutArmed(true);
+  };
+  const canAnimateLayout = !reducedMotion && layoutArmed;
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
     null
   );
@@ -54,7 +59,10 @@ export function CertificationsGrid({
           <div
             role="tablist"
             aria-label={t("eyebrow")}
-            className="border-border-subtle bg-surface/80 inline-flex flex-wrap gap-1 rounded-full border p-1.5 backdrop-blur-sm"
+            onPointerEnter={armLayout}
+            onFocusCapture={armLayout}
+            onPointerDown={armLayout}
+            className="border-border-subtle bg-surface/80 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm md:rounded-full"
           >
             {FILTER_OPTIONS.map((filter) => {
               const isActive = activeFilter === filter;
@@ -77,7 +85,7 @@ export function CertificationsGrid({
                   {isActive && (
                     <motion.span
                       layoutId={
-                        reducedMotion ? undefined : "cert-category-pill"
+                        canAnimateLayout ? "cert-category-pill" : undefined
                       }
                       transition={motionSprings.snappy}
                       className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
@@ -104,7 +112,7 @@ export function CertificationsGrid({
                 type="button"
                 onClick={() => setSelectedCert(cert)}
                 data-cursor="view"
-                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full cursor-pointer flex-col justify-between gap-5 rounded-2xl border p-6 text-left backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full min-w-0 cursor-pointer flex-col justify-between gap-5 rounded-2xl border p-6 text-left backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">

@@ -19,7 +19,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
   const remainingCount = project.techStack.length - visibleStack.length;
 
   return (
-    <article className="group border-border-subtle bg-surface/90 gold-border-shimmer relative flex h-full flex-col rounded-2xl border backdrop-blur-sm">
+    <article className="group border-border-subtle bg-surface/90 gold-border-shimmer relative flex h-full min-w-0 flex-col rounded-2xl border backdrop-blur-sm">
       <Link
         href={`/projects/${project.slug}`}
         data-cursor="case"

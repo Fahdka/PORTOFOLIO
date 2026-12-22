@@ -189,11 +189,12 @@ export function SpotlightShaderCanvas({
     const canvas = canvasRef.current;
     if (!wrapper || !canvas) return;
 
-    const resize = () => {
-      const rect = wrapper.getBoundingClientRect();
+    const resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(1, Math.floor(rect.width));
-      const height = Math.max(1, Math.floor(rect.height));
+      const width = Math.max(1, Math.floor(entry.contentRect.width));
+      const height = Math.max(1, Math.floor(entry.contentRect.height));
 
       sizeRef.current = { width, height };
       canvas.width = Math.floor(width * dpr);
@@ -203,11 +204,8 @@ export function SpotlightShaderCanvas({
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       drawFrame(performance.now());
-    };
-
-    const resizeObserver = new ResizeObserver(resize);
+    });
     resizeObserver.observe(wrapper);
-    resize();
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
@@ -254,10 +252,13 @@ export function SpotlightShaderCanvas({
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
+    const width = Math.max(1, sizeRef.current.width);
+    const height = Math.max(1, sizeRef.current.height);
+    const x = Math.min(width, Math.max(0, event.nativeEvent.offsetX));
+    const y = Math.min(height, Math.max(0, event.nativeEvent.offsetY));
     pointerRef.current = {
-      x: (event.clientX - rect.left) / Math.max(1, rect.width),
-      y: (event.clientY - rect.top) / Math.max(1, rect.height),
+      x: x / width,
+      y: y / height,
       active: true,
     };
     if (reducedMotion) {
@@ -273,8 +274,11 @@ export function SpotlightShaderCanvas({
   };
 
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    emitRipple(event.clientX - rect.left, event.clientY - rect.top);
+    const width = Math.max(1, sizeRef.current.width);
+    const height = Math.max(1, sizeRef.current.height);
+    const x = Math.min(width, Math.max(0, event.nativeEvent.offsetX));
+    const y = Math.min(height, Math.max(0, event.nativeEvent.offsetY));
+    emitRipple(x, y);
   };
 
   return (

@@ -67,7 +67,7 @@ export async function Hero({ locale }: HeroProps) {
 
         {/* Luminous Gold Role Badge */}
         <div className="mt-5">
-          <span className="cta-luminous-gold gold-glow inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase sm:px-5 sm:py-2 sm:text-xs">
+          <span className="cta-luminous-gold gold-glow inline-flex max-w-full items-center gap-2 rounded-full px-4 py-1.5 text-center font-mono text-[11px] font-bold tracking-[0.12em] uppercase sm:px-5 sm:py-2 sm:text-xs">
             <Sparkle className="h-3 w-3 opacity-80" />
             <span>
               {localize(siteSettings.heroBadge, locale) || t("roleBadge")}

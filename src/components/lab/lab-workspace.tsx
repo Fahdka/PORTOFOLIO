@@ -26,8 +26,12 @@ export function LabWorkspace() {
   const t = useTranslations("Lab");
   const osReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<LabTab>("all");
+  const [layoutArmed, setLayoutArmed] = useState(false);
   const [simulateReducedMotion, setSimulateReducedMotion] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const armLayout = () => {
+    if (!layoutArmed) setLayoutArmed(true);
+  };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const currentIndex = LAB_TABS.findIndex((tab) => tab.id === activeTab);
@@ -52,6 +56,7 @@ export function LabWorkspace() {
 
   const effectiveReducedMotion =
     Boolean(osReducedMotion) || simulateReducedMotion;
+  const canAnimateLayout = !effectiveReducedMotion && layoutArmed;
 
   const showPhysics = activeTab === "all" || activeTab === "physics";
   const showShader = activeTab === "all" || activeTab === "shader";
@@ -65,7 +70,10 @@ export function LabWorkspace() {
           role="tablist"
           aria-label={t("eyebrow")}
           onKeyDown={handleTabKeyDown}
-          className="border-border-subtle bg-surface/80 inline-flex flex-wrap gap-1 rounded-full border p-1.5 backdrop-blur-sm"
+          onPointerEnter={armLayout}
+          onFocusCapture={armLayout}
+          onPointerDown={armLayout}
+          className="border-border-subtle bg-surface/80 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm sm:rounded-full"
         >
           {LAB_TABS.map(({ id, icon: Icon }, index) => {
             const isActive = activeTab === id;
@@ -92,9 +100,7 @@ export function LabWorkspace() {
               >
                 {isActive && (
                   <motion.span
-                    layoutId={
-                      effectiveReducedMotion ? undefined : "lab-tab-pill"
-                    }
+                    layoutId={canAnimateLayout ? "lab-tab-pill" : undefined}
                     transition={motionSprings.snappy}
                     className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
                   />
@@ -159,19 +165,19 @@ export function LabWorkspace() {
         className="grid gap-6 lg:grid-cols-2"
       >
         {showPhysics && (
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <SpringPhysicsSandbox reducedMotion={effectiveReducedMotion} />
           </div>
         )}
 
         {showShader && (
-          <div className={cn(activeTab === "shader" && "lg:col-span-2")}>
+          <div className={cn("min-w-0", activeTab === "shader" && "lg:col-span-2")}>
             <SpotlightShaderCanvas reducedMotion={effectiveReducedMotion} />
           </div>
         )}
 
         {showTokens && (
-          <div className={cn(activeTab === "tokens" && "lg:col-span-2")}>
+          <div className={cn("min-w-0", activeTab === "tokens" && "lg:col-span-2")}>
             <TokenInspector
               reducedMotion={effectiveReducedMotion}
               osReducedMotion={Boolean(osReducedMotion)}

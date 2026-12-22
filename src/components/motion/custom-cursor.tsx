@@ -66,6 +66,7 @@ function CustomCursorOverlay() {
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
 
@@ -123,10 +124,10 @@ function CustomCursorOverlay() {
       >
         {/* Default / Pointer dot & ring */}
         <motion.div
-          className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border"
+          className="absolute top-0 left-0 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border will-change-transform"
+          initial={false}
           animate={{
-            width: variant === "pointer" ? 40 : isPill ? 12 : 28,
-            height: variant === "pointer" ? 40 : isPill ? 12 : 28,
+            scale: variant === "pointer" ? 1 : isPill ? 0.3 : 0.7,
             opacity: isPill ? 0 : 1,
             borderColor:
               variant === "pointer"
@@ -141,10 +142,10 @@ function CustomCursorOverlay() {
         />
 
         <motion.div
-          className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="absolute top-0 left-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform"
+          initial={false}
           animate={{
-            width: variant === "pointer" ? 8 : isPill ? 0 : 6,
-            height: variant === "pointer" ? 8 : isPill ? 0 : 6,
+            scale: variant === "pointer" ? 1 : isPill ? 0 : 0.75,
             opacity: isPill ? 0 : 1,
             backgroundColor:
               variant === "pointer"

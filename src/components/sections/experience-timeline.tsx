@@ -55,6 +55,11 @@ export function ExperienceTimeline({
   const t = useTranslations("Experience");
   const reducedMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
+  const [layoutArmed, setLayoutArmed] = useState(false);
+  const armLayout = () => {
+    if (!layoutArmed) setLayoutArmed(true);
+  };
+  const canAnimateLayout = !reducedMotion && layoutArmed;
 
   const filteredItems =
     activeFilter === "all"
@@ -67,7 +72,10 @@ export function ExperienceTimeline({
       <div
         role="tablist"
         aria-label={t("eyebrow")}
-        className="border-border-subtle bg-surface/80 inline-flex flex-wrap gap-1 rounded-full border p-1.5 backdrop-blur-sm"
+        onPointerEnter={armLayout}
+        onFocusCapture={armLayout}
+        onPointerDown={armLayout}
+        className="border-border-subtle bg-surface/80 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm sm:rounded-full"
       >
         {FILTER_OPTIONS.map((filter) => {
           const isActive = activeFilter === filter;
@@ -87,7 +95,7 @@ export function ExperienceTimeline({
             >
               {isActive && (
                 <motion.span
-                  layoutId={reducedMotion ? undefined : "experience-tab-pill"}
+                  layoutId={canAnimateLayout ? "experience-tab-pill" : undefined}
                   transition={motionSprings.snappy}
                   className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
                 />
@@ -108,8 +116,8 @@ export function ExperienceTimeline({
             return (
               <motion.article
                 key={item.id}
-                layout={!reducedMotion}
-                initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+                layout={canAnimateLayout}
+                initial={canAnimateLayout ? { opacity: 0, y: 10 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={motionSprings.smooth}

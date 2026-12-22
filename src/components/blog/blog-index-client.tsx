@@ -30,6 +30,11 @@ export function BlogIndexClient({
   const t = useTranslations("Blog");
   const reducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [layoutArmed, setLayoutArmed] = useState(false);
+  const armLayout = () => {
+    if (!layoutArmed) setLayoutArmed(true);
+  };
+  const canAnimateLayout = !reducedMotion && layoutArmed;
 
   const filteredPosts =
     activeCategory === "all"
@@ -43,7 +48,10 @@ export function BlogIndexClient({
         <div
           role="tablist"
           aria-label={t("filterAriaLabel")}
-          className="border-border-subtle bg-surface/80 inline-flex flex-wrap gap-1 rounded-full border p-1.5 backdrop-blur-sm"
+          onPointerEnter={armLayout}
+          onFocusCapture={armLayout}
+          onPointerDown={armLayout}
+          className="border-border-subtle bg-surface/80 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border p-1.5 backdrop-blur-sm md:rounded-full"
         >
           <button
             type="button"
@@ -60,7 +68,7 @@ export function BlogIndexClient({
           >
             {activeCategory === "all" && (
               <motion.span
-                layoutId={reducedMotion ? undefined : "blog-category-pill"}
+                layoutId={canAnimateLayout ? "blog-category-pill" : undefined}
                 transition={motionSprings.snappy}
                 className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
               />
@@ -87,7 +95,7 @@ export function BlogIndexClient({
               >
                 {isActive && (
                   <motion.span
-                    layoutId={reducedMotion ? undefined : "blog-category-pill"}
+                    layoutId={canAnimateLayout ? "blog-category-pill" : undefined}
                     transition={motionSprings.snappy}
                     className="cta-luminous-gold gold-glow absolute inset-0 rounded-full"
                   />
@@ -122,7 +130,7 @@ export function BlogIndexClient({
                 key={post.id}
                 href={`/blog/${post.slug}`}
                 data-cursor="case"
-                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full flex-col justify-between gap-6 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:p-7"
+                className="group border-border-subtle bg-surface/85 gold-border-shimmer focus-visible:ring-gold-bright flex h-full min-w-0 flex-col justify-between gap-6 rounded-2xl border p-6 backdrop-blur-sm focus-visible:ring-2 focus-visible:outline-none sm:p-7"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">

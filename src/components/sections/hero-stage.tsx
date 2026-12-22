@@ -51,7 +51,7 @@ export function CvStatusPill({ label, note }: CvStatusPillProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={motionSprings.snappy}
-            className="border-border-strong bg-surface/95 text-foreground absolute top-full z-30 mt-2 w-64 rounded-xl border p-3 text-left text-xs leading-relaxed shadow-xl backdrop-blur-md"
+            className="border-border-strong bg-surface/95 text-foreground absolute top-full z-30 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border p-3 text-left text-xs leading-relaxed shadow-xl backdrop-blur-md"
           >
             {note}
           </motion.div>
@@ -119,6 +119,8 @@ export function HeroStage({
 }: HeroStageProps) {
   const trayRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const [dragArmed, setDragArmed] = useState(false);
+  const canDrag = !reducedMotion && dragArmed;
 
   return (
     <div className="mt-12 space-y-10 sm:mt-14">
@@ -131,13 +133,18 @@ export function HeroStage({
 
         <div
           ref={trayRef}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch" && !reducedMotion) {
+              setDragArmed(true);
+            }
+          }}
           className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2.5 px-2 py-2 sm:gap-3"
         >
           {STICKER_PILLS.map((pill) => (
             <motion.span
               key={pill.label}
-              drag={!reducedMotion}
-              dragConstraints={trayRef}
+              drag={canDrag}
+              dragConstraints={canDrag ? trayRef : undefined}
               dragElastic={0.18}
               dragSnapToOrigin
               initial={false}

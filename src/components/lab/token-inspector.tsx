@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Accessibility, Sparkles } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -35,26 +35,44 @@ export function TokenInspector({
     gy: 50,
   });
 
+  const btnRectRef = useRef<DOMRect | null>(null);
+  const tiltRectRef = useRef<DOMRect | null>(null);
+
   const btnX = useMotionValue(0);
   const btnY = useMotionValue(0);
   const springBtnX = useSpring(btnX, motionSprings.snappy);
   const springBtnY = useSpring(btnY, motionSprings.snappy);
 
+  const handleMagneticEnter = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (reducedMotion) return;
+    btnRectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
   const handleMagneticMove = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (reducedMotion) return;
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect =
+      btnRectRef.current ?? event.currentTarget.getBoundingClientRect();
+    btnRectRef.current = rect;
     btnX.set((event.clientX - (rect.left + rect.width / 2)) * 0.25);
     btnY.set((event.clientY - (rect.top + rect.height / 2)) * 0.25);
   };
 
   const handleMagneticLeave = () => {
+    btnRectRef.current = null;
     btnX.set(0);
     btnY.set(0);
   };
 
+  const handleTiltEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    tiltRectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
   const handleTiltMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect =
+      tiltRectRef.current ?? event.currentTarget.getBoundingClientRect();
+    tiltRectRef.current = rect;
     const nx = (event.clientX - rect.left) / Math.max(1, rect.width);
     const ny = (event.clientY - rect.top) / Math.max(1, rect.height);
     setTilt({
@@ -66,6 +84,7 @@ export function TokenInspector({
   };
 
   const handleTiltLeave = () => {
+    tiltRectRef.current = null;
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
   };
 
@@ -110,6 +129,7 @@ export function TokenInspector({
           style={{ perspective: "900px" }}
         >
           <motion.div
+            onPointerEnter={handleTiltEnter}
             onPointerMove={handleTiltMove}
             onPointerLeave={handleTiltLeave}
             animate={
@@ -156,6 +176,7 @@ export function TokenInspector({
         <div className="border-border-subtle bg-canvas/65 flex flex-col items-center justify-center gap-3 rounded-xl border p-5">
           <motion.button
             type="button"
+            onPointerEnter={handleMagneticEnter}
             onPointerMove={handleMagneticMove}
             onPointerLeave={handleMagneticLeave}
             style={{
@@ -215,7 +236,7 @@ export function TokenInspector({
         </span>
         <div className="grid grid-cols-5 gap-2">
           {TOKEN_SWATCHES.map((swatch) => (
-            <div key={swatch.name} className="space-y-1.5">
+            <div key={swatch.name} className="min-w-0 space-y-1.5">
               <div
                 className="border-border-strong h-9 w-full rounded-lg border"
                 style={{ background: swatch.colorVar }}
